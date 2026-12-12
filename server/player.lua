@@ -1250,7 +1250,11 @@ function SetPlayerData(identifier, key, value)
 
     player.PlayerData[key] = value
 
-    UpdatePlayerData(identifier)
+    if player.Offline then
+        SaveOffline(player.PlayerData)
+    else
+        UpdatePlayerData(identifier)
+    end
 end
 
 exports('SetPlayerData', SetPlayerData)
@@ -1381,7 +1385,11 @@ function SetCharInfo(identifier, charInfo, value)
 
     player.PlayerData.charinfo[charInfo] = value
 
-    UpdatePlayerData(identifier)
+    if player.Offline then
+        SaveOffline(player.PlayerData)
+    else
+        UpdatePlayerData(identifier)
+    end
 end
 
 exports('SetCharInfo', SetCharInfo)
