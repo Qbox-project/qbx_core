@@ -1229,7 +1229,7 @@ function SaveOffline(playerData)
     CreateThread(function()
         storage.upsertPlayerEntity({
             playerEntity = playerData,
-            position = playerData.position.xyz
+            position = playerData.position
         })
     end)
     assert(GetResourceState('qb-inventory') ~= 'started', 'qb-inventory is not compatible with qbx_core. use ox_inventory instead')
