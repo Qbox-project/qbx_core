@@ -625,14 +625,20 @@ else
     ---Attempts to load an audio bank and returns whether it was successful.
     ---Remember to use `ReleaseScriptAudioBank` since you can only load up to 10 banks.
     ---@param audioBank string
-    ---@param timeout number?
+    ---@param timeout number? in milliseconds, defaults to 8000
     ---@return boolean
     function qbx.loadAudioBank(audioBank, timeout)
-        return lib.waitFor(function()
+        local success, err = pcall(lib.waitFor, function()
             if RequestScriptAudioBank(audioBank, false) then
                 return true
             end
-        end, ('timed out while requesting audio bank! (%s)'):format(audioBank), timeout or 500) or false
+        end, ('timed out while requesting audio bank! (%s)'):format(audioBank), timeout or 8000)
+
+        if not success then
+            lib.print.warn(err)
+        end
+
+        return success
     end
 
     ---@class LibPlayAudioParams
