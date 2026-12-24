@@ -1220,18 +1220,25 @@ end
 exports('Save', Save)
 
 ---@param playerData PlayerEntity
+---@return boolean success
 function SaveOffline(playerData)
     if not playerData then
         lib.print.error('SaveOffline - PLAYERDATA IS EMPTY!')
-        return
+        return false
     end
 
-    storage.upsertPlayerEntity({
+    local success, err = pcall(storage.upsertPlayerEntity, {
         playerEntity = playerData,
         position = playerData.position
     })
     assert(GetResourceState('qb-inventory') ~= 'started', 'qb-inventory is not compatible with qbx_core. use ox_inventory instead')
+    if not success then
+        lib.print.error(('could not save offline player %s: %s'):format(playerData.citizenid, err))
+        return false
+    end
+
     lib.print.verbose(('%s OFFLINE PLAYER SAVED!'):format(playerData.name))
+    return true
 end
 
 exports('SaveOffline', SaveOffline)
@@ -1455,7 +1462,7 @@ function AddMoney(identifier, moneyType, amount, reason)
     player.PlayerData.money[moneyType] += amount
 
     if player.Offline then
-        SaveOffline(player.PlayerData)
+        if not SaveOffline(player.PlayerData) then return false end
     else
         UpdatePlayerData(identifier)
 
@@ -1514,7 +1521,7 @@ function RemoveMoney(identifier, moneyType, amount, reason)
     player.PlayerData.money[moneyType] -= amount
 
     if player.Offline then
-        SaveOffline(player.PlayerData)
+        if not SaveOffline(player.PlayerData) then return false end
     else
         UpdatePlayerData(identifier)
 
@@ -1566,7 +1573,7 @@ function SetMoney(identifier, moneyType, amount, reason)
     player.PlayerData.money[moneyType] = amount
 
     if player.Offline then
-        SaveOffline(player.PlayerData)
+        if not SaveOffline(player.PlayerData) then return false end
     else
         UpdatePlayerData(identifier)
 
