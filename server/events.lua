@@ -37,6 +37,7 @@ end)
 ---@param reason string
 AddEventHandler('playerDropped', function(reason)
     local src = source --[[@as string]]
+    QBX.Player_Buckets[src] = nil
     local license = GetPlayerIdentifierByType(src, 'license2') or GetPlayerIdentifierByType(src, 'license')
     if license then usedLicenses[license] = nil end
     if not QBX.Players[src] then return end
@@ -52,7 +53,6 @@ AddEventHandler('playerDropped', function(reason)
     })
     TriggerEvent('QBCore:Server:PlayerDropped', player)
     player.Functions.Save()
-    QBX.Player_Buckets[src] = nil
     QBX.UnregisterPlayer(src)
     QBX.Players[src] = nil
 end)
