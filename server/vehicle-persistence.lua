@@ -67,7 +67,10 @@ RegisterNetEvent('qbx_core:server:vehiclePropsChanged', function(netId, diff)
     if type(diff) ~= 'table' then return end
 
     local vehicle = NetworkGetEntityFromNetworkId(netId)
-    if not canReportVehicle(src, vehicle) then return end
+    if not canReportVehicle(src, vehicle) then
+        Wait(200) -- the first report after getting in can arrive before the seat is synced
+        if not canReportVehicle(src, vehicle) then return end
+    end
 
     local vehicleId = getVehicleId(vehicle)
     if not vehicleId then return end
