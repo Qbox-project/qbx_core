@@ -268,6 +268,7 @@ if isServer then
     ---@field bucket? integer routing bucket to move spawned entity to.
 
     local spawnTimeoutMs <const> = 10000 -- same bound as the qb bridge SpawnVehicle (#749)
+    local warpRetryMs <const> = 500
 
     ---Waits up to `spawnTimeoutMs` for `cb` to be truthy. On timeout, deletes `entity` (which the caller created) if it exists, then errors.
     ---@param entity integer
@@ -373,12 +374,19 @@ if isServer then
                 SetPedIntoVehicle(ped, veh, -1)
             end
 
+            local nextWarp = GetGameTimer() + warpRetryMs
             if not pcall(function()
                 lib.waitFor(function()
                     local owner = NetworkGetEntityOwner(veh)
                     if ped then
                         --- the owner should be transferred to the driver
                         if owner == NetworkGetEntityOwner(ped) then return true end
+
+                        --- the warp does nothing if the player's client has not created the vehicle yet
+                        if GetGameTimer() >= nextWarp and GetPedInVehicleSeat(veh, -1) == 0 then
+                            nextWarp = GetGameTimer() + warpRetryMs
+                            SetPedIntoVehicle(ped, veh, -1)
+                        end
                     else
                         if owner ~= -1 then return true end
                     end
