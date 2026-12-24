@@ -102,8 +102,8 @@ local function convertGroupsToPlainText(groupTable, type)
         table.insert(lines, labelLine)
 
         if type == 'Job' then
-            if groupData.type ~= nil then
-                local typeLine = string.format("        type = '%s',", escapeQuotes(groupData.type))
+            if groupData.type then
+                local typeLine = string.format("        type = '%s',", escapeQuotes(tostring(groupData.type)))
                 table.insert(lines, typeLine)
             end
 
