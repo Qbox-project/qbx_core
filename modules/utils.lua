@@ -886,7 +886,7 @@ else
     ---@deprecated use qbx.loadAudioBank from modules/lib.lua
     ---Loads an audiobank. Please remember to use ReleaseScriptAudioBank() because you can only load 10 banks max
     ---@param audioBank string
-    ---@param timeout number? Number of ticks to wait for the audio bank to load. Defaults to 500.
+    ---@param timeout number? Number of milliseconds to wait for the audio bank to load. Defaults to 8000.
     ---@return boolean
     function LoadAudioBank(audioBank, timeout) -- luacheck: ignore
         return qbx.loadAudioBank(audioBank, timeout)
