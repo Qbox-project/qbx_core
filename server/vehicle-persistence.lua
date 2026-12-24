@@ -26,17 +26,18 @@ local function getVehicleId(vehicle)
     return Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(GetVehicleNumberPlateText(vehicle))
 end
 
--- Clients report changes for the vehicle they just drove, so the sender must be close to it.
--- The final update is sent right after leaving the driver seat, which is well within range.
 local maxReportDistance <const> = 10.0
 
+---The final update arrives after leaving the seat, when the ped can already be far from the vehicle's centre.
 ---@param src number
 ---@param vehicle number
 ---@return boolean
-local function isNearVehicle(src, vehicle)
+local function canReportVehicle(src, vehicle)
     local ped = GetPlayerPed(src)
     if ped == 0 or not DoesEntityExist(vehicle) then return false end
-    return #(GetEntityCoords(ped) - GetEntityCoords(vehicle)) <= maxReportDistance
+    return GetVehiclePedIsIn(ped, true) == vehicle
+        or GetLastPedInVehicleSeat(vehicle, -1) == ped
+        or #(GetEntityCoords(ped) - GetEntityCoords(vehicle)) <= maxReportDistance
 end
 
 ---@param value unknown
@@ -66,7 +67,7 @@ RegisterNetEvent('qbx_core:server:vehiclePropsChanged', function(netId, diff)
     if type(diff) ~= 'table' then return end
 
     local vehicle = NetworkGetEntityFromNetworkId(netId)
-    if not isNearVehicle(src, vehicle) then return end
+    if not canReportVehicle(src, vehicle) then return end
 
     local vehicleId = getVehicleId(vehicle)
     if not vehicleId then return end
