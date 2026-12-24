@@ -121,8 +121,8 @@ local function upsertPlayerEntity(request)
         name = request.playerEntity.name,
         money = json.encode(request.playerEntity.money),
         charinfo = json.encode(request.playerEntity.charinfo),
-        job = json.encode(request.playerEntity.job),
-        gang = json.encode(request.playerEntity.gang),
+        job = json.encode(request.playerEntity.job?.name == 'unemployed' and request.playerEntity.job.unregistered or request.playerEntity.job),
+        gang = json.encode(request.playerEntity.gang?.name == 'none' and request.playerEntity.gang.unregistered or request.playerEntity.gang),
         position = json.encode(request.position),
         metadata = json.encode(request.playerEntity.metadata),
         last_logged_out = os.date('%Y-%m-%d %H:%M:%S', request.playerEntity.lastLoggedOut)

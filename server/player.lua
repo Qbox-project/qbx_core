@@ -633,6 +633,17 @@ end
 
 exports('RemovePlayerFromGang', RemovePlayerFromGang)
 
+---A stored group that is not registered may only be registered later, so it is kept until the player gets another one.
+---@param storedGroup? PlayerJob | PlayerGang
+---@param groupName string
+---@return PlayerJob | PlayerGang | nil
+local function getUnregisteredGroup(storedGroup, groupName)
+    if not storedGroup?.name or storedGroup.name == groupName then return end
+
+    storedGroup.grade = type(storedGroup.grade) == 'table' and storedGroup.grade or { level = 0 }
+    return storedGroup
+end
+
 ---@param source? integer if player is online
 ---@param playerData? PlayerEntity|PlayerData
 ---@return Player player
@@ -744,7 +755,8 @@ function CheckPlayerData(source, playerData)
         grade = {
             name = job.grades[jobGrade].name,
             level = jobGrade,
-        }
+        },
+        unregistered = getUnregisteredGroup(playerData.job, jobName),
     }
     if QBX.Shared.ForceJobDefaultDutyAtLogin and (job.defaultDuty ~= nil) then
         playerData.job.onduty = job.defaultDuty
@@ -767,7 +779,8 @@ function CheckPlayerData(source, playerData)
         grade = {
             name = gang.grades[gangGrade].name,
             level = gangGrade
-        }
+        },
+        unregistered = getUnregisteredGroup(playerData.gang, gangName),
     }
     playerData.gangs = gangs or {}
     playerData.position = playerData.position or defaultSpawn
@@ -1124,6 +1137,10 @@ exports('CreatePlayer', CreatePlayer)
 AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
     for src, player in pairs(QBX.Players) do
         local playerData = player.PlayerData
+        if job and playerData.job.name == 'unemployed' and playerData.job.unregistered?.name == jobName then
+            playerData.job = playerData.job.unregistered
+        end
+
         if playerData.job.name == jobName then
             if not job then
                 playerData.job = {
@@ -1170,6 +1187,10 @@ end)
 AddEventHandler('qbx_core:server:onGangUpdate', function(gangName, gang)
     for src, player in pairs(QBX.Players) do
         local playerData = player.PlayerData
+        if gang and playerData.gang.name == 'none' and playerData.gang.unregistered?.name == gangName then
+            playerData.gang = playerData.gang.unregistered
+        end
+
         if playerData.gang.name == gangName then
             if not gang then
                 playerData.gang = {

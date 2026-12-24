@@ -199,6 +199,7 @@
 ---@field isboss boolean
 ---@field bankAuth boolean
 ---@field grade {name: string, level: number}
+---@field unregistered? PlayerJob
 
 ---@class PlayerGang
 ---@field name string
@@ -206,6 +207,7 @@
 ---@field isboss boolean
 ---@field bankAuth boolean
 ---@field grade {name: string, level: number}
+---@field unregistered? PlayerGang
 
 ---@class PlayerSkin
 ---@field citizenid string
