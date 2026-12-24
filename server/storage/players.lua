@@ -221,7 +221,7 @@ end
 
 ---@param filters table<string, any>
 local function handleSearchFilters(filters)
-    if not (filters) then return '', {} end
+    if not filters or not next(filters) then return '', {} end
     local holders = {}
     local clauses = {}
     if filters.license then
@@ -273,7 +273,6 @@ local function handleSearchFilters(filters)
             end
         end
     end
-    if #clauses == 0 then return '', holders end
     return (' WHERE %s'):format(table.concat(clauses, ' AND ')), holders
 end
 
