@@ -389,14 +389,15 @@ function RemovePlayerFromJob(citizenid, jobName)
         return playerNotFound(citizenid)
     end
 
-    if not player.PlayerData.jobs[jobName] then
+    local isUnregistered = player.PlayerData.job.name == 'unemployed' and player.PlayerData.job.unregistered?.name == jobName
+    if not player.PlayerData.jobs[jobName] and not isUnregistered then
         return true
     end
 
     storage.removePlayerFromJob(citizenid, jobName)
     player.PlayerData.jobs[jobName] = nil
 
-    if player.PlayerData.job.name == jobName then
+    if player.PlayerData.job.name == jobName or isUnregistered then
         local job = GetJob('unemployed')
         assert(job ~= nil, 'cannot find unemployed job. Does it exist in shared/jobs.lua?')
         player.PlayerData.job = toPlayerJob('unemployed', job, 0)
@@ -599,14 +600,15 @@ function RemovePlayerFromGang(citizenid, gangName)
         return playerNotFound(citizenid)
     end
 
-    if not player.PlayerData.gangs[gangName] then
+    local isUnregistered = player.PlayerData.gang.name == 'none' and player.PlayerData.gang.unregistered?.name == gangName
+    if not player.PlayerData.gangs[gangName] and not isUnregistered then
         return true
     end
 
     storage.removePlayerFromGang(citizenid, gangName)
     player.PlayerData.gangs[gangName] = nil
 
-    if player.PlayerData.gang.name == gangName then
+    if player.PlayerData.gang.name == gangName or isUnregistered then
         local gang = GetGang('none')
         assert(gang ~= nil, 'cannot find none gang. Does it exist in shared/gangs.lua?')
         player.PlayerData.gang = {
