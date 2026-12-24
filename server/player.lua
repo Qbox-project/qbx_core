@@ -1226,12 +1226,10 @@ function SaveOffline(playerData)
         return
     end
 
-    CreateThread(function()
-        storage.upsertPlayerEntity({
-            playerEntity = playerData,
-            position = playerData.position
-        })
-    end)
+    storage.upsertPlayerEntity({
+        playerEntity = playerData,
+        position = playerData.position
+    })
     assert(GetResourceState('qb-inventory') ~= 'started', 'qb-inventory is not compatible with qbx_core. use ox_inventory instead')
     lib.print.verbose(('%s OFFLINE PLAYER SAVED!'):format(playerData.name))
 end
