@@ -32,6 +32,7 @@ end
 local function giveStarterItems(source)
     if GetResourceState('ox_inventory') == 'missing' then return end
     while not exports.ox_inventory:GetInventory(source) do
+        if not QBX.Players[source] then return end
         Wait(100)
     end
     for i = 1, #starterItems do
