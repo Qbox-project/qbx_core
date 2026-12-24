@@ -9,7 +9,7 @@ return {
     joiningTimeoutSeconds = 0,
 
     ---Amount of seconds after leaving the server during which a player who reconnects is placed at the front of their sub-queue.
-    ---Set to 0 to disable.
+    ---Players who were kicked or banned don't get a grace period. Set to 0 to disable.
     gracePeriodSeconds = 0,
 
     ---@class AdaptiveCardTextOptions
