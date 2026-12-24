@@ -35,12 +35,13 @@ AddEventHandler('playerJoining', function()
 end)
 
 ---@param reason string
-AddEventHandler('playerDropped', function(reason)
+---@param clientDropReason integer
+AddEventHandler('playerDropped', function(reason, _, clientDropReason)
     local src = source --[[@as string]]
     local license = GetPlayerIdentifierByType(src, 'license2') or GetPlayerIdentifierByType(src, 'license')
     if license then
         usedLicenses[license] = nil
-        if queue then
+        if queue and clientDropReason ~= 1 then -- 1 = dropped by a script, e.g. kicked or banned
             queue.markPlayerLeft(license)
         end
     end
