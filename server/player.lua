@@ -145,10 +145,12 @@ function Login(source, citizenid, newData)
         return false
     end
 
-    if QBX.Players[source] or loginsInProgress[source] then
+    if QBX.Players[source] then
         dropForExploit(source, ('%s [%s] Dropped for attempting to login twice'):format(GetPlayerName(tostring(source)), tostring(source)))
         return false
     end
+
+    if loginsInProgress[source] then return false end
 
     loginsInProgress[source] = true
     local ok, result = pcall(login, source, citizenid, newData)
