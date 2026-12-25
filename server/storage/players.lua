@@ -378,24 +378,28 @@ end
 ---@param citizenid string
 ---@return table<string, integer> jobs
 ---@return table<string, integer> gangs
+---@return table<GroupType, table<string, integer>> unregistered jobs and gangs that are not registered with this grade
 local function fetchPlayerGroups(citizenid)
     local groups = MySQL.query.await('SELECT `group`, type, grade FROM player_groups WHERE citizenid = ?', {citizenid})
-    local jobs = {}
-    local gangs = {}
+    local valid = { [GroupType.JOB] = {}, [GroupType.GANG] = {} }
+    local unregistered = { [GroupType.JOB] = {}, [GroupType.GANG] = {} }
     for i = 1, #groups do
         local group = groups[i]
+        local target = unregistered
         local validGroup = (group.type == GroupType.JOB and GetJob or GetGang)(group.group)
         if not validGroup then
             lib.print.warn(('Invalid group %s found in player_groups table, Does it exist in shared/%ss.lua?'):format(group.group, group.type))
         elseif not validGroup.grades?[group.grade] then
             lib.print.warn(('Invalid grade %s found in player_groups table for %s %s, Does it exist in shared/%ss.lua?'):format(group.grade, group.type, group.group, group.type))
-        elseif group.type == GroupType.JOB then
-            jobs[group.group] = group.grade
-        elseif group.type == GroupType.GANG then
-            gangs[group.group] = group.grade
+        else
+            target = valid
+        end
+
+        if target[group.type] then
+            target[group.type][group.group] = group.grade
         end
     end
-    return jobs, gangs
+    return valid[GroupType.JOB], valid[GroupType.GANG], unregistered
 end
 
 ---@param group string
