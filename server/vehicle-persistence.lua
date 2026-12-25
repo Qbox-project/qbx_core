@@ -238,6 +238,22 @@ local function saveAllVehicle()
     end
 end
 
+---@param request { coords: vector4, id: number, model: string, props: table }
+local function processSpawnRequest(request)
+    if isVehicleSpawned(request.id) then return end
+
+    local _, veh = qbx.spawnVehicle({
+        spawnSource = vec4(request.coords.x, request.coords.y, request.coords.z, request.coords.w),
+        model = request.model,
+        props = request.props
+    })
+
+    TriggerClientEvent('qbx_core:client:removeVehZone', -1, request.id)
+    cachedVehicles[request.id] = nil
+    Entity(veh).state:set('vehicleid', request.id, false)
+    config.setVehicleLock(veh, config.persistence.lockState)
+end
+
 ---@param coords vector4
 ---@param id number
 ---@param model string
@@ -258,18 +274,9 @@ local function spawnVehicle(coords, id, model, props)
         CreateThread(function()
             while #vehicleSpawnQueue > 0 do
                 local request = table.remove(vehicleSpawnQueue, 1)
-
-                if not isVehicleSpawned(request.id) then
-                    local _, veh = qbx.spawnVehicle({
-                        spawnSource = vec4(request.coords.x, request.coords.y, request.coords.z, request.coords.w),
-                        model = request.model,
-                        props = request.props
-                    })
-
-                    TriggerClientEvent('qbx_core:client:removeVehZone', -1, request.id)
-                    cachedVehicles[request.id] = nil
-                    Entity(veh).state:set('vehicleid', request.id, false)
-                    config.setVehicleLock(veh, config.persistence.lockState)
+                local success, err = pcall(processSpawnRequest, request)
+                if not success then
+                    lib.print.error(('could not spawn vehicle %s: %s'):format(request.id, err))
                 end
             end
 
