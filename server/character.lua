@@ -77,6 +77,8 @@ end)
 ---@param source Source
 ---@param citizenId string
 local function loadCharacter(source, citizenId)
+    if type(citizenId) ~= 'string' then return end
+
     local success = Login(source, citizenId)
     if not success then return end
 
