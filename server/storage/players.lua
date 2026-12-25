@@ -24,6 +24,17 @@ local function createUsersTable()
     MySQL.query('CREATE INDEX IF NOT EXISTS `idx_users_discord` ON `users` (`discord`)')
 end
 
+---qbx_core.sql of 1.18.1 to 1.21.0 limited the name to 50 characters. Players with a longer one could not be saved
+local function widenPlayerNames()
+    local length = MySQL.scalar.await([[
+        SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'players' AND COLUMN_NAME = 'name'
+    ]])
+    if not length or length >= 255 then return end
+
+    MySQL.query('ALTER TABLE `players` MODIFY COLUMN `name` varchar(255) NOT NULL COLLATE utf8mb4_unicode_ci')
+end
+
 ---@param identifiers table<PlayerIdentifier, string>
 ---@return number?
 local function createUser(identifiers)
@@ -494,6 +505,7 @@ end)
 
 return {
     createUsersTable = createUsersTable,
+    widenPlayerNames = widenPlayerNames,
     createUser = createUser,
     fetchUserByIdentifier = fetchUserByIdentifier,
     insertBan = insertBan,
