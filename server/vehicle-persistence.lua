@@ -334,21 +334,8 @@ RegisterNetEvent('qbx_core:server:spawnVehicle', function(id, coords)
 end)
 
 RegisterNetEvent('qbx_core:server:vehiclePositionChanged', function(netId)
-    local src = source
-
-    local ped = GetPlayerPed(src)
     local vehicle = NetworkGetEntityFromNetworkId(netId)
+    if not canReportVehicle(source, vehicle) then return end
 
-    local vehicleId = getVehicleId(vehicle)
-    if not vehicleId then return end
-
-    local pedCoords = GetEntityCoords(ped)
-    local vehicleCoords = GetEntityCoords(vehicle)
-    local vehicleHeading = GetEntityHeading(vehicle)
-
-    if #(pedCoords - vehicleCoords) > 10.0 then
-        return
-    end
-
-    saveVehicle(vehicle, vehicleCoords, vehicleHeading)
+    saveVehicle(vehicle, GetEntityCoords(vehicle), GetEntityHeading(vehicle))
 end)
