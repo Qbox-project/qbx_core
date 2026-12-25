@@ -232,15 +232,8 @@ local function awaitPlayerQueue(source, license, deferrals)
         return
     end
 
-    local data = playerDatas[license]
-
-    if data and DoesPlayerExist(data.source --[[@as string]]) then
-        deferrals.done(locale('error.already_in_queue'))
-        return
-    end
-
-    if not data then
-        local subQueueIndex
+    local subQueueIndex
+    if not playerDatas[license] then
         for i = 1, #subQueues do
             local predicate = subQueues[i].predicate
             if not predicate or predicate(source) then
@@ -254,6 +247,18 @@ local function awaitPlayerQueue(source, license, deferrals)
             return
         end
 
+        -- a predicate can wait, so the player may have left or reconnected meanwhile
+        if not DoesPlayerExist(source --[[@as string]]) then return end
+    end
+
+    local data = playerDatas[license]
+
+    if data and DoesPlayerExist(data.source --[[@as string]]) then
+        deferrals.done(locale('error.already_in_queue'))
+        return
+    end
+
+    if not data then
         if consumeGracePeriod(license) then
             enqueueInGracePeriod(license, subQueueIndex)
         else
