@@ -187,10 +187,12 @@ local function fetchSavedPlayer(citizenid)
     return storage.fetchPlayerEntity(citizenid)
 end
 
----A save that is still pending would insert the character again.
+---A loaded character or a save that is still pending would insert the character again.
 ---@param citizenid string
 ---@return boolean success
 local function deleteSavedPlayer(citizenid)
+    if GetPlayerByCitizenId(citizenid) then return false end
+
     waitForPendingSaves(citizenid)
     return storage.deletePlayer(citizenid)
 end
@@ -1827,6 +1829,8 @@ exports('GetMoney', GetMoney)
 ---@return boolean success
 function DeleteCharacter(source, citizenid)
     if type(citizenid) ~= 'string' then return false end
+
+    while logoutsInProgress[source] do Wait(10) end
 
     local license, license2 = GetPlayerIdentifierByType(source --[[@as string]], 'license'), GetPlayerIdentifierByType(source --[[@as string]], 'license2')
     local result, success = storage.fetchPlayerEntity(citizenid)?.license, false
