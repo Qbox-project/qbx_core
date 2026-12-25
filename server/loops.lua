@@ -18,7 +18,8 @@ local function forEachPlayerStaggered(handler)
     for i = 1, #sources do
         local player = QBX.Players[sources[i]]
         if player then
-            handler(sources[i], player)
+            local success, err = pcall(handler, sources[i], player)
+            if not success then lib.print.error(err) end
         end
         if i % PLAYERS_PER_BATCH == 0 then
             Wait(0)
