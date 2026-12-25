@@ -1,11 +1,36 @@
 local enable = GetConvar('qbx:enableVehiclePersistence', 'false') == 'true'
 local full = GetConvar('qbx:vehiclePersistenceType', 'semi') == 'full'
 
+---@class VehicleServerValues
+---@field persisted? boolean
+---@field vehicleid? integer
+---@field plate? string
+
+---Values set by the server. The client that owns a vehicle can also change its states and its plate.
+---@type table<string, VehicleServerValues> by the name of the vehicle's state bag
+local serverValues = {}
+
+---@param bagName string
+---@param key 'persisted' | 'vehicleid' | 'plate'
+---@param value any
+local function setServerValue(bagName, key, value)
+    serverValues[bagName] = serverValues[bagName] or {}
+    serverValues[bagName][key] = value
+end
+
+---@param vehicle number
+---@return string
+local function getBagName(vehicle)
+    return ('entity:%d'):format(NetworkGetNetworkIdFromEntity(vehicle))
+end
+
 ---A persisted vehicle will respawn when deleted. Only works for player owned vehicles.
 ---Vehicles spawned using lib are automatically persisted
 ---@param vehicle number
-local function enablePersistence(vehicle)
+---@param plate? string stored plate, by default the plate the vehicle has at this moment
+local function enablePersistence(vehicle, plate)
     Entity(vehicle).state:set('persisted', true, true)
+    if enable then setServerValue(getBagName(vehicle), 'plate', plate or GetVehicleNumberPlateText(vehicle)) end
 end
 
 exports('EnablePersistence', enablePersistence)
@@ -22,8 +47,35 @@ if not enable then return end
 
 assert(lib.checkDependency('qbx_vehicles', '1.4.1', true))
 
-local function getVehicleId(vehicle)
-    return Entity(vehicle).state.vehicleid or exports.qbx_vehicles:GetVehicleIdByPlate(GetVehicleNumberPlateText(vehicle))
+for _, key in ipairs({ 'persisted', 'vehicleid' }) do
+    AddStateBagChangeHandler(key, '', function(bagName, _, value, writer)
+        if writer == 0 then setServerValue(bagName, key, value) end
+    end)
+end
+
+---@param vehicle number
+---@return VehicleServerValues
+local function getServerValues(vehicle)
+    return serverValues[getBagName(vehicle)] or {}
+end
+
+---@param values VehicleServerValues
+---@return integer?
+local function getVehicleId(values)
+    return values.vehicleid or values.plate and exports.qbx_vehicles:GetVehicleIdByPlate(values.plate)
+end
+
+---@param vehicle number
+---@param vehicleId integer
+---@param options { props?: table, coords?: vector4 }
+local function storeVehicle(vehicle, vehicleId, options)
+    -- older versions of qbx_vehicles only look at the state, which the client can change
+    if DoesEntityExist(vehicle) and Entity(vehicle).state.vehicleid ~= vehicleId then
+        Entity(vehicle).state:set('vehicleid', vehicleId, false)
+    end
+
+    options.vehicleId = vehicleId
+    exports.qbx_vehicles:SaveVehicle(vehicle, options)
 end
 
 local maxReportDistance <const> = 10.0
@@ -85,7 +137,7 @@ RegisterNetEvent('qbx_core:server:vehiclePropsChanged', function(netId, diff)
         if not canReportVehicle(src, vehicle) then return end
     end
 
-    local vehicleId = getVehicleId(vehicle)
+    local vehicleId = getVehicleId(getServerValues(vehicle))
     if not vehicleId then return end
 
     local props = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)?.props
@@ -135,9 +187,7 @@ RegisterNetEvent('qbx_core:server:vehiclePropsChanged', function(netId, diff)
         props.tyres = diff.tyres ~= 'deleted' and diff.tyres or nil
     end
 
-    exports.qbx_vehicles:SaveVehicle(vehicle, {
-        props = props,
-    })
+    storeVehicle(vehicle, vehicleId, { props = props })
 end)
 
 local function getPedsInVehicleSeats(vehicle)
@@ -157,17 +207,19 @@ local function getPedsInVehicleSeats(vehicle)
 end
 
 AddEventHandler('entityRemoved', function(entity)
-    if not Entity(entity).state.persisted then return end
+    local values = getServerValues(entity)
+    serverValues[getBagName(entity)] = nil
+    if not values.persisted then return end
+
     local sessionId = Entity(entity).state.sessionId
     local coords = GetEntityCoords(entity)
     local heading = GetEntityHeading(entity)
     local bucket = GetEntityRoutingBucket(entity)
     local passengers = getPedsInVehicleSeats(entity)
 
-    local vehicleId = getVehicleId(entity)
-    if not vehicleId then return end
-
-    local playerVehicle = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)
+    local vehicleId = getVehicleId(values)
+    local playerVehicle = vehicleId and exports.qbx_vehicles:GetPlayerVehicle(vehicleId)
+    if not playerVehicle then return end
 
     if DoesEntityExist(entity) then
         Entity(entity).state:set('persisted', nil, true)
@@ -175,7 +227,7 @@ AddEventHandler('entityRemoved', function(entity)
     end
 
     local _, veh = qbx.spawnVehicle({
-        model = playerVehicle.props.model,
+        model = playerVehicle.modelName or playerVehicle.props.model,
         spawnSource = vec4(coords.x, coords.y, coords.z, heading),
         bucket = bucket,
         props = playerVehicle.props
@@ -204,7 +256,8 @@ local function isVehicleSpawned(id)
 
     for i = 1, #vehicles do
         local vehicle = vehicles[i]
-        if Entity(vehicle).state.vehicleid == id then
+        -- only the state is left of a vehicle that was spawned before this resource restarted
+        if getServerValues(vehicle).vehicleid == id or Entity(vehicle).state.vehicleid == id then
             return true
         end
     end
@@ -223,7 +276,7 @@ end
 
 ---@param vehicle number
 local function saveVehicle(vehicle)
-    local vehicleId = getVehicleId(vehicle)
+    local vehicleId = getVehicleId(getServerValues(vehicle))
     if not vehicleId then return end
 
     local props = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)?.props
@@ -234,10 +287,7 @@ local function saveVehicle(vehicle)
     props.tankHealth = GetVehiclePetrolTankHealth(vehicle)
     props.dirtLevel = GetVehicleDirtLevel(vehicle)
 
-    exports.qbx_vehicles:SaveVehicle(vehicle, {
-        props = props,
-        coords = getSpawnCoords(vehicle)
-    })
+    storeVehicle(vehicle, vehicleId, { props = props, coords = getSpawnCoords(vehicle) })
 end
 
 --- Save all vehicle positions to the database
@@ -245,7 +295,7 @@ local function saveAllVehicle()
     local vehicles = GetGamePool('CVehicle')
     for i = 1, #vehicles do
         local vehicle = vehicles[i]
-        if DoesEntityExist(vehicle) and Entity(vehicle).state.persisted then
+        if DoesEntityExist(vehicle) and getServerValues(vehicle).persisted then
             saveVehicle(vehicle)
         end
     end
@@ -350,5 +400,8 @@ RegisterNetEvent('qbx_core:server:vehiclePositionChanged', function(netId)
     local vehicle = NetworkGetEntityFromNetworkId(netId)
     if not canReportVehicle(source, vehicle) then return end
 
-    exports.qbx_vehicles:SaveVehicle(vehicle, { coords = getSpawnCoords(vehicle) })
+    local vehicleId = getVehicleId(getServerValues(vehicle))
+    if not vehicleId then return end
+
+    storeVehicle(vehicle, vehicleId, { coords = getSpawnCoords(vehicle) })
 end)
