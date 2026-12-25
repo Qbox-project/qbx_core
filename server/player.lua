@@ -96,6 +96,29 @@ local function groupNotFound(code, name)
     }
 end
 
+---@param memberships table<string, integer>
+---@param limit integer
+---@param groupName string
+---@param replacedGroup? string membership that ends before the new one is added
+---@return boolean
+local function isLimitReached(memberships, limit, groupName, replacedGroup)
+    if groupName ~= replacedGroup and memberships[groupName] then return false end
+
+    local count = qbx.table.size(memberships)
+    return (replacedGroup and memberships[replacedGroup] and count - 1 or count) >= limit
+end
+
+---@param code 'max_jobs' | 'max_gangs'
+---@param groups 'jobs' | 'gangs'
+---@return false
+---@return ErrorResult
+local function limitReached(code, groups)
+    return false, {
+        code = code,
+        message = ('player already has maximum amount of %s allowed'):format(groups)
+    }
+end
+
 ---@param name string
 ---@return string
 local function toOxAccountName(name)
@@ -348,6 +371,10 @@ function SetJob(identifier, jobName, grade)
     end
 
     if setJobReplaces and player.PlayerData.job.name ~= 'unemployed' then
+        if jobName ~= 'unemployed' and isLimitReached(player.PlayerData.jobs, maxJobsPerPlayer, jobName, player.PlayerData.job.name) then
+            return limitReached('max_jobs', 'jobs')
+        end
+
         local success, errorResult = RemovePlayerFromJob(player.PlayerData.citizenid, player.PlayerData.job.name)
 
         if not success then
@@ -491,11 +518,8 @@ function AddPlayerToJob(citizenid, jobName, grade)
         return true
     end
 
-    if qbx.table.size(player.PlayerData.jobs) >= maxJobsPerPlayer and not player.PlayerData.jobs[jobName] then
-        return false, {
-            code = 'max_jobs',
-            message = 'player already has maximum amount of jobs allowed'
-        }
+    if isLimitReached(player.PlayerData.jobs, maxJobsPerPlayer, jobName) then
+        return limitReached('max_jobs', 'jobs')
     end
 
     storage.addPlayerToJob(citizenid, jobName, grade)
@@ -593,6 +617,10 @@ function SetGang(identifier, gangName, grade)
     end
 
     if setGangReplaces and player.PlayerData.gang.name ~= 'none' then
+        if gangName ~= 'none' and isLimitReached(player.PlayerData.gangs, maxGangsPerPlayer, gangName, player.PlayerData.gang.name) then
+            return limitReached('max_gangs', 'gangs')
+        end
+
         local success, errorResult = RemovePlayerFromGang(player.PlayerData.citizenid, player.PlayerData.gang.name)
 
         if not success then
@@ -702,11 +730,8 @@ function AddPlayerToGang(citizenid, gangName, grade)
         return true
     end
 
-    if qbx.table.size(player.PlayerData.gangs) >= maxGangsPerPlayer and not player.PlayerData.gangs[gangName] then
-        return false, {
-            code = 'max_gangs',
-            message = 'player already has maximum amount of gangs allowed'
-        }
+    if isLimitReached(player.PlayerData.gangs, maxGangsPerPlayer, gangName) then
+        return limitReached('max_gangs', 'gangs')
     end
 
     storage.addPlayerToGang(citizenid, gangName, grade)
