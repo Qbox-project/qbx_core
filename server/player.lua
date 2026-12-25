@@ -1605,7 +1605,9 @@ function SetMetadata(identifier, metadata, value)
         end
 
         if (metadata == 'isdead' or metadata == 'inlaststand') then
-            playerState:set('canUseWeapons', not value, true)
+            -- some medical scripts never reset inlaststand, so it does not count while isdead changes
+            local isStillDead = metadata == 'inlaststand' and player.PlayerData.metadata.isdead
+            playerState:set('canUseWeapons', not (value or isStillDead), true)
         end
     end
 
