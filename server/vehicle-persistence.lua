@@ -352,6 +352,9 @@ lib.callback.register('qbx_core:server:getVehiclesToSpawn', function()
     return cachedVehicles
 end)
 
+-- Clients call the callback above with every version of qbx_vehicles
+assert(lib.checkDependency('qbx_vehicles', '1.5.0', true))
+
 AddEventHandler('onResourceStart', function(resourceName)
     if resourceName ~= 'qbx_vehicles' then return end
 
