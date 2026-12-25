@@ -22,7 +22,8 @@
     "no_match_character_registration": "Sono consentite solo lettere, non sono ammessi spazi finali e le parole devono iniziare con una lettera maiuscola nei campi di input. Puoi comunque aggiungere parole separate da spazi.",
     "already_in_queue": "Sei già in coda.",
     "no_subqueue": "Non sei stato inserito in nessuna sottocoda.",
-    "character_delete_failed": "Eliminazione del personaggio non riuscita. Riprova."
+    "character_delete_failed": "Eliminazione del personaggio non riuscita. Riprova.",
+    "character_create_failed": "Creazione del personaggio non riuscita. Riprova."
   },
   "success": {
     "server_opened": "Il server ora è aperto",
