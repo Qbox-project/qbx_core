@@ -276,7 +276,8 @@ end
 ---@param newData? PlayerEntity
 ---@return boolean success
 function Login(source, citizenid, newData)
-    if not source or source == '' then
+    source = tonumber(source) --[[@as Source]]
+    if not source then
         lib.print.error('No source given at login stage')
         return false
     end
