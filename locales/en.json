@@ -23,6 +23,7 @@
         "already_in_queue": "You are already in queue.",
         "no_subqueue": "You were not let in any sub-queue.",
         "character_delete_failed": "Character deletion failed. Please try again.",
+        "character_create_failed": "Character creation failed. Please try again.",
         "not_optin": "You are not opted in for admin duty. (/optin to toggle)"
     },
     "success": {

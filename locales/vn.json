@@ -22,7 +22,8 @@
         "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
         "already_in_queue": "You are already in queue.",
         "no_subqueue": "You were not let in any sub-queue.",
-        "character_delete_failed": "Xóa nhân vật thất bại. Vui lòng thử lại."
+        "character_delete_failed": "Xóa nhân vật thất bại. Vui lòng thử lại.",
+        "character_create_failed": "Tạo nhân vật thất bại. Vui lòng thử lại."
     },
     "success": {
         "server_opened": "The server has been opened",

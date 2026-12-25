@@ -4,6 +4,7 @@ local defaultSpawn = require 'config.shared'.defaultSpawn
 if config.characters.useExternalCharacters then return end
 
 local previewCam
+local selectionCount = 0
 local randomLocation = config.characters.locations[math.random(1, #config.characters.locations)]
 
 local randomPeds = {
@@ -316,6 +317,7 @@ local function createCharacter(cid)
     end
 
     DoScreenFadeOut(150)
+    local selection = selectionCount
     local newData = lib.callback.await('qbx_core:server:createCharacter', false, {
         firstname = capString(dialog[1]),
         lastname = capString(dialog[2]),
@@ -324,6 +326,14 @@ local function createCharacter(cid)
         birthdate = dialog[5],
         cid = cid
     })
+
+    if selection ~= selectionCount then return true end -- a logout opened the selection again
+
+    if not newData then
+        DoScreenFadeIn(150)
+        Notify(locale('error.character_create_failed'), 'error')
+        return false
+    end
 
     if GetResourceState('qbx_spawn') == 'missing' then
         spawnDefault()
@@ -340,6 +350,8 @@ local function createCharacter(cid)
 end
 
 local function chooseCharacter()
+    selectionCount += 1
+
     ---@type PlayerEntity[], integer
     local characters, amount = lib.callback.await('qbx_core:server:getCharacters')
     local firstCharacterCitizenId = characters[1] and characters[1].citizenid

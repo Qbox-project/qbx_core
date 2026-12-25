@@ -22,7 +22,8 @@
         "no_match_character_registration": "Muuta kuin kirjaimia ei sallita, loppuviivaa ei sallita ja sanat on aloitettava isolla kirjaimella. Välilyönnit sanojen välissä ovat sallittuja.",
         "already_in_queue": "Olet jo jonossa.",
         "no_subqueue": "Sinua ei lisätty mihinkään alajonoon.",
-        "character_delete_failed": "Hahmon poistaminen epäonnistui. Yritä uudelleen."
+        "character_delete_failed": "Hahmon poistaminen epäonnistui. Yritä uudelleen.",
+        "character_create_failed": "Hahmon luominen epäonnistui. Yritä uudelleen."
     },
     "success": {
         "server_opened": "Palvelin on avattu",

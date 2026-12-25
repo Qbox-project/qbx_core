@@ -169,6 +169,7 @@ local function createCharacter(source, data)
 
     local itemsGiven, err = pcall(giveStarterItems, source)
     if not itemsGiven then lib.print.error(('could not give starter items to %s: %s'):format(GetPlayerName(source), err)) end
+    if not QBX.Players[source] then return end
 
     lib.print.info(('%s has created a character'):format(GetPlayerName(source)))
     return newData

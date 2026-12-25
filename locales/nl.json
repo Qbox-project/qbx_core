@@ -23,6 +23,7 @@
         "already_in_queue": "You are already in queue.",
         "no_subqueue": "You were not let in any sub-queue.",
         "character_delete_failed": "Het verwijderen van het personage is mislukt. Probeer het opnieuw.",
+        "character_create_failed": "Het aanmaken van het personage is mislukt. Probeer het opnieuw.",
         "not_optin": "Je bent niet aangemeld voor administratieve taken. (/optin om te schakelen)"
     },
     "success": {

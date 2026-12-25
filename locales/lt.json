@@ -22,7 +22,8 @@
         "no_match_character_registration": "Bet kokie simboliai, išskyrus raides yra neleidžiami, pabaigoje negali būti tarpų ir žodžiai turi prasidėti didžiąja raide. Tačiau žodžius galima įvesti su tarpu tarp jų.",
         "already_in_queue": "Jūs jau esate eilėje.",
         "no_subqueue": "Jūs nebuvote priskirtas jokiai papildomai eilei.",
-        "character_delete_failed": "Nepavyko ištrinti veikėjo. Bandykite dar kartą."
+        "character_delete_failed": "Nepavyko ištrinti veikėjo. Bandykite dar kartą.",
+        "character_create_failed": "Nepavyko sukurti veikėjo. Bandykite dar kartą."
     },
     "success": {
         "server_opened": "Serveris buvo atidarytas",

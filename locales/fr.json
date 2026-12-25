@@ -22,7 +22,8 @@
         "no_match_character_registration": "Les champs doivent contenir uniquement des lettres, commencer par une majuscule et ne pas finir par un espace. Vous pouvez ajouter plusieurs mots séparés par des espaces.",
         "already_in_queue": "Vous êtes déjà dans la file d'attente.",
         "no_subqueue": "Vous n’êtes pas autorisé à rejoindre la file d’attente.",
-        "character_delete_failed": "La suppression du personnage a échoué. Veuillez réessayer."
+        "character_delete_failed": "La suppression du personnage a échoué. Veuillez réessayer.",
+        "character_create_failed": "La création du personnage a échoué. Veuillez réessayer."
     },
     "success": {
         "server_opened": "Le serveur a été ouvert",
