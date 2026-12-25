@@ -176,10 +176,23 @@ local function saveOfflineInBackground(playerData)
 end
 
 ---@param citizenid string
+local function waitForPendingSaves(citizenid)
+    while isPending(pendingSaves[citizenid]) do Wait(10) end
+end
+
+---@param citizenid string
 ---@return PlayerEntity?
 local function fetchSavedPlayer(citizenid)
-    while isPending(pendingSaves[citizenid]) do Wait(10) end
+    waitForPendingSaves(citizenid)
     return storage.fetchPlayerEntity(citizenid)
+end
+
+---A save that is still pending would insert the character again.
+---@param citizenid string
+---@return boolean success
+local function deleteSavedPlayer(citizenid)
+    waitForPendingSaves(citizenid)
+    return storage.deletePlayer(citizenid)
 end
 
 ---Runs `fn` under a lock of the offline character. Others take it over after 10 seconds, so it can't block forever.
@@ -1805,7 +1818,7 @@ function DeleteCharacter(source, citizenid)
     if not result then return false end
 
     if license == result or license2 == result then
-        success = withCharacterLock(citizenid, storage.deletePlayer, citizenid)
+        success = withCharacterLock(citizenid, deleteSavedPlayer, citizenid)
         if success then
             logger.log({
                 source = 'qbx_core',
@@ -1836,13 +1849,15 @@ lib.callback.register('qbx_core:server:deleteCharacter', DeleteCharacter)
 function ForceDeleteCharacter(citizenid)
     local playerEntity = storage.fetchPlayerEntity(citizenid)
     if playerEntity and playerEntity.license then
-        local player = GetPlayerByCitizenId(citizenid)
-        if player then
-            DropPlayer(player.PlayerData.source --[[@as string]], 'An admin deleted the character which you are currently using')
-        end
-
         CreateThread(function()
-            local success = withCharacterLock(citizenid, storage.deletePlayer, citizenid)
+            local success = withCharacterLock(citizenid, function()
+                local player = GetPlayerByCitizenId(citizenid)
+                if player then
+                    DropPlayer(player.PlayerData.source --[[@as string]], 'An admin deleted the character which you are currently using')
+                end
+
+                return deleteSavedPlayer(citizenid)
+            end)
             if success then
                 logger.log({
                     source = 'qbx_core',
