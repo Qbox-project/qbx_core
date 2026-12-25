@@ -262,8 +262,9 @@ local function login(source, citizenid, newData)
 
     newData.userId = userId
 
-    local player = CheckPlayerData(source, newData)
-    Save(player.PlayerData.source)
+    if not CheckPlayerData(source, newData) then return false end
+
+    Save(source)
     return true
 end
 
@@ -784,7 +785,7 @@ end
 ---@param source? integer if player is online
 ---@param playerData? PlayerEntity|PlayerData
 ---@param isStored? boolean true if the data comes from the database
----@return Player player
+---@return Player? player nil if the player left meanwhile
 function CheckPlayerData(source, playerData, isStored)
     playerData = playerData or {}
     ---@diagnostic disable-next-line: param-type-mismatch
@@ -923,6 +924,9 @@ function CheckPlayerData(source, playerData, isStored)
     playerData.gangs = gangs or {}
     playerData.position = playerData.position or defaultSpawn
     playerData.items = {}
+
+    if source and not DoesPlayerExist(source --[[@as string]]) then return end
+
     return CreatePlayer(playerData --[[@as PlayerData]], Offline, isStored)
 end
 
