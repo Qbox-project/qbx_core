@@ -92,7 +92,8 @@ function GetVehicleClass(model)
                 local playerId = players[math.random(#players)]
                 -- this *may* fail, but we still need to resolve our promise
                 pcall(function()
-                    vehicleClasses = lib.callback.await('qbx_core:client:getVehicleClasses', playerId)
+                    local classes = lib.callback.await('qbx_core:client:getVehicleClasses', playerId)
+                    vehicleClasses = type(classes) == 'table' and classes or nil
                 end)
             until vehicleClasses
 
