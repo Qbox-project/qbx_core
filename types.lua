@@ -23,6 +23,7 @@
 ---@field graceSize number Amount of players at the front of the sub-queue who are within their grace period.
 
 ---@class PlayerQueueData
+---@field source? Source connection that holds the place
 ---@field waitingSeconds number
 ---@field subQueueIndex number
 ---@field globalPos number
