@@ -1407,20 +1407,19 @@ function Save(source)
 
     local ped = GetPlayerPed(source)
     local playerState = Player(source)?.state
-    local pcoords = playerData.position
-    if not playerState.inApartment and not playerState.inProperty then
-        local coords = GetEntityCoords(ped)
-        pcoords = vec4(coords.x, coords.y, coords.z, GetEntityHeading(ped))
-    end
 
     if playerState.isLoggedIn then
-        -- Before spawning, this ped is only a preview and does not have the
-        -- character's saved health. Keep stored vitals if selection is aborted.
+        -- Before spawning, the ped is only a preview, so the stored position and health stay
+        if not playerState.inApartment and not playerState.inProperty then
+            local coords = GetEntityCoords(ped)
+            playerData.position = vec4(coords.x, coords.y, coords.z, GetEntityHeading(ped))
+        end
+
         playerData.metadata.health = GetEntityHealth(ped)
         playerData.metadata.armor = GetPedArmour(ped)
     end
 
-    saveInBackground(playerData, pcoords, CreateThread)
+    saveInBackground(playerData, playerData.position, CreateThread)
     assert(GetResourceState('qb-inventory') ~= 'started', 'qb-inventory is not compatible with qbx_core. use ox_inventory instead')
     lib.print.verbose(('%s PLAYER SAVED!'):format(playerData.name))
 end
