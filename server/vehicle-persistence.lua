@@ -212,31 +212,31 @@ local function isVehicleSpawned(id)
     return false
 end
 
---- Save the vehicle position to the database
+---Aircraft spawn a bit higher than they stood.
 ---@param vehicle number
----@param coords vector3
----@param heading number
-local function saveVehicle(vehicle, coords, heading)
+---@return vector4
+local function getSpawnCoords(vehicle)
+    local coords, vehicleType = GetEntityCoords(vehicle), GetVehicleType(vehicle)
+    local height = (vehicleType == 'heli' or vehicleType == 'plane') and 1.0 or 0.0
+    return vec4(coords.x, coords.y, coords.z + height, GetEntityHeading(vehicle))
+end
+
+---@param vehicle number
+local function saveVehicle(vehicle)
     local vehicleId = getVehicleId(vehicle)
     if not vehicleId then return end
 
     local props = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)?.props
     if not props then return end
 
-    local type = GetVehicleType(vehicle)
-
     props.bodyHealth = GetVehicleBodyHealth(vehicle)
     props.engineHealth = GetVehicleEngineHealth(vehicle)
     props.tankHealth = GetVehiclePetrolTankHealth(vehicle)
     props.dirtLevel = GetVehicleDirtLevel(vehicle)
 
-    if type == 'heli' or type == 'plane' then
-        coords = vec3(coords.x, coords.y, coords.z + 1.0)
-    end
-
     exports.qbx_vehicles:SaveVehicle(vehicle, {
         props = props,
-        coords = vec4(coords.x, coords.y, coords.z, heading)
+        coords = getSpawnCoords(vehicle)
     })
 end
 
@@ -246,7 +246,7 @@ local function saveAllVehicle()
     for i = 1, #vehicles do
         local vehicle = vehicles[i]
         if DoesEntityExist(vehicle) and Entity(vehicle).state.persisted then
-            saveVehicle(vehicle, GetEntityCoords(vehicle), GetEntityHeading(vehicle))
+            saveVehicle(vehicle)
         end
     end
 end
@@ -350,5 +350,5 @@ RegisterNetEvent('qbx_core:server:vehiclePositionChanged', function(netId)
     local vehicle = NetworkGetEntityFromNetworkId(netId)
     if not canReportVehicle(source, vehicle) then return end
 
-    saveVehicle(vehicle, GetEntityCoords(vehicle), GetEntityHeading(vehicle))
+    exports.qbx_vehicles:SaveVehicle(vehicle, { coords = getSpawnCoords(vehicle) })
 end)
