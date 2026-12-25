@@ -202,8 +202,11 @@ end
 local function fetchPlayerEntity(citizenId)
     ---@type PlayerEntityDatabase
     local player = MySQL.single.await('SELECT userId, citizenid, license, name, charinfo, money, job, gang, position, metadata, UNIX_TIMESTAMP(last_logged_out) AS lastLoggedOutUnix FROM players WHERE citizenid = ?', { citizenId })
-    local charinfo = player and json.decode(player.charinfo)
-    return player and {
+    -- The database ignores case and trailing spaces, but online players are looked up by the exact ID
+    if not player or player.citizenid ~= tostring(citizenId) then return end
+
+    local charinfo = json.decode(player.charinfo)
+    return {
         userId = player.userId,
         citizenid = player.citizenid,
         license = player.license,
@@ -216,7 +219,7 @@ local function fetchPlayerEntity(citizenId)
         position = convertPosition(player.position),
         metadata = json.decode(player.metadata),
         lastLoggedOut = player.lastLoggedOutUnix
-    } or nil
+    }
 end
 
 ---@param filters table<string, any>
