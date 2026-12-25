@@ -17,20 +17,22 @@
         "no_permission": "אין לך גישה לזה",
         "no_waypoint": "נקודת המיקום לא הוגדרה",
         "tp_error": "התרחשה שגיאה במהלך טלפורטציה",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "connecting_database_timeout": "תם הזמן הקצוב לחיבור למסד הנתונים. (האם שרת ה-SQL פועל?)",
+        "connecting_error": "אירעה שגיאה בעת ההתחברות לשרת. (יש לבדוק את קונסולת השרת)",
+        "no_match_character_registration": "בשדות הקלט מותר להשתמש באותיות בלבד, כל מילה חייבת להתחיל באות גדולה ואסור לסיים ברווח. עם זאת, אפשר להזין כמה מילים עם רווחים ביניהן.",
+        "already_in_queue": "את/ה כבר בתור.",
+        "no_subqueue": "לא הוכנסת לאף תת-תור.",
         "character_delete_failed": "מחיקת הדמות נכשלה. אנא נסה שוב.",
-        "character_create_failed": "יצירת הדמות נכשלה. אנא נסה שוב."
+        "character_create_failed": "יצירת הדמות נכשלה. אנא נסה שוב.",
+        "not_optin": "מצב אדמין לא פעיל אצלך. (להפעלה או כיבוי: /optin)"
     },
     "success": {
         "server_opened": "השרת נפתח",
         "server_closed": "השרת נסגר",
         "teleported_waypoint": "נשלחת בטלפורטציה לנקודת המיקום",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "character_deleted": "הדמות נמחקה!",
+        "character_deleted_citizenid": "מחקת בהצלחה את הדמות עם מספר אזרח %s.",
+        "optin_set": "מצב האדמין שלך הוגדר בהצלחה ל-opt-%s."
     },
     "info": {
         "received_paycheck": "$%s קיבלת תלוש שכר על סך",
@@ -44,26 +46,28 @@
         "exploit_banned": "%s :נחסמת מהשרת על רמאות. למידע נוסף, הצטרף/י לשרת הדיסקורד שלנו",
         "exploit_dropped": "הועפת מהשרת על רמאות",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "דמות חדשה #%s",
+        "char_male": "זכר",
+        "char_female": "נקבה",
+        "play": "שחק/י",
+        "play_description": "שחק/י בתור %s",
+        "delete_character": "מחיקת דמות",
+        "delete_character_description": "מחיקת %s",
+        "logout_command_help": "התנתקות מהדמות הנוכחית שלך",
+        "check_id": "בדוק את המזהה שלך בשרת",
+        "deletechar_command_help": "מחק דמות של שחקן",
+        "deletechar_command_arg_player_id": "מזהה השחקן",
+        "character_registration_title": "רישום דמות",
+        "first_name": "שם פרטי",
+        "last_name": "שם משפחה",
+        "nationality": "לאום",
+        "gender": "מין",
+        "birth_date": "תאריך לידה",
+        "select_gender": "בחר/י מין...",
+        "confirm_delete": "האם את/ה בטוח/ה שברצונך למחוק את הדמות הזו?",
+        "in_queue": "🐌 מיקומך בתור: %s/%s. (%s) %s",
+        "fetching_user": "טוען משתמש...",
+        "creating_user": "יוצר משתמש..."
     },
     "command": {
         "tp": {
@@ -100,10 +104,14 @@
         "car": {
             "help": "תיצור רכב (אדמינים בלבד)",
             "params": {
-                "model": { "name": "דגם", "help": "שם הדגם של הרכב" }
+                "model": { "name": "דגם", "help": "שם הדגם של הרכב" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "השאר את הרכב שבו אתה נמצא כרגע (השאר ריק כדי למחוק אותו)"
+                }
             }
         },
-        "dv": { "help": "מחק רכב (אדמינים בלבד)" },
+        "dv": { "help": "מחק רכב (אדמינים בלבד)", "params": { "radius": { "name": "radius", "help": "רדיוס למחיקת רכבים (במטרים)" } } },
         "givemoney": {
             "help": "תן כסף לשחקן (אדמינים בלבד)",
             "params": {
@@ -130,25 +138,25 @@
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "שנה את העבודה הפעילה של שחקן (אדמינים בלבד)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "מזהה השחקן" },
+                "job": { "name": "job", "help": "שם העבודה" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "הוסף עבודה לשחקן (אדמינים בלבד)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "מזהה השחקן" },
+                "job": { "name": "job", "help": "שם העבודה" },
+                "grade": { "name": "grade", "help": "דרגת העבודה" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "הסר עבודה משחקן (אדמינים בלבד)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "מזהה השחקן" },
+                "job": { "name": "job", "help": "שם העבודה" }
             }
         },
         "gang": { "help": "בדוק את הגאנג שלך" },
@@ -166,6 +174,9 @@
             "params": {
                 "message": { "name": "הודעה", "help": "ההודעה שתישלח" }
             }
+        },
+        "optin": {
+            "help": "הפעל או כבה מצב אדמין (אדמינים בלבד)"
         }
     }
 }

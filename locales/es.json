@@ -23,14 +23,16 @@
         "already_in_queue": "Ya estas en Cola.",
         "no_subqueue": "No se te permitió entrar en ninguna subcola..",
         "character_delete_failed": "No se pudo eliminar el personaje. Inténtalo de nuevo.",
-        "character_create_failed": "No se pudo crear el personaje. Inténtalo de nuevo."
+        "character_create_failed": "No se pudo crear el personaje. Inténtalo de nuevo.",
+        "not_optin": "No estás activo en el servicio de administración. (/optin para cambiar)"
     },
     "success": {
         "server_opened": "El servidor ha sido abierto",
         "server_closed": "El servidor ha sido cerrado",
         "teleported_waypoint": "Teletransportado a punto de encuentro.",
         "character_deleted": "Personaje eliminado!",
-        "character_deleted_citizenid": "Eliminaste exitosamente el personaje con el CitizenID %s."
+        "character_deleted_citizenid": "Eliminaste exitosamente el personaje con el CitizenID %s.",
+        "optin_set": "Servicio de administración: opt-%s realizado."
     },
     "info": {
         "received_paycheck": "Has recibido tu salario de $%s",
@@ -63,7 +65,9 @@
         "birth_date": "Fecha de Nacimiento",
         "select_gender": "Selecciona tu gènero...",
         "confirm_delete": "¿Estás seguro de que deseas eliminar este personaje?",
-        "in_queue": "🐌 Estas %s/%s en Cola. (%s) %s"
+        "in_queue": "🐌 Estas %s/%s en Cola. (%s) %s",
+        "fetching_user": "Obteniendo usuario...",
+        "creating_user": "Creando usuario..."
     },
     "command": {
         "tp": {
@@ -100,10 +104,14 @@
         "car": {
             "help": "Crear Vehículo (sólo para admin)",
             "params": {
-                "model": { "name": "model", "help": "Nombre del modelo del vehículo" }
+                "model": { "name": "model", "help": "Nombre del modelo del vehículo" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Conservar el vehículo en el que estás (deja vacío para borrarlo)"
+                }
             }
         },
-        "dv": { "help": "Borrar vehículo (sólo para admin)" },
+        "dv": { "help": "Borrar vehículo (sólo para admin)", "params": { "radius": { "name": "radius", "help": "Radio en el que borrar vehículos (metros)" } } },
         "givemoney": {
             "help": "Dar dinero a un jugador (sólo para admin)",
             "params": {
@@ -132,14 +140,14 @@
         "changejob": {
             "help": "Cambiar trabajo activo del jugador (Admin Only)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
+                "id": { "name": "id", "help": "ID del jugador" },
                 "job": { "name": "job", "help": "Nombre del Trabajo" }
             }
         },
         "addjob": {
             "help": "Añadir trabajo al jugador (Admin Only)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
+                "id": { "name": "id", "help": "ID del jugador" },
                 "job": { "name": "job", "help": "Nombre del Trabajo" },
                 "grade": { "name": "grade", "help": "Grado" }
             }
@@ -147,7 +155,7 @@
         "removejob": {
             "help": "Remover el trabajo del Jugador (Admin Only)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
+                "id": { "name": "id", "help": "ID del jugador" },
                 "job": { "name": "job", "help": "Nombre del Trabajo" }
             }
         },
@@ -166,6 +174,9 @@
             "params": {
                 "message": { "name": "message", "help": "Mensaje a enviar" }
             }
+        },
+        "optin": {
+            "help": "Activar/desactivar el opt-in para el servicio de administración (sólo para admin)"
         }
     }
 }

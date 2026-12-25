@@ -23,14 +23,16 @@
         "already_in_queue": "Du er allerede i køen.",
         "no_subqueue": "Du blev ikke inkluderet i nogen underkø.",
         "character_delete_failed": "Sletning af karakter mislykkedes. Prøv igen.",
-        "character_create_failed": "Oprettelse af karakter mislykkedes. Prøv igen."
+        "character_create_failed": "Oprettelse af karakter mislykkedes. Prøv igen.",
+        "not_optin": "Du er ikke tilmeldt admin-tjeneste. (/optin for at skifte)"
     },
     "success": {
         "server_opened": "Serveren er åben",
         "server_closed": "Serrveren er lukket",
         "teleported_waypoint": "Teleporteret til Waypoint.",
         "character_deleted": "karakter slettet!",
-        "character_deleted_citizenid": "Du fik slettet din karakter med CID: %s."
+        "character_deleted_citizenid": "Du fik slettet din karakter med CID: %s.",
+        "optin_set": "Admin-tjeneste: opt-%s gennemført."
     },
     "info": {
         "received_paycheck": "Du modtog din løn på $%s",
@@ -63,7 +65,9 @@
         "birth_date": "Fødselsdato",
         "select_gender": "Vælg dit køn...",
         "confirm_delete": "Er du sikker på, du ønsker at slette din karakter?",
-        "in_queue": "🐌 Du er nr. %s/%s i køen. (%s) %s"
+        "in_queue": "🐌 Du er nr. %s/%s i køen. (%s) %s",
+        "fetching_user": "Henter bruger...",
+        "creating_user": "Opretter bruger..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Besked at sende" }
             }
+        },
+        "optin": {
+            "help": "Slå opt-in til admin-tjeneste til/fra (Kun Admins)"
         }
     }
 }

@@ -8,29 +8,31 @@
         "company_too_poor": "Công ty của bạn đã phá sản",
         "item_not_exist": "Vật phẩm không tồn tại",
         "too_heavy": "kho đồ đã đầy",
-        "location_not_exist": "Location does not exist",
-        "duplicate_license": "Duplicate Rockstar License Found",
-        "no_valid_license":  "No Valid Rockstar License Found",
-        "not_whitelisted": "You're not whitelisted for this server",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "location_not_exist": "Địa điểm không tồn tại",
+        "duplicate_license": "Phát hiện giấy phép Rockstar bị trùng",
+        "no_valid_license":  "Không tìm thấy giấy phép Rockstar hợp lệ",
+        "not_whitelisted": "Bạn không có trong whitelist của máy chủ này",
+        "server_already_open": "Máy chủ đã được mở từ trước",
+        "server_already_closed": "Máy chủ đã được đóng từ trước",
+        "no_permission": "Bạn không có quyền làm việc này..",
+        "no_waypoint": "Chưa đánh dấu điểm đến trên bản đồ.",
+        "tp_error": "Có lỗi khi dịch chuyển.",
+        "connecting_database_timeout": "Kết nối đến cơ sở dữ liệu đã hết thời gian chờ. (Máy chủ SQL đã bật chưa?)",
+        "connecting_error": "Đã xảy ra lỗi khi kết nối đến máy chủ. (Hãy kiểm tra console của máy chủ)",
+        "no_match_character_registration": "Các ô nhập chỉ được chứa chữ cái, không được có khoảng trắng ở cuối và mỗi từ phải viết hoa chữ cái đầu. Tuy nhiên, bạn có thể nhập nhiều từ cách nhau bằng khoảng trắng.",
+        "already_in_queue": "Bạn đã ở trong hàng chờ rồi.",
+        "no_subqueue": "Bạn không được vào hàng chờ phụ nào.",
         "character_delete_failed": "Xóa nhân vật thất bại. Vui lòng thử lại.",
-        "character_create_failed": "Tạo nhân vật thất bại. Vui lòng thử lại."
+        "character_create_failed": "Tạo nhân vật thất bại. Vui lòng thử lại.",
+        "not_optin": "Bạn chưa vào ca trực admin. (dùng /optin để bật/tắt)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "Máy chủ đã được mở",
+        "server_closed": "Máy chủ đã được đóng",
+        "teleported_waypoint": "Đã dịch chuyển đến điểm đánh dấu.",
+        "character_deleted": "Đã xóa nhân vật!",
+        "character_deleted_citizenid": "Bạn đã xóa thành công nhân vật có Citizen ID %s.",
+        "optin_set": "Bạn đã opt-%s ca trực admin thành công."
     },
     "info": {
         "received_paycheck": "bạn nhận được sốt tiền thanh toán là $%s",
@@ -38,140 +40,145 @@
         "gang_info": "Băng đảng: %s | Cấp độ: %s",
         "on_duty": "Bạn đã sẵn sàng làm viêc!",
         "off_duty": "Bạn đã dừng làm việc!",
-        "checking_ban": "Hello %s. We are checking if you are banned.",
-        "join_server": "Welcome %s to %s.",
-        "checking_whitelisted": "Hello %s. We are checking your allowance.",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "checking_ban": "Xin chào %s. Chúng tôi đang kiểm tra xem bạn có bị cấm hay không.",
+        "join_server": "Chào mừng %s đến với %s.",
+        "checking_whitelisted": "Xin chào %s. Chúng tôi đang kiểm tra quyền vào máy chủ của bạn.",
+        "exploit_banned": "Bạn đã bị cấm vì gian lận. Xem Discord của chúng tôi để biết thêm thông tin: %s",
+        "exploit_dropped": "Bạn đã bị kick vì lợi dụng lỗi game",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Nhân vật mới #%s",
+        "char_male": "Nam",
+        "char_female": "Nữ",
+        "play": "Chơi",
+        "play_description": "Chơi với nhân vật %s",
+        "delete_character": "Xóa nhân vật",
+        "delete_character_description": "Xóa %s",
+        "logout_command_help": "Đăng xuất khỏi nhân vật hiện tại",
+        "check_id": "Xem ID của bạn trên máy chủ",
+        "deletechar_command_help": "Xóa nhân vật của một người chơi",
+        "deletechar_command_arg_player_id": "ID người chơi",
+        "character_registration_title": "Đăng ký nhân vật",
+        "first_name": "Tên",
+        "last_name": "Họ",
+        "nationality": "Quốc tịch",
+        "gender": "Giới tính",
+        "birth_date": "Ngày sinh",
+        "select_gender": "Chọn giới tính của bạn...",
+        "confirm_delete": "Bạn có chắc chắn muốn xóa nhân vật này không?",
+        "in_queue": "🐌 Bạn đang ở vị trí %s/%s trong hàng chờ. (%s) %s",
+        "fetching_user": "Đang tải dữ liệu người dùng...",
+        "creating_user": "Đang tạo người dùng..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "Dịch chuyển đến người chơi hoặc tọa độ (Chỉ Admin)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "ID người chơi hoặc tọa độ X"},
+                "y": { "name": "y", "help": "Tọa độ Y"},
+                "z": { "name": "z", "help": "Tọa độ Z"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "Dịch chuyển đến điểm đánh dấu (Chỉ Admin)" },
+        "togglepvp": { "help": "Bật/tắt PVP trên máy chủ (Chỉ Admin)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "Cấp quyền cho người chơi (Chỉ God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "permission": { "name": "permission", "help": "Mức quyền hạn" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "Gỡ quyền của người chơi (Chỉ God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "permission": { "name": "permission", "help": "Mức quyền hạn" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "Mở máy chủ cho tất cả mọi người (Chỉ Admin)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "Đóng máy chủ với những người không có quyền (Chỉ Admin)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "Lý do đóng (không bắt buộc)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "Tạo phương tiện (Chỉ Admin)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "Tên model của phương tiện" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Giữ lại phương tiện bạn đang ngồi (để trống để xóa phương tiện hiện tại)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "Xóa phương tiện (Chỉ Admin)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "Bán kính xóa phương tiện (mét)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "Đưa tiền cho người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "moneytype": { "name": "moneytype", "help": "Loại tiền (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Số tiền" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "Đặt số tiền của người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "moneytype": { "name": "moneytype", "help": "Loại tiền (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Số tiền" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "Xem công việc của bạn" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "Đặt công việc cho người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "job": { "name": "job", "help": "Tên công việc" },
+                "grade": { "name": "grade", "help": "Cấp độ công việc" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Đổi công việc hiện tại của người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "job": { "name": "job", "help": "Tên công việc" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Thêm công việc cho người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "job": { "name": "job", "help": "Tên công việc" },
+                "grade": { "name": "grade", "help": "Cấp độ công việc" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Xóa công việc của người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "job": { "name": "job", "help": "Tên công việc" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "Xem băng đảng của bạn" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "Đặt băng đảng cho người chơi (Chỉ Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "ID người chơi" },
+                "gang": { "name": "gang", "help": "Tên băng đảng" },
+                "grade": { "name": "grade", "help": "Cấp độ trong băng đảng" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "Tin nhắn chat OOC" },
         "me": {
-            "help": "Show local message",
+            "help": "Mô tả hành động cho người chơi ở gần",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "Tin nhắn cần gửi" }
             }
+        },
+        "optin": {
+            "help": "Bật/tắt ca trực admin (Chỉ Admin)"
         }
     }
 }

@@ -20,17 +20,19 @@
         "connecting_database_timeout": "Die Verbindung zur Datenbank nicht möglich. (Ist der SQL-Server eingeschaltet?)",
         "connecting_error": "Beim Herstellen der Verbindung zum Server ist ein Fehler aufgetreten. (Überprüfe die Serverkonsole)",
         "no_match_character_registration": "In den Eingabefeldern sind nur Buchstaben zulässig. Leerzeichen am Ende sind nicht zulässig und Wörter müssen mit einem Großbuchstaben beginnen. Du kannst jedoch Wörter mit Leerzeichen dazwischen hinzufügen.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "already_in_queue": "Du bist bereits in der Warteschlange.",
+        "no_subqueue": "Du wurdest in keine Unterwarteschlange aufgenommen.",
         "character_delete_failed": "Löschen des Charakters fehlgeschlagen. Bitte versuche es erneut.",
-        "character_create_failed": "Erstellen des Charakters fehlgeschlagen. Bitte versuche es erneut."
+        "character_create_failed": "Erstellen des Charakters fehlgeschlagen. Bitte versuche es erneut.",
+        "not_optin": "Du bist nicht für den Admin-Dienst angemeldet. (/optin zum Umschalten)"
     },
     "success": {
         "server_opened": "Der Server wurde geöffnet",
         "server_closed": "Der Server wurde geschlossen",
         "teleported_waypoint": "Zum Wegpunkt teleportiert.",
         "character_deleted": "Charakter gelöscht!",
-        "character_deleted_citizenid": "Du hast den Charakter mit der Spieler-ID %s erfolgreich gelöscht."
+        "character_deleted_citizenid": "Du hast den Charakter mit der Spieler-ID %s erfolgreich gelöscht.",
+        "optin_set": "Admin-Dienst: Opt-%s erfolgreich."
     },
     "info": {
         "received_paycheck": "Du hast dein Gehalt in Höhe von $%s erhalten",
@@ -52,6 +54,7 @@
         "delete_character": "Charakter löschen",
         "delete_character_description": "Lösche %s",
         "logout_command_help": "Loggt dich aus deinem aktuellen Charakter aus.",
+        "check_id": "Zeigt deine Server-ID an",
         "deletechar_command_help": "Löscht den Charakter eines Spielers.",
         "deletechar_command_arg_player_id": "Spieler-ID",
         "character_registration_title": "Charakterregistrierung",
@@ -61,16 +64,18 @@
         "gender": "Geschlecht",
         "birth_date": "Geburtsdatum",
         "select_gender": "Wähle dein Geschlecht",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "confirm_delete": "Möchtest du diesen Charakter wirklich löschen?",
+        "in_queue": "🐌 Du bist auf Platz %s/%s in der Warteschlange. (%s) %s",
+        "fetching_user": "Benutzer wird geladen...",
+        "creating_user": "Benutzer wird erstellt..."
     },
     "command": {
         "tp": {
             "help": "TP zu Spieler oder Coords (Nur Admins)",
             "params": {
                 "x": { "name": "id/x", "help": "ID vom Spieler oder X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "y": { "name": "y", "help": "Y-Position"},
+                "z": { "name": "z", "help": "Z-Position"}
             }
         },
         "tpm": { "help": "TP zum Marker (Nur Admins)" },
@@ -99,10 +104,14 @@
         "car": {
             "help": "Spawne ein Fahrzeug (Nur Admins)",
             "params": {
-                "model": { "name": "model", "help": "Modell Name" }
+                "model": { "name": "model", "help": "Modell Name" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Aktuelles Fahrzeug behalten (leer lassen, um es zu löschen)"
+                }
             }
         },
-        "dv": { "help": "Fahrzeug entfernen (Nur Admins)" },
+        "dv": { "help": "Fahrzeug entfernen (Nur Admins)", "params": { "radius": { "name": "radius", "help": "Radius, in dem Fahrzeuge entfernt werden (Meter)" } } },
         "givemoney": {
             "help": "Gib jemandem Geld (Nur Admins)",
             "params": {
@@ -129,25 +138,25 @@
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Ändere den aktiven Job eines Spielers (Nur Admins)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "Spieler-ID" },
+                "job": { "name": "job", "help": "Jobname" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Füge einem Spieler einen Job hinzu (Nur Admins)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "Spieler-ID" },
+                "job": { "name": "job", "help": "Jobname" },
+                "grade": { "name": "grade", "help": "Dienstgrad" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Entferne einen Job von einem Spieler (Nur Admins)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "Spieler-ID" },
+                "job": { "name": "job", "help": "Jobname" }
             }
         },
         "gang": { "help": "Check deine Gang" },
@@ -165,6 +174,9 @@
             "params": {
                 "message": { "name": "message", "help": "Nachricht zu senden" }
             }
+        },
+        "optin": {
+            "help": "Melde dich für den Admin-Dienst an oder ab (Nur Admins)"
         }
     }
 }

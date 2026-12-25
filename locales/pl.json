@@ -23,14 +23,16 @@
         "already_in_queue": "Jesteś już w kolejce.",
         "no_subqueue": "Nie uzyskano dostępu do żadnej podkolejki.",
         "character_delete_failed": "Nie udało się usunąć postaci. Spróbuj ponownie.",
-        "character_create_failed": "Nie udało się utworzyć postaci. Spróbuj ponownie."
+        "character_create_failed": "Nie udało się utworzyć postaci. Spróbuj ponownie.",
+        "not_optin": "Nie masz włączonego trybu administratora. (/optin, aby przełączyć)"
     },
     "success": {
         "server_opened": "Serwer został otwarty",
         "server_closed": "Serwer został zamknięty",
         "teleported_waypoint": "Teleportowano do punktu docelowego.",
         "character_deleted": "Postać usunięta!",
-        "character_deleted_citizenid": "Pomyślnie usunięto postać z Citizen ID %s."
+        "character_deleted_citizenid": "Pomyślnie usunięto postać z Citizen ID %s.",
+        "optin_set": "Pomyślnie ustawiono tryb administratora: opt-%s."
     },
     "info": {
         "received_paycheck": "Otrzymano wypłatę w wysokości $%s",
@@ -63,7 +65,9 @@
         "birth_date": "Data urodzenia",
         "select_gender": "Wybierz płeć...",
         "confirm_delete": "Czy na pewno chcesz usunąć tę postać?",
-        "in_queue": "🐌 Jesteś %s/%s w kolejce. (%s) %s"
+        "in_queue": "🐌 Jesteś %s/%s w kolejce. (%s) %s",
+        "fetching_user": "Pobieranie użytkownika...",
+        "creating_user": "Tworzenie użytkownika..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Wiadomość do wysłania" }
             }
+        },
+        "optin": {
+            "help": "Włącz/wyłącz tryb administratora (Tylko admin)"
         }
     }
 }

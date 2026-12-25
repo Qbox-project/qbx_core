@@ -23,14 +23,16 @@
         "already_in_queue": "Zaten sıradasınız.",
         "no_subqueue": "Herhangi bir alt sıraya alınmadınız.",
         "character_delete_failed": "Karakter silinemedi. Lütfen tekrar deneyin.",
-        "character_create_failed": "Karakter oluşturulamadı. Lütfen tekrar deneyin."
+        "character_create_failed": "Karakter oluşturulamadı. Lütfen tekrar deneyin.",
+        "not_optin": "Yönetici görevinde değilsiniz. (/optin ile değiştirin)"
     },
     "success": {
         "server_opened": "Sunucu açıldı",
         "server_closed": "Sunucu kapatıldı",
         "teleported_waypoint": "Yol noktasına ışınlandınız.",
         "character_deleted": "Karakter silindi!",
-        "character_deleted_citizenid": "Citizen ID %s olan karakter başarıyla silindi."
+        "character_deleted_citizenid": "Citizen ID %s olan karakter başarıyla silindi.",
+        "optin_set": "Yönetici görevi için başarıyla opt-%s yaptınız."
     },
     "info": {
         "received_paycheck": "$%s maaşınızı aldınız",
@@ -63,7 +65,9 @@
         "birth_date": "Doğum Tarihi",
         "select_gender": "Cinsiyetinizi seçin...",
         "confirm_delete": "Bu karakteri silmek istediğinizden emin misiniz?",
-        "in_queue": "🐌 Sıradasınız %s/%s. (%s) %s"
+        "in_queue": "🐌 Sıradasınız %s/%s. (%s) %s",
+        "fetching_user": "Kullanıcı bilgileri alınıyor...",
+        "creating_user": "Kullanıcı oluşturuluyor..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Gönderilecek mesaj" }
             }
+        },
+        "optin": {
+            "help": "Yönetici görevine katıl/görevden ayrıl (Sadece Yönetici)"
         }
     }
 }

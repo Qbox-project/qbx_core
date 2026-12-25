@@ -23,14 +23,16 @@
         "already_in_queue": "Jūs jau esat rindā.",
         "no_subqueue": "Jūs neielaida apakšrindā.",
         "character_delete_failed": "Neizdevās dzēst tēlu. Lūdzu, mēģiniet vēlreiz.",
-        "character_create_failed": "Neizdevās izveidot tēlu. Lūdzu, mēģiniet vēlreiz."
+        "character_create_failed": "Neizdevās izveidot tēlu. Lūdzu, mēģiniet vēlreiz.",
+        "not_optin": "Jūs neesat pieteicies administratora dienestam. (/optin, lai pārslēgtu)"
     },
     "success": {
         "server_opened": "Serveris tika atvērts",
         "server_closed": "Serveris tika aizvērts",
         "teleported_waypoint": "Teleportēts uz galamērķa.",
         "character_deleted": "Tēls dzēsts!",
-        "character_deleted_citizenid": "Jūs izdzēsāt tēlu ar iedzīvotāju ID %s."
+        "character_deleted_citizenid": "Jūs izdzēsāt tēlu ar iedzīvotāju ID %s.",
+        "optin_set": "Jūsu administratora dienesta statuss ir nomainīts: opt-%s."
     },
     "info": {
         "received_paycheck": "Jūs esat saņēmuši savu algu par $%s",
@@ -63,7 +65,9 @@
         "birth_date": "Piedzimšanas datums",
         "select_gender": "Izvēlies savu dzimumu...",
         "confirm_delete": "Vai esi pārliecināts ka vēlies dzēst šo tēlu?",
-        "in_queue": "🐌 Tu esi %s/%s rindā. (%s) %s"
+        "in_queue": "🐌 Tu esi %s/%s rindā. (%s) %s",
+        "fetching_user": "Ielādē lietotāja datus...",
+        "creating_user": "Izveido lietotāju..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Izziņa ko sūtīt" }
             }
+        },
+        "optin": {
+            "help": "Pieteikties administratora dienestam vai atteikties no tā (Tikai Administrators)"
         }
     }
 }

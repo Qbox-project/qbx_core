@@ -23,14 +23,16 @@
         "already_in_queue": "Já estás na fila.",
         "no_subqueue": "Não foste colocado em nenhuma sub-fila.",
         "character_delete_failed": "Não foi possível apagar o personagem. Tenta novamente.",
-        "character_create_failed": "Não foi possível criar o personagem. Tenta novamente."
+        "character_create_failed": "Não foi possível criar o personagem. Tenta novamente.",
+        "not_optin": "Não estás em serviço de administrador. (/optin para alternar)"
     },
     "success": {
         "server_opened": "O servidor foi aberto.",
         "server_closed": "O servidor foi fechado.",
         "teleported_waypoint": "Teleportado para o marcador.",
         "character_deleted": "Personagem apagado!",
-        "character_deleted_citizenid": "Personagem com o Citizen ID %s apagado com sucesso."
+        "character_deleted_citizenid": "Personagem com o Citizen ID %s apagado com sucesso.",
+        "optin_set": "Serviço de administrador: opt-%s efetuado."
     },
     "info": {
         "received_paycheck": "Recebeste o pagamento de %s€",
@@ -63,7 +65,9 @@
         "birth_date": "Data de nascimento",
         "select_gender": "Seleciona o teu género...",
         "confirm_delete": "Tens a certeza de queres apagar esta personagem?",
-        "in_queue": "🐌 Estás na posição %s/%s na fila. (%s) %s"
+        "in_queue": "🐌 Estás na posição %s/%s na fila. (%s) %s",
+        "fetching_user": "A obter utilizador...",
+        "creating_user": "A criar utilizador..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Ação a simular" }
             }
+        },
+        "optin": {
+            "help": "Ativar/Desativar o opt-in para o serviço de administrador (Admin)"
         }
     }
 }

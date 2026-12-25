@@ -23,14 +23,16 @@
     "already_in_queue": "Sei già in coda.",
     "no_subqueue": "Non sei stato inserito in nessuna sottocoda.",
     "character_delete_failed": "Eliminazione del personaggio non riuscita. Riprova.",
-    "character_create_failed": "Creazione del personaggio non riuscita. Riprova."
+    "character_create_failed": "Creazione del personaggio non riuscita. Riprova.",
+    "not_optin": "Non sei attivo nel servizio admin. (/optin per cambiare)"
   },
   "success": {
     "server_opened": "Il server ora è aperto",
     "server_closed": "Il server ora è chiuso",
     "teleported_waypoint": "Teletrasportato al marker.",
     "character_deleted": "Personaggio eliminato!",
-    "character_deleted_citizenid": "Hai eliminato con successo il personaggio con Citizen ID %s."
+    "character_deleted_citizenid": "Hai eliminato con successo il personaggio con Citizen ID %s.",
+    "optin_set": "Servizio admin: opt-%s effettuato."
   },
   "info": {
     "received_paycheck": "Hai ricevuto la tua paga di $%s",
@@ -63,7 +65,9 @@
     "birth_date": "Data di nascita",
     "select_gender": "Seleziona il tuo sesso...",
     "confirm_delete": "Sei sicuro di voler eliminare questo personaggio?",
-    "in_queue": "🐌 Sei %s/%s in coda. (%s) %s"
+    "in_queue": "🐌 Sei %s/%s in coda. (%s) %s",
+    "fetching_user": "Recupero dell'utente...",
+    "creating_user": "Creazione dell'utente..."
   },
   "command": {
     "tp": {
@@ -100,10 +104,14 @@
     "car": {
       "help": "Spawna un veicolo (Solo Admin)",
       "params": {
-        "model": { "name": "modello", "help": "Nome del veicolo" }
+        "model": { "name": "modello", "help": "Nome del veicolo" },
+        "keepCurrentVehicle": {
+          "name": "keepCurrentVehicle",
+          "help": "Mantieni il veicolo in cui ti trovi (lascia vuoto per eliminarlo)"
+        }
       }
     },
-    "dv": { "help": "Elimina veicolo (Solo Admin)" },
+    "dv": { "help": "Elimina veicolo (Solo Admin)", "params": { "radius": { "name": "radius", "help": "Raggio in cui eliminare i veicoli (metri)" } } },
     "givemoney": {
       "help": "Dai soldi a un giocatore (Solo Admin)",
       "params": {
@@ -166,6 +174,9 @@
       "params": {
         "message": { "name": "messaggio", "help": "Messaggio" }
       }
+    },
+    "optin": {
+      "help": "Attiva/disattiva l'opt-in per il servizio admin (Solo Admin)"
     }
   }
 }

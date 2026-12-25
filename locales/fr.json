@@ -23,14 +23,16 @@
         "already_in_queue": "Vous êtes déjà dans la file d'attente.",
         "no_subqueue": "Vous n’êtes pas autorisé à rejoindre la file d’attente.",
         "character_delete_failed": "La suppression du personnage a échoué. Veuillez réessayer.",
-        "character_create_failed": "La création du personnage a échoué. Veuillez réessayer."
+        "character_create_failed": "La création du personnage a échoué. Veuillez réessayer.",
+        "not_optin": "Vous n'êtes pas inscrit au service d'administration. (/optin pour basculer)"
     },
     "success": {
         "server_opened": "Le serveur a été ouvert",
         "server_closed": "Le serveur a été fermé",
         "teleported_waypoint": "Téléporté à votre marqueur",
         "character_deleted": "Personnage supprimé !",
-        "character_deleted_citizenid": "Le personnage avec pour ID Citoyen %s à été supprimé."
+        "character_deleted_citizenid": "Le personnage avec pour ID Citoyen %s à été supprimé.",
+        "optin_set": "Service d'administration : opt-%s effectué."
     },
     "info": {
         "received_paycheck": "Vous avez reçu votre salaire de : $%s",
@@ -63,7 +65,9 @@
         "select_gender": "Sélectionnez votre genre",
         "check_id": "Vérifier votre ID Serveur",
         "confirm_delete": "Êtes-vous sûr de vouloir supprimer ce personnage?",
-        "in_queue": "🐌 Vous êtes %s/%s dans la file d’attente. (%s) %s"
+        "in_queue": "🐌 Vous êtes %s/%s dans la file d’attente. (%s) %s",
+        "fetching_user": "Récupération de l'utilisateur...",
+        "creating_user": "Création de l'utilisateur..."
     },
     "command": {
         "tp": {
@@ -100,10 +104,14 @@
         "car": {
             "help": "Faire apparaître un véhicule (Admin Only)",
             "params": {
-                "model": { "name": "model", "help": "Modèle du véhicule" }
+                "model": { "name": "model", "help": "Modèle du véhicule" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Garder le véhicule dans lequel vous êtes (laisser vide pour le supprimer)"
+                }
             }
         },
-        "dv": { "help": "Supprimer un véhicule (Admin Only)"},
+        "dv": { "help": "Supprimer un véhicule (Admin Only)", "params": { "radius": { "name": "radius", "help": "Rayon de suppression des véhicules (en mètres)" } }},
         "givemoney": {
             "help": "Donner de l'argent à un joueur (Admin Only)",
             "params": {
@@ -166,6 +174,9 @@
             "params": {
                 "message": { "name": "message", "help": "Message"}
             }
+        },
+        "optin": {
+            "help": "Activer/Désactiver l'opt-in pour le service d'administration (Admin Only)"
         }
     }
 }

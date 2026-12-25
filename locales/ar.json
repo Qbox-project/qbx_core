@@ -8,28 +8,31 @@
         "company_too_poor": "مسؤول الوظيفة لا يمكلك مال كاف-ي",
         "item_not_exist": "عنصر غير موجود",
         "too_heavy": "لا يوجد مساحة في جقيبتك",
+        "location_not_exist": "الموقع غير موجود",
         "duplicate_license": "وجدنا ترخيص روكستار مكرر او موجود مسبقا",
         "no_valid_license":  "ترخيص روكستار غير صحيح",
         "not_whitelisted": "عضويتك غير مفعلة في هذا السيرفر",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "server_already_open": "السيرفر مفتوح بالفعل",
+        "server_already_closed": "السيرفر مغلق بالفعل",
+        "no_permission": "ليس لديك صلاحية للقيام بذلك..",
+        "no_waypoint": "لم يتم تحديد وجهة على الخريطة.",
+        "tp_error": "حدث خطأ أثناء الانتقال.",
+        "connecting_database_timeout": "انتهت مهلة الاتصال بقاعدة البيانات. (هل خادم SQL يعمل؟)",
+        "connecting_error": "حدث خطأ أثناء الاتصال بالسيرفر. (تحقق من كونسول السيرفر)",
+        "no_match_character_registration": "يُسمح بالأحرف فقط في حقول الإدخال، ويجب أن تبدأ كل كلمة بحرف كبير وألا ينتهي النص بمسافة. يمكنك كتابة عدة كلمات تفصل بينها مسافات.",
+        "already_in_queue": "أنت بالفعل في قائمة الانتظار.",
+        "no_subqueue": "لم يتم قبولك في أي قائمة انتظار فرعية.",
         "character_delete_failed": "فشل حذف الشخصية. يرجى المحاولة مرة أخرى.",
-        "character_create_failed": "فشل إنشاء الشخصية. يرجى المحاولة مرة أخرى."
+        "character_create_failed": "فشل إنشاء الشخصية. يرجى المحاولة مرة أخرى.",
+        "not_optin": "وضع الإدارة غير مفعل لديك. (اكتب /optin للتبديل)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "تم فتح السيرفر",
+        "server_closed": "تم إغلاق السيرفر",
+        "teleported_waypoint": "تم نقلك إلى الوجهة المحددة.",
+        "character_deleted": "تم حذف الشخصية!",
+        "character_deleted_citizenid": "تم بنجاح حذف الشخصية ذات رقم المواطن %s.",
+        "optin_set": "تم بنجاح ضبط وضع الإدارة على opt-%s."
     },
     "info": {
         "received_paycheck": "$%s لقد استملت راتبك الشهري",
@@ -40,137 +43,142 @@
         "checking_ban": "نحن نتحقق اذا كنت محجوب من السيرفر. %s مرحبا",
         "join_server": "%s قي %s مرحبا",
         "checking_whitelisted": "نتحقق ما اذا كان مسموح لك بالدخول %s مرحبا ",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "exploit_banned": "تم حظرك بسبب الغش. راجع سيرفر Discord الخاص بنا لمزيد من المعلومات: %s",
+        "exploit_dropped": "تم طردك بسبب استغلال الثغرات",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "شخصية جديدة #%s",
+        "char_male": "ذكر",
+        "char_female": "أنثى",
+        "play": "العب",
+        "play_description": "العب بشخصية %s",
+        "delete_character": "حذف الشخصية",
+        "delete_character_description": "حذف %s",
+        "logout_command_help": "تسجيل الخروج من شخصيتك الحالية",
+        "check_id": "عرض معرفك في السيرفر",
+        "deletechar_command_help": "حذف شخصية لاعب",
+        "deletechar_command_arg_player_id": "معرف اللاعب",
+        "character_registration_title": "تسجيل الشخصية",
+        "first_name": "الاسم الأول",
+        "last_name": "اسم العائلة",
+        "nationality": "الجنسية",
+        "gender": "الجنس",
+        "birth_date": "تاريخ الميلاد",
+        "select_gender": "اختر جنسك...",
+        "confirm_delete": "هل أنت متأكد أنك تريد حذف هذه الشخصية؟",
+        "in_queue": "🐌 ترتيبك في قائمة الانتظار %s/%s. (%s) %s",
+        "fetching_user": "جاري جلب بيانات المستخدم...",
+        "creating_user": "جاري إنشاء المستخدم..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "الانتقال إلى لاعب أو إحداثيات (للأدمن فقط)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "معرف اللاعب أو الإحداثي X"},
+                "y": { "name": "y", "help": "الإحداثي Y"},
+                "z": { "name": "z", "help": "الإحداثي Z"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "الانتقال إلى العلامة على الخريطة (للأدمن فقط)" },
+        "togglepvp": { "help": "تفعيل/تعطيل PVP في السيرفر (للأدمن فقط)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "منح صلاحيات للاعب (لرتبة God فقط)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "permission": { "name": "permission", "help": "مستوى الصلاحية" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "إزالة صلاحيات لاعب (لرتبة God فقط)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "permission": { "name": "permission", "help": "مستوى الصلاحية" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "فتح السيرفر للجميع (للأدمن فقط)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "إغلاق السيرفر أمام من ليس لديهم صلاحيات (للأدمن فقط)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "سبب الإغلاق (اختياري)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "إحضار مركبة (للأدمن فقط)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "اسم موديل المركبة" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "الاحتفاظ بالمركبة التي أنت فيها الآن (اتركه فارغًا لحذف المركبة الحالية)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "حذف مركبة (للأدمن فقط)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "نطاق حذف المركبات (بالأمتار)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "إعطاء مال للاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "moneytype": { "name": "moneytype", "help": "نوع المال (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "مبلغ المال" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "تحديد رصيد اللاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "moneytype": { "name": "moneytype", "help": "نوع المال (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "مبلغ المال" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "عرض وظيفتك" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "تعيين وظيفة لاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "job": { "name": "job", "help": "اسم الوظيفة" },
+                "grade": { "name": "grade", "help": "رتبة الوظيفة" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "تغيير الوظيفة النشطة للاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "job": { "name": "job", "help": "اسم الوظيفة" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "إضافة وظيفة للاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "job": { "name": "job", "help": "اسم الوظيفة" },
+                "grade": { "name": "grade", "help": "رتبة الوظيفة" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "إزالة وظيفة من لاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "job": { "name": "job", "help": "اسم الوظيفة" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "عرض عصابتك" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "تعيين عصابة لاعب (للأدمن فقط)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "معرف اللاعب" },
+                "gang": { "name": "gang", "help": "اسم العصابة" },
+                "grade": { "name": "grade", "help": "رتبة العصابة" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "رسالة دردشة خارج الشخصية (OOC)" },
         "me": {
-            "help": "Show local message",
+            "help": "وصف فعل يظهر للاعبين القريبين",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "الرسالة المراد إرسالها" }
             }
+        },
+        "optin": {
+            "help": "تفعيل/تعطيل وضع الإدارة (للأدمن فقط)"
         }
     }
 }

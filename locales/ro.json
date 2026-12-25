@@ -8,9 +8,12 @@
         "company_too_poor": "Patronul tau e sarachie mare, nu are bani!",
         "item_not_exist": "Acest obiect nu exista",
         "too_heavy": "Inventarul tau este prea plin",
+        "location_not_exist": "Locația nu există",
         "duplicate_license": "Duplicat de licenta Rockstar detectata",
         "no_valid_license":  "Nu s-a gasit nicio licenta valida Rockstar",
         "not_whitelisted": "Nu ai statut de whitelist pe acest server",
+        "server_already_open": "Serverul este deja deschis",
+        "server_already_closed": "Serverul este deja închis",
         "no_permission": "Din pacate nu ai permisiunile necesare pentru asa ceva..",
         "no_waypoint": "Niciun punct de referinta setat.",
         "tp_error": "A aparut o eroare la teleportare.",
@@ -20,14 +23,16 @@
         "already_in_queue": "Ești deja în coadă.",
         "no_subqueue": "Nu ai permisiune pentru sub-queue.",
         "character_delete_failed": "Ștergerea caracterului a eșuat. Te rugăm să încerci din nou.",
-        "character_create_failed": "Crearea caracterului a eșuat. Te rugăm să încerci din nou."
+        "character_create_failed": "Crearea caracterului a eșuat. Te rugăm să încerci din nou.",
+        "not_optin": "Nu ești în serviciu ca administrator. (/optin pentru a comuta)"
     },
     "success": {
         "server_opened": "Serverul este deschis",
         "server_closed": "Serverul este închis",
         "teleported_waypoint": "Ai fost teleportat la punctul de referinta.",
         "character_deleted": "Caracter șters!",
-        "character_deleted_citizenid": "Ai șters cu succes caracterul cu Citizen ID %s."
+        "character_deleted_citizenid": "Ai șters cu succes caracterul cu Citizen ID %s.",
+        "optin_set": "Serviciul de administrator: opt-%s efectuat."
     },
     "info": {
         "received_paycheck": "Ai primit salariul in valoare de $%s",
@@ -60,7 +65,9 @@
         "birth_date": "Zi de naștere",
         "select_gender": "Alege sexul...",
         "confirm_delete": "Ești sigur că vrei să ștergi caracterul?",
-        "in_queue": "🐌 Ești %s/%s in coadă. (%s) %s"
+        "in_queue": "🐌 Ești %s/%s in coadă. (%s) %s",
+        "fetching_user": "Se preiau datele utilizatorului...",
+        "creating_user": "Se creează utilizatorul..."
     },
     "command": {
         "tp": {
@@ -97,10 +104,14 @@
         "car": {
             "help": "Spawneaza un vehicul (Admin Only)",
             "params": {
-                "model": { "name": "Model", "help": "Modelul vehiculului dorit, Ex: intruder" }
+                "model": { "name": "Model", "help": "Modelul vehiculului dorit, Ex: intruder" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Păstrezi vehiculul în care ești acum (lasă gol pentru a-l șterge)"
+                }
             }
         },
-        "dv": { "help": "Stergi un vehicul (Admin Only)" },
+        "dv": { "help": "Stergi un vehicul (Admin Only)", "params": { "radius": { "name": "radius", "help": "Raza în care se șterg vehiculele (metri)" } } },
         "givemoney": {
             "help": "Dai o suma de bani unui jucator (Admin Only)",
             "params": {
@@ -129,24 +140,27 @@
         "changejob": {
             "help": "Schimbă jobul unui cetățean (Admin Only)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID-ul jucătorului" },
+                "job": { "name": "job", "help": "Numele jobului" }
             }
         },
         "addjob": {
             "help": "Adaugă job unui cetățean (Admin Only)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID-ul jucătorului" },
+                "job": { "name": "job", "help": "Numele jobului" },
+                "grade": { "name": "grade", "help": "Funcția în cadrul jobului" }
             }
         },
         "removejob": {
             "help": "Scoate job-ul unui cetățean (Admin Only)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID-ul jucătorului" },
+                "job": { "name": "job", "help": "Numele jobului" }
             }
+        },
+        "gang": {
+            "help": "Îți verifici gașca"
         },
         "setgang": {
             "help": "Setezi o gasca/mafie pentru un jucator (Admin Only)",
@@ -156,11 +170,17 @@
                 "grade": { "name": "Functia", "help": "Functia este de tipul 1,2,3,4 etc." }
             }
         },
+        "ooc": {
+            "help": "Mesaj în chatul OOC"
+        },
         "me": {
             "help": "Mesaj local/Indica o actiune sau afectiune",
             "params": {
                 "message": { "name": "mesaj", "help": "Efectiv mesajul pe care vrei sa-l afisezi" }
             }
+        },
+        "optin": {
+            "help": "Activează/Dezactivează opt-in pentru serviciul de administrator (Admin Only)"
         }
     }
 }

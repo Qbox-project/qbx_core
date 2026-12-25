@@ -17,20 +17,22 @@
         "no_permission": "Du har ikke tillatelser for dette..",
         "no_waypoint": "Ingen veipunkt satt.",
         "tp_error": "Feil under teleportering.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "connecting_database_timeout": "Tidsavbrudd ved tilkobling til databasen. (Er SQL-serveren på?)",
+        "connecting_error": "Det oppstod en feil under tilkobling til serveren. (Sjekk serverkonsollen din)",
+        "no_match_character_registration": "Bare bokstaver er tillatt. Mellomrom på slutten er ikke tillatt, og ord må begynne med stor bokstav. Du kan likevel skrive flere ord med mellomrom mellom dem.",
+        "already_in_queue": "Du står allerede i kø.",
+        "no_subqueue": "Du slapp ikke inn i noen underkø.",
         "character_delete_failed": "Sletting av karakter mislyktes. Prøv igjen.",
-        "character_create_failed": "Oppretting av karakter mislyktes. Prøv igjen."
+        "character_create_failed": "Oppretting av karakter mislyktes. Prøv igjen.",
+        "not_optin": "Du er ikke påmeldt admintjeneste. (/optin for å bytte)"
     },
     "success": {
         "server_opened": "Serveren er åpnet",
         "server_closed": "Serveren er stengt",
         "teleported_waypoint": "Teleporter til veipunkt.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "character_deleted": "Karakter slettet!",
+        "character_deleted_citizenid": "Du slettet karakteren med borger-ID %s.",
+        "optin_set": "Admintjeneste: opt-%s fullført."
     },
     "info": {
         "received_paycheck": "Du mottok lønnsslippen din på kr %s",
@@ -44,26 +46,28 @@
         "exploit_banned": "Du har blitt utestengt for juks. Sjekk vår Discord for mer informasjon: %s",
         "exploit_dropped": "Du har blitt sparket for utnyttelse",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Ny karakter #%s",
+        "char_male": "Mann",
+        "char_female": "Kvinne",
+        "play": "Spill",
+        "play_description": "Spill som %s",
+        "delete_character": "Slett karakter",
+        "delete_character_description": "Slett %s",
+        "logout_command_help": "Logger deg ut av den nåværende karakteren din",
+        "check_id": "Sjekk din server-ID",
+        "deletechar_command_help": "Slett karakteren til en spiller",
+        "deletechar_command_arg_player_id": "ID på spiller",
+        "character_registration_title": "Karakterregistrering",
+        "first_name": "Fornavn",
+        "last_name": "Etternavn",
+        "nationality": "Nasjonalitet",
+        "gender": "Kjønn",
+        "birth_date": "Fødselsdato",
+        "select_gender": "Velg kjønn...",
+        "confirm_delete": "Er du sikker på at du vil slette denne karakteren?",
+        "in_queue": "🐌 Du er nummer %s/%s i køen. (%s) %s",
+        "fetching_user": "Henter bruker...",
+        "creating_user": "Oppretter bruker..."
     },
     "command": {
         "tp": {
@@ -98,12 +102,16 @@
             }
         },
         "car": {
-            "help": "Spawn Vehicle (kun admin)",
+            "help": "Hent frem kjøretøy (kun admin)",
             "params": {
-                "model": { "name": "model", "help": "Modellnavn på kjøretøyet" }
+                "model": { "name": "model", "help": "Modellnavn på kjøretøyet" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Behold kjøretøyet du sitter i nå (la stå tomt for å slette det)"
+                }
             }
         },
-        "dv": { "help": "Slett kjøretøy (kun admin)" },
+        "dv": { "help": "Slett kjøretøy (kun admin)", "params": { "radius": { "name": "radius", "help": "Radius for sletting av kjøretøy (meter)" } } },
         "givemoney": {
             "help": "Gi en spiller penger (kun admin)",
             "params": {
@@ -130,25 +138,25 @@
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Endre den aktive jobben til en spiller (kun admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobbnavn" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Legg til en jobb for en spiller (kun admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobbnavn" },
+                "grade": { "name": "grade", "help": "Jobbgrad" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Fjern en jobb fra en spiller (kun admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID på spiller" },
+                "job": { "name": "job", "help": "Jobbnavn" }
             }
         },
         "gang": { "help": "Sjekk din gjeng" },
@@ -166,6 +174,9 @@
             "params": {
                 "message": { "name": "message", "help": "Melding å sende" }
             }
+        },
+        "optin": {
+            "help": "Slå admintjeneste (opt-in) av/på (kun admin)"
         }
     }
 }

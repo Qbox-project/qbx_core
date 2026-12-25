@@ -8,6 +8,7 @@
         "company_too_poor": "Din arbetsgivare har inte råd.",
         "item_not_exist": "Föremålet finns inte.",
         "too_heavy": "Ditt förråd är fullt!",
+        "location_not_exist": "Platsen finns inte.",
         "duplicate_license": "Duplicerad Rockstar-licens hittades.",
         "no_valid_license":  "Ingen giltig Rockstar-licens hittades.",
         "not_whitelisted": "Du är inte vitlistad på servern.",
@@ -22,14 +23,16 @@
         "already_in_queue": "Du står redan i kö.",
         "no_subqueue": "Du blev inte godkänd i den sekundära kön.",
         "character_delete_failed": "Det gick inte att ta bort karaktären. Försök igen.",
-        "character_create_failed": "Det gick inte att skapa karaktären. Försök igen."
+        "character_create_failed": "Det gick inte att skapa karaktären. Försök igen.",
+        "not_optin": "Du är inte anmäld till admintjänst. (/optin för att växla)"
     },
     "success": {
         "server_opened": "Servern har öppnats.",
         "server_closed": "Servern har stängts.",
         "teleported_waypoint": "Teleporterad till vägpunkten.",
         "character_deleted": "Karaktären har tagits bort!",
-        "character_deleted_citizenid": "Karaktären med Citizen ID %s togs bort."
+        "character_deleted_citizenid": "Karaktären med Citizen ID %s togs bort.",
+        "optin_set": "Admintjänst: opt-%s genomförd."
     },
     "info": {
         "received_paycheck": "Du fick din lön på %s SEK.",
@@ -62,7 +65,9 @@
         "birth_date": "Födelsedatum",
         "select_gender": "Välj kön...",
         "confirm_delete": "Är du säker på att du vill ta bort denna karaktär?",
-        "in_queue": "🐌 Du är %s/%s i kö (%s). %s"
+        "in_queue": "🐌 Du är %s/%s i kö (%s). %s",
+        "fetching_user": "Hämtar användare...",
+        "creating_user": "Skapar användare..."
     },
     "command": {
         "tp": {
@@ -171,6 +176,9 @@
             "params": {
                 "message": { "name": "meddelande", "help": "Meddelande att skicka." }
             }
+        },
+        "optin": {
+            "help": "Anmäl dig till eller från admintjänst. (Endast admin)"
         }
     }
 }

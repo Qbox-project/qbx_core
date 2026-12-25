@@ -20,17 +20,19 @@
         "connecting_database_timeout": "Připojení k databázi vypršelo. (Je SQL server zapnutý?)",
         "connecting_error": "Při připojování k serveru došlo k chybě. (Zkontrolujte serverovou konzoli)",
         "no_match_character_registration": "Jsou povoleny pouze písmena, mezery na konci nejsou povoleny a slova musí začínat velkým písmenem ve vstupních polích. Můžete však přidat slova s mezerami mezi nimi.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "already_in_queue": "Už jste ve frontě.",
+        "no_subqueue": "Nebyli jste zařazeni do žádné podfronty.",
         "character_delete_failed": "Smazání postavy se nezdařilo. Zkuste to prosím znovu.",
-        "character_create_failed": "Vytvoření postavy se nezdařilo. Zkuste to prosím znovu."
+        "character_create_failed": "Vytvoření postavy se nezdařilo. Zkuste to prosím znovu.",
+        "not_optin": "Nejste přihlášeni k administrátorské službě. (/optin pro přepnutí)"
     },
     "success": {
         "server_opened": "Server byl otevřen",
         "server_closed": "Server byl uzavřen",
         "teleported_waypoint": "Teleportováno na waypoint.",
         "character_deleted": "Postava smazána!",
-        "character_deleted_citizenid": "Postavu s občanským průkazem %s jste úspěšně smazali."
+        "character_deleted_citizenid": "Postavu s občanským průkazem %s jste úspěšně smazali.",
+        "optin_set": "Administrátorská služba úspěšně nastavena: opt-%s."
     },
     "info": {
         "received_paycheck": "Obdrželi jste svůj plat ve výši $%s",
@@ -52,6 +54,7 @@
         "delete_character": "Smazat postavu",
         "delete_character_description": "Smazat %s",
         "logout_command_help": "Odhlásí vás z vaší aktuální postavy",
+        "check_id": "Zobrazit své ID na serveru",
         "deletechar_command_help": "Smazat postavu hráče",
         "deletechar_command_arg_player_id": "ID hráče",
         "character_registration_title": "Registrace postavy",
@@ -61,8 +64,10 @@
         "gender": "Pohlaví",
         "birth_date": "Datum narození",
         "select_gender": "Vyberte své pohlaví...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "confirm_delete": "Opravdu chcete tuto postavu smazat?",
+        "in_queue": "🐌 Jste %s/%s ve frontě. (%s) %s",
+        "fetching_user": "Načítání uživatele...",
+        "creating_user": "Vytváření uživatele..."
     },
     "command": {
         "tp": {
@@ -99,10 +104,14 @@
         "car": {
             "help": "Spawnout vozidlo (pouze pro adminy)",
             "params": {
-                "model": { "name": "model", "help": "Název modelu vozidla" }
+                "model": { "name": "model", "help": "Název modelu vozidla" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Ponechat vozidlo, ve kterém právě jste (nechte prázdné pro jeho smazání)"
+                }
             }
         },
-        "dv": { "help": "Smazat vozidlo (pouze pro adminy)" },
+        "dv": { "help": "Smazat vozidlo (pouze pro adminy)", "params": { "radius": { "name": "radius", "help": "Okruh, ve kterém se smažou vozidla (v metrech)" } } },
         "givemoney": {
             "help": "Dát hráči peníze (pouze pro adminy)",
             "params": {
@@ -129,25 +138,25 @@
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Změnit aktivní zaměstnání hráče (pouze pro adminy)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID hráče" },
+                "job": { "name": "job", "help": "Název zaměstnání" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Přidat hráči zaměstnání (pouze pro adminy)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID hráče" },
+                "job": { "name": "job", "help": "Název zaměstnání" },
+                "grade": { "name": "grade", "help": "Stupeň zaměstnání" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Odebrat hráči zaměstnání (pouze pro adminy)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID hráče" },
+                "job": { "name": "job", "help": "Název zaměstnání" }
             }
         },
         "gang": { "help": "Zkontrolovat svůj gang" },
@@ -165,6 +174,9 @@
             "params": {
                 "message": { "name": "message", "help": "Zpráva k odeslání" }
             }
+        },
+        "optin": {
+            "help": "Zapnout/vypnout administrátorskou službu (pouze pro adminy)"
         }
     }
 }

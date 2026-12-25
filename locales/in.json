@@ -8,29 +8,31 @@
         "company_too_poor": "Majikan kamu bangkrut",
         "item_not_exist": "Barang tidak tersedia",
         "too_heavy": "Inventory terlalu penuh",
-        "location_not_exist": "Location does not exist",
-        "duplicate_license": "Duplicate Rockstar License Found",
-        "no_valid_license":  "No Valid Rockstar License Found",
-        "not_whitelisted": "You're not whitelisted for this server",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "location_not_exist": "Lokasi tidak ditemukan",
+        "duplicate_license": "Ditemukan lisensi Rockstar ganda",
+        "no_valid_license":  "Lisensi Rockstar yang valid tidak ditemukan",
+        "not_whitelisted": "Kamu tidak ada di whitelist server ini",
+        "server_already_open": "Server memang sudah terbuka",
+        "server_already_closed": "Server memang sudah tertutup",
+        "no_permission": "Kamu tidak punya izin untuk ini..",
+        "no_waypoint": "Waypoint belum ditandai.",
+        "tp_error": "Terjadi kesalahan saat teleportasi.",
+        "connecting_database_timeout": "Waktu koneksi ke database habis. (Apakah server SQL menyala?)",
+        "connecting_error": "Terjadi kesalahan saat menghubungkan ke server. (Periksa konsol server kamu)",
+        "no_match_character_registration": "Kolom isian hanya boleh berisi huruf, tidak boleh diakhiri spasi, dan setiap kata harus diawali huruf kapital. Namun, kamu boleh memakai spasi di antara kata.",
+        "already_in_queue": "Kamu sudah ada di antrean.",
+        "no_subqueue": "Kamu tidak diizinkan masuk ke sub-antrean mana pun.",
         "character_delete_failed": "Gagal menghapus karakter. Silakan coba lagi.",
-        "character_create_failed": "Gagal membuat karakter. Silakan coba lagi."
+        "character_create_failed": "Gagal membuat karakter. Silakan coba lagi.",
+        "not_optin": "Kamu belum opt-in untuk tugas admin. (/optin untuk mengubahnya)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "Server telah dibuka",
+        "server_closed": "Server telah ditutup",
+        "teleported_waypoint": "Berhasil teleportasi ke waypoint.",
+        "character_deleted": "Karakter dihapus!",
+        "character_deleted_citizenid": "Kamu berhasil menghapus karakter dengan Citizen ID %s.",
+        "optin_set": "Kamu berhasil opt-%s untuk tugas admin."
     },
     "info": {
         "received_paycheck": "Kamu menerima gaji kamu sebesar $%s",
@@ -38,140 +40,145 @@
         "gang_info": "Gang: %s | Pangkat: %s",
         "on_duty": "Kamu sekarang sedang bertugas!",
         "off_duty": "Kamu sekarang sedang tidak bertugas!",
-        "checking_ban": "Hello %s. We are checking if you are banned.",
-        "join_server": "Welcome %s to %s.",
-        "checking_whitelisted": "Hello %s. We are checking your allowance.",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "checking_ban": "Halo %s. Kami sedang memeriksa apakah kamu diban.",
+        "join_server": "Selamat datang %s di %s.",
+        "checking_whitelisted": "Halo %s. Kami sedang memeriksa izin masuk kamu.",
+        "exploit_banned": "Kamu telah diban karena berbuat curang. Cek Discord kami untuk informasi lebih lanjut: %s",
+        "exploit_dropped": "Kamu telah dikeluarkan karena memanfaatkan celah game",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Karakter Baru #%s",
+        "char_male": "Laki-laki",
+        "char_female": "Perempuan",
+        "play": "Main",
+        "play_description": "Main sebagai %s",
+        "delete_character": "Hapus Karakter",
+        "delete_character_description": "Hapus %s",
+        "logout_command_help": "Keluar dari karakter kamu saat ini",
+        "check_id": "Cek ID Server kamu",
+        "deletechar_command_help": "Hapus karakter seorang pemain",
+        "deletechar_command_arg_player_id": "ID Pemain",
+        "character_registration_title": "Pendaftaran Karakter",
+        "first_name": "Nama Depan",
+        "last_name": "Nama Belakang",
+        "nationality": "Kewarganegaraan",
+        "gender": "Jenis Kelamin",
+        "birth_date": "Tanggal Lahir",
+        "select_gender": "Pilih jenis kelamin kamu...",
+        "confirm_delete": "Apakah kamu yakin ingin menghapus karakter ini?",
+        "in_queue": "🐌 Kamu di posisi %s/%s dalam antrean. (%s) %s",
+        "fetching_user": "Mengambil data pengguna...",
+        "creating_user": "Membuat pengguna..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "TP ke Pemain atau Koordinat (Khusus Admin)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "ID pemain atau posisi X"},
+                "y": { "name": "y", "help": "Posisi Y"},
+                "z": { "name": "z", "help": "Posisi Z"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "TP ke Marker (Khusus Admin)" },
+        "togglepvp": { "help": "Nyalakan/matikan PVP di server (Khusus Admin)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "Beri Izin ke Pemain (Khusus God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID pemain" },
+                "permission": { "name": "permission", "help": "Tingkat izin" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "Cabut Izin Pemain (Khusus God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID pemain" },
+                "permission": { "name": "permission", "help": "Tingkat izin" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "Buka server untuk semua orang (Khusus Admin)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "Tutup server bagi orang yang tidak punya izin (Khusus Admin)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "Alasan penutupan (opsional)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "Munculkan Kendaraan (Khusus Admin)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "Nama model kendaraan" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Pertahankan kendaraan yang sedang kamu naiki (kosongkan untuk menghapus kendaraan saat ini)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "Hapus Kendaraan (Khusus Admin)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "Radius penghapusan kendaraan (meter)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "Beri Uang ke Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "moneytype": { "name": "moneytype", "help": "Jenis uang (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Jumlah uang" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "Atur Jumlah Uang Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "moneytype": { "name": "moneytype", "help": "Jenis uang (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Jumlah uang" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "Cek Pekerjaan Kamu" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "Atur Pekerjaan Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "job": { "name": "job", "help": "Nama pekerjaan" },
+                "grade": { "name": "grade", "help": "Pangkat pekerjaan" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Ganti Pekerjaan Aktif Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "job": { "name": "job", "help": "Nama pekerjaan" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Tambahkan Pekerjaan ke Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "job": { "name": "job", "help": "Nama pekerjaan" },
+                "grade": { "name": "grade", "help": "Pangkat pekerjaan" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Hapus Pekerjaan dari Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "job": { "name": "job", "help": "Nama pekerjaan" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "Cek Gang Kamu" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "Atur Gang Pemain (Khusus Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "ID Pemain" },
+                "gang": { "name": "gang", "help": "Nama gang" },
+                "grade": { "name": "grade", "help": "Pangkat gang" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "Pesan Chat OOC" },
         "me": {
-            "help": "Show local message",
+            "help": "Tampilkan aksimu ke pemain di sekitar",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "Pesan yang akan dikirim" }
             }
+        },
+        "optin": {
+            "help": "Masuk/keluar tugas admin (Khusus Admin)"
         }
     }
 }

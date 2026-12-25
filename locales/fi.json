@@ -23,14 +23,16 @@
         "already_in_queue": "Olet jo jonossa.",
         "no_subqueue": "Sinua ei lisätty mihinkään alajonoon.",
         "character_delete_failed": "Hahmon poistaminen epäonnistui. Yritä uudelleen.",
-        "character_create_failed": "Hahmon luominen epäonnistui. Yritä uudelleen."
+        "character_create_failed": "Hahmon luominen epäonnistui. Yritä uudelleen.",
+        "not_optin": "Et ole ylläpitovuorossa. (/optin vaihtaa tilaa)"
     },
     "success": {
         "server_opened": "Palvelin on avattu",
         "server_closed": "Palvelin on suljettu",
         "teleported_waypoint": "Siirretty merkittyyn päämäärään.",
         "character_deleted": "Hahmo poistettu!",
-        "character_deleted_citizenid": "Poistit onnistuneesti hahmon kansalaisnumerolla %s."
+        "character_deleted_citizenid": "Poistit onnistuneesti hahmon kansalaisnumerolla %s.",
+        "optin_set": "Ylläpitovuoron tila asetettu: opt-%s."
     },
     "info": {
         "received_paycheck": "Sinä sait palkan $%s",
@@ -63,7 +65,9 @@
         "birth_date": "Syntymäpäivä",
         "select_gender": "Valitse sukupuolesi...",
         "confirm_delete": "Oletko varma, että haluat poistaa tämän hahmon?",
-        "in_queue": "🐌 Olet %s/%s jonossa. (%s) %s"
+        "in_queue": "🐌 Olet %s/%s jonossa. (%s) %s",
+        "fetching_user": "Haetaan käyttäjää...",
+        "creating_user": "Luodaan käyttäjää..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "viesti", "help": "Lähetettävä viesti" }
             }
+        },
+        "optin": {
+            "help": "Ylläpitovuoro päälle/pois (vain admin)"
         }
     }
 }

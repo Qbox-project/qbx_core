@@ -8,29 +8,31 @@
         "company_too_poor": "ผู้ว่าจ้างของคุณยากจนมาก",
         "item_not_exist": "ไม่มีรายการนี้",
         "too_heavy": "สินค้าในคลังเต็มแล้ว",
-        "location_not_exist": "Location does not exist",
-        "duplicate_license": "Duplicate Rockstar License Found",
-        "no_valid_license":  "No Valid Rockstar License Found",
-        "not_whitelisted": "You're not whitelisted for this server",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "location_not_exist": "ไม่มีสถานที่นี้",
+        "duplicate_license": "พบ Rockstar License ซ้ำ",
+        "no_valid_license":  "ไม่พบ Rockstar License ที่ถูกต้อง",
+        "not_whitelisted": "คุณไม่ได้อยู่ในไวท์ลิสต์ของเซิร์ฟเวอร์นี้",
+        "server_already_open": "เซิร์ฟเวอร์เปิดอยู่แล้ว",
+        "server_already_closed": "เซิร์ฟเวอร์ปิดอยู่แล้ว",
+        "no_permission": "คุณไม่มีสิทธิ์ทำสิ่งนี้..",
+        "no_waypoint": "ยังไม่ได้ปักหมุดบนแผนที่",
+        "tp_error": "เกิดข้อผิดพลาดขณะวาร์ป",
+        "connecting_database_timeout": "หมดเวลาเชื่อมต่อฐานข้อมูล (เซิร์ฟเวอร์ SQL เปิดอยู่หรือไม่?)",
+        "connecting_error": "เกิดข้อผิดพลาดขณะเชื่อมต่อเซิร์ฟเวอร์ (ตรวจสอบคอนโซลของเซิร์ฟเวอร์)",
+        "no_match_character_registration": "ช่องกรอกข้อมูลใช้ได้เฉพาะตัวอักษรเท่านั้น ห้ามเว้นวรรคท้ายข้อความ และแต่ละคำต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่ แต่สามารถเว้นวรรคระหว่างคำได้",
+        "already_in_queue": "คุณอยู่ในคิวอยู่แล้ว",
+        "no_subqueue": "คุณไม่ได้รับอนุญาตให้เข้าคิวย่อยใดเลย",
         "character_delete_failed": "ลบตัวละครไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
-        "character_create_failed": "สร้างตัวละครไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+        "character_create_failed": "สร้างตัวละครไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+        "not_optin": "คุณยังไม่ได้เข้าหน้าที่แอดมิน (พิมพ์ /optin เพื่อสลับ)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "เปิดเซิร์ฟเวอร์แล้ว",
+        "server_closed": "ปิดเซิร์ฟเวอร์แล้ว",
+        "teleported_waypoint": "วาร์ปไปยังจุดที่ปักหมุดแล้ว",
+        "character_deleted": "ลบตัวละครแล้ว!",
+        "character_deleted_citizenid": "ลบตัวละครที่มี Citizen ID %s เรียบร้อยแล้ว",
+        "optin_set": "คุณได้ opt-%s หน้าที่แอดมินเรียบร้อยแล้ว"
     },
     "info": {
         "received_paycheck": "คุณได้รับเงินเดือนเป็นเงิน $%s",
@@ -38,140 +40,145 @@
         "gang_info": "แก๊ง: %s | ระดับ: %s",
         "on_duty": "ตอนนี้คุณอยู่ในหน้าที่แล้ว",
         "off_duty": "ตอนนี้คุณออกหน้าที่แล้ว",
-        "checking_ban": "Hello %s. We are checking if you are banned.",
-        "join_server": "Welcome %s to %s.",
-        "checking_whitelisted": "Hello %s. We are checking your allowance.",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "checking_ban": "สวัสดี %s เรากำลังตรวจสอบว่าคุณถูกแบนหรือไม่",
+        "join_server": "ยินดีต้อนรับ %s สู่ %s",
+        "checking_whitelisted": "สวัสดี %s เรากำลังตรวจสอบสิทธิ์เข้าเซิร์ฟเวอร์ของคุณ",
+        "exploit_banned": "คุณถูกแบนเนื่องจากโกง ดูข้อมูลเพิ่มเติมได้ที่ Discord ของเรา: %s",
+        "exploit_dropped": "คุณถูกเตะออกเนื่องจากใช้ช่องโหว่ของเกม",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "ตัวละครใหม่ #%s",
+        "char_male": "ชาย",
+        "char_female": "หญิง",
+        "play": "เล่น",
+        "play_description": "เล่นเป็น %s",
+        "delete_character": "ลบตัวละคร",
+        "delete_character_description": "ลบ %s",
+        "logout_command_help": "ออกจากตัวละครปัจจุบันของคุณ",
+        "check_id": "ดูไอดีของคุณในเซิร์ฟเวอร์",
+        "deletechar_command_help": "ลบตัวละครของผู้เล่น",
+        "deletechar_command_arg_player_id": "ไอดีผู้เล่น",
+        "character_registration_title": "ลงทะเบียนตัวละคร",
+        "first_name": "ชื่อ",
+        "last_name": "นามสกุล",
+        "nationality": "สัญชาติ",
+        "gender": "เพศ",
+        "birth_date": "วันเกิด",
+        "select_gender": "เลือกเพศของคุณ...",
+        "confirm_delete": "คุณแน่ใจหรือไม่ว่าต้องการลบตัวละครนี้?",
+        "in_queue": "🐌 คุณอยู่ในคิวที่ %s/%s (%s) %s",
+        "fetching_user": "กำลังโหลดข้อมูลผู้ใช้...",
+        "creating_user": "กำลังสร้างผู้ใช้..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "วาร์ปไปหาผู้เล่นหรือพิกัด (แอดมินเท่านั้น)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "ไอดีผู้เล่นหรือพิกัด X"},
+                "y": { "name": "y", "help": "พิกัด Y"},
+                "z": { "name": "z", "help": "พิกัด Z"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "วาร์ปไปยังจุดที่ปักหมุด (แอดมินเท่านั้น)" },
+        "togglepvp": { "help": "เปิด/ปิด PVP ในเซิร์ฟเวอร์ (แอดมินเท่านั้น)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "ให้สิทธิ์แก่ผู้เล่น (God เท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "permission": { "name": "permission", "help": "ระดับสิทธิ์" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "ถอนสิทธิ์ของผู้เล่น (God เท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "permission": { "name": "permission", "help": "ระดับสิทธิ์" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "เปิดเซิร์ฟเวอร์ให้ทุกคน (แอดมินเท่านั้น)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "ปิดเซิร์ฟเวอร์สำหรับผู้ที่ไม่มีสิทธิ์ (แอดมินเท่านั้น)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "เหตุผลที่ปิด (ไม่บังคับ)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "เสกยานพาหนะ (แอดมินเท่านั้น)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "ชื่อโมเดลของยานพาหนะ" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "เก็บยานพาหนะที่คุณนั่งอยู่ไว้ (เว้นว่างเพื่อลบยานพาหนะคันปัจจุบัน)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "ลบยานพาหนะ (แอดมินเท่านั้น)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "รัศมีที่จะลบยานพาหนะ (เมตร)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "ให้เงินผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "moneytype": { "name": "moneytype", "help": "ประเภทเงิน (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "จำนวนเงิน" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "กำหนดจำนวนเงินของผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "moneytype": { "name": "moneytype", "help": "ประเภทเงิน (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "จำนวนเงิน" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "ดูอาชีพของคุณ" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "กำหนดอาชีพของผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "job": { "name": "job", "help": "ชื่ออาชีพ" },
+                "grade": { "name": "grade", "help": "ระดับอาชีพ" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "เปลี่ยนอาชีพที่ใช้งานอยู่ของผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "job": { "name": "job", "help": "ชื่ออาชีพ" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "เพิ่มอาชีพให้ผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "job": { "name": "job", "help": "ชื่ออาชีพ" },
+                "grade": { "name": "grade", "help": "ระดับอาชีพ" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "ลบอาชีพของผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "job": { "name": "job", "help": "ชื่ออาชีพ" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "ดูแก๊งของคุณ" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "กำหนดแก๊งของผู้เล่น (แอดมินเท่านั้น)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "ไอดีผู้เล่น" },
+                "gang": { "name": "gang", "help": "ชื่อแก๊ง" },
+                "grade": { "name": "grade", "help": "ระดับในแก๊ง" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "ข้อความแชท OOC" },
         "me": {
-            "help": "Show local message",
+            "help": "แสดงการกระทำให้ผู้เล่นที่อยู่ใกล้เห็น",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "ข้อความที่จะส่ง" }
             }
+        },
+        "optin": {
+            "help": "เข้า/ออกหน้าที่แอดมิน (แอดมินเท่านั้น)"
         }
     }
 }

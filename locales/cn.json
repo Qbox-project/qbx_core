@@ -8,6 +8,7 @@
         "company_too_poor": "你所在的公司账户目前发不起工资",
         "item_not_exist": "该物品不存在",
         "too_heavy": "背包已满",
+        "location_not_exist": "该地点不存在",
         "duplicate_license": "发现重复的 Rockstar 许可证",
         "no_valid_license":  "未找到有效的 Rockstar 许可证",
         "not_whitelisted": "你没有被列入此服务器的白名单",
@@ -22,14 +23,16 @@
         "already_in_queue": "你已加入队列。",
         "no_subqueue": "不允许加入任何子队列。",
         "character_delete_failed": "角色删除失败，请重试。",
-        "character_create_failed": "角色创建失败，请重试。"
+        "character_create_failed": "角色创建失败，请重试。",
+        "not_optin": "你尚未进入管理员值班状态。(使用 /optin 切换)"
     },
     "success": {
         "server_opened": "服务器已开启",
         "server_closed": "服务器已关闭",
         "teleported_waypoint": "已传送至导航点。",
         "character_deleted": "角色已删除！",
-        "character_deleted_citizenid": "已成功删除ID为 %s 的角色。"
+        "character_deleted_citizenid": "已成功删除ID为 %s 的角色。",
+        "optin_set": "管理员值班状态已更改：opt-%s。"
     },
     "info": {
         "received_paycheck": "你收到了你的工资 $%s",
@@ -62,7 +65,9 @@
         "birth_date": "出生日期",
         "select_gender": "选择性别...",
         "confirm_delete": "你确认要删除这个角色吗？",
-        "in_queue": "🐌 位于队列 %s/%s 。 (%s) %s"
+        "in_queue": "🐌 位于队列 %s/%s 。 (%s) %s",
+        "fetching_user": "正在获取用户信息...",
+        "creating_user": "正在创建用户..."
     },
     "command": {
         "tp": {
@@ -171,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "要发送的消息" }
             }
+        },
+        "optin": {
+            "help": "切换管理员值班状态 (仅限管理员)"
         }
     }
 }

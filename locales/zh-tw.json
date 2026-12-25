@@ -23,14 +23,16 @@
         "already_in_queue": "你已經在隊列中。",
         "no_subqueue": "你未被加入任何子隊列。",
         "character_delete_failed": "角色刪除失敗，請重試。",
-        "character_create_failed": "角色建立失敗，請重試。"
+        "character_create_failed": "角色建立失敗，請重試。",
+        "not_optin": "你尚未進入管理員值班狀態。（使用 /optin 切換）"
     },
     "success": {
         "server_opened": "伺服器已開啟",
         "server_closed": "伺服器已關閉",
         "teleported_waypoint": "傳送至導航點。",
         "character_deleted": "角色已刪除！",
-        "character_deleted_citizenid": "你已成功刪除 Citizen ID 為 %s 的角色。"
+        "character_deleted_citizenid": "你已成功刪除 Citizen ID 為 %s 的角色。",
+        "optin_set": "管理員值班狀態已變更：opt-%s。"
     },
     "info": {
         "received_paycheck": "你收到了一筆工資：$%s",
@@ -63,7 +65,9 @@
         "birth_date": "出生日期",
         "select_gender": "選擇你的性別...",
         "confirm_delete": "你確定要刪除此角色嗎？",
-        "in_queue": "🐌 你在隊列中的位置 %s/%s. (%s) %s"
+        "in_queue": "🐌 你在隊列中的位置 %s/%s. (%s) %s",
+        "fetching_user": "正在取得使用者資料...",
+        "creating_user": "正在建立使用者..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "要發送的消息" }
             }
+        },
+        "optin": {
+            "help": "切換管理員值班狀態（僅管理員）"
         }
     }
 }
