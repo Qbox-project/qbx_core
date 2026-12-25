@@ -340,7 +340,10 @@ function SetJobDuty(identifier, onDuty)
 
     player.PlayerData.job.onduty = not not onDuty
 
-    if player.Offline then return end
+    if player.Offline then
+        SaveOffline(player.PlayerData)
+        return
+    end
 
     TriggerEvent('QBCore:Server:SetDuty', player.PlayerData.source, player.PlayerData.job.onduty)
     TriggerClientEvent('QBCore:Client:SetDuty', player.PlayerData.source, player.PlayerData.job.onduty)
