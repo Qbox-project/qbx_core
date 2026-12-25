@@ -195,6 +195,8 @@ AddEventHandler('onResourceStart', function(resource)
         ALTER TABLE `players`
         ADD COLUMN IF NOT EXISTS `userId` INT UNSIGNED DEFAULT NULL AFTER `id`;
     ]])
+
+    storage.widenPlayerNames()
 end)
 
 -- New method for checking if logged in across all scripts (optional)
