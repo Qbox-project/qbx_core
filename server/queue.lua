@@ -182,33 +182,6 @@ local function updatePlayerJoining(source, license)
     joiningPlayers[license] = { source = source, timestamp = os.time() }
 end
 
----@type table<string, true>
-local timingOut = {}
-
----@param license string
----@return boolean shouldDequeue
-local function awaitPlayerTimeout(license)
-    timingOut[license] = true
-
-    Wait(config.timeoutSeconds * 1000)
-
-    -- if timeout data wasn't consumed then the player hasn't reconnected
-    if timingOut[license] then
-        timingOut[license] = nil
-        return true
-    end
-
-    return false
-end
-
----@param license string
----@return boolean playerTimingOut
-local function isPlayerTimingOut(license)
-    local playerTimingOut = timingOut[license] or false
-    timingOut[license] = nil
-    return playerTimingOut
-end
-
 local gracePeriodSeconds = config.gracePeriodSeconds or 0
 
 ---Player license to the time they left the server.
@@ -259,15 +232,14 @@ local function awaitPlayerQueue(source, license, deferrals)
         return
     end
 
-    local playerTimingOut = isPlayerTimingOut(license)
     local data = playerDatas[license]
 
-    if data and not playerTimingOut then
+    if data and DoesPlayerExist(data.source --[[@as string]]) then
         deferrals.done(locale('error.already_in_queue'))
         return
     end
 
-    if not playerTimingOut then
+    if not data then
         local subQueueIndex
         for i = 1, #subQueues do
             local predicate = subQueues[i].predicate
@@ -289,12 +261,13 @@ local function awaitPlayerQueue(source, license, deferrals)
         end
         data = playerDatas[license]
     end
+    data.source = source
 
     local waitingEmojiIndex = 1 -- for updating the waiting emoji
     local subQueue = subQueues[data.subQueueIndex]
 
     -- wait until the player disconnected or until there are available slots and the player is first in queue
-    while DoesPlayerExist(source --[[@as string]]) and ((GetNumPlayerIndices() + joiningPlayerCount) >= maxPlayers or data.globalPos > 1) do
+    while data.source == source and DoesPlayerExist(source --[[@as string]]) and ((GetNumPlayerIndices() + joiningPlayerCount) >= maxPlayers or data.globalPos > 1) do
         local displayTime = createDisplayTime(data.waitingSeconds, waitingEmojiIndex)
 
         if useAdaptiveCard then
@@ -318,11 +291,13 @@ local function awaitPlayerQueue(source, license, deferrals)
         Wait(1000)
     end
 
+    -- the player reconnected, so the new connection has the place now
+    if data.source ~= source then return end
+
     -- if the player disconnected while waiting in queue
     if not DoesPlayerExist(source --[[@as string]]) then
-        if awaitPlayerTimeout(license) then
-            dequeue(license)
-        end
+        Wait(config.timeoutSeconds * 1000)
+        if data.source == source then dequeue(license) end
         return
     end
 
