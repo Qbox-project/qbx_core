@@ -38,7 +38,7 @@
         "checking_ban": "Salutari %s. Verificam daca ai primit ban la noi :)",
         "join_server": "Bun venit %s pe %s.",
         "checking_whitelisted": "Salutari %s. Iti facem o verificare scurta.",
-        "exploit_banned": "Ai fost banat pentru cheating. Informatii suplimentare pe serverul nostru de Discord: ",
+        "exploit_banned": "Ai fost banat pentru cheating. Informatii suplimentare pe serverul nostru de Discord: %s",
         "exploit_dropped": "Ai primit KICK pentru ca ai incercat un exploit!",
         "multichar_title": "Selectarea Caracterului",
         "multichar_new_character": "Caracter Nou #%s",
