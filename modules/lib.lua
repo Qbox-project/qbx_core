@@ -424,7 +424,7 @@ if isServer then
 
         --- prevent server from deleting a vehicle without an owner
         SetEntityOrphanMode(veh, 2)
-        exports.qbx_core:EnablePersistence(veh)
+        exports.qbx_core:EnablePersistence(veh, type(props) == 'table' and props.plate or nil)
         return netId, veh
     end
 else
