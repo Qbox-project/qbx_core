@@ -48,6 +48,7 @@ return {
     [`weapon_ceramicpistol`]		 = {name = 'weapon_ceramicpistol', 	label = 'Ceramic Pistol',		    weapontype = 'Pistol',	ammotype = 'AMMO_PISTOL',	damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in'},
     [`weapon_navyrevolver`]        	 = {name = 'weapon_navyrevolver', 	label = 'Navy Revolver',		    weapontype = 'Pistol',	ammotype = 'AMMO_PISTOL',	damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in'},
     [`weapon_gadgetpistol`] 		 = {name = 'weapon_gadgetpistol', 	label = 'Gadget Pistol',		    weapontype = 'Pistol',	ammotype = 'AMMO_PISTOL',	damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in'},
+    [`weapon_pistolxm3`] 			 = {name = 'weapon_pistolxm3', 		label = 'WM 29 Pistol',			    weapontype = 'Pistol',	ammotype = 'AMMO_PISTOL',	damagereason = 'Pistoled / Blasted / Plugged / Bust a cap in'},
     [`weapon_stungun_mp`] 			 = {name = 'weapon_stungun_mp', 	label = 'Taser', 					weapontype = 'Pistol',	ammotype = 'AMMO_STUNGUN',	damagereason = 'Died'},
 
     -- Submachine Guns
@@ -59,6 +60,7 @@ return {
     [`weapon_machinepistol`] 		 = {name = 'weapon_machinepistol', 	label = 'Tec-9', 				weapontype = 'Submachine Gun',	ammotype = 'AMMO_PISTOL',	damagereason = 'Riddled / Drilled / Finished / Submachine Gunned'},
     [`weapon_minismg`] 				 = {name = 'weapon_minismg', 		label = 'Mini SMG', 			weapontype = 'Submachine Gun',	ammotype = 'AMMO_SMG',		damagereason = 'Riddled / Drilled / Finished / Submachine Gunned'},
     [`weapon_raycarbine`]	         = {name = 'weapon_raycarbine', 	label = 'Raycarbine',	        weapontype = 'Submachine Gun',	ammotype = 'AMMO_SMG',		damagereason = 'Riddled / Drilled / Finished / Submachine Gunned'},
+    [`weapon_tecpistol`] 			 = {name = 'weapon_tecpistol', 		label = 'Tactical SMG', 		weapontype = 'Submachine Gun',	ammotype = 'AMMO_SMG',		damagereason = 'Riddled / Drilled / Finished / Submachine Gunned'},
 
     -- Shotguns
     [`weapon_pumpshotgun`] 			 = {name = 'weapon_pumpshotgun', 	 	label = 'Pump Shotgun', 			weapontype = 'Shotgun',	ammotype = 'AMMO_SHOTGUN',	damagereason = 'Devastated / Pulverized / Shotgunned'},
@@ -86,6 +88,7 @@ return {
     [`weapon_militaryrifle`]		 = {name = 'weapon_militaryrifle', 		label = 'Military Rifle',   			weapontype = 'Assault Rifle',	ammotype = 'AMMO_RIFLE',	damagereason = 'Ended / Rifled / Shot down / Floored'},
     [`weapon_heavyrifle`] 			 = {name = 'weapon_heavyrifle', 	 	label = 'Heavy Rifle', 					weapontype = 'Assault Rifle',	ammotype = 'AMMO_RIFLE',	damagereason = 'Ended / Rifled / Shot down / Floored'},
     [`weapon_tacticalrifle`] 		 = {name = 'weapon_tacticalrifle', 	 	label = 'Service Rifle', 				weapontype = 'Assault Rifle',	ammotype = 'AMMO_RIFLE',	damagereason = 'Ended / Rifled / Shot down / Floored'},
+    [`weapon_battlerifle`] 			 = {name = 'weapon_battlerifle', 	 	label = 'Battle Rifle', 				weapontype = 'Assault Rifle',	ammotype = 'AMMO_RIFLE',	damagereason = 'Ended / Rifled / Shot down / Floored'},
 
     -- Light Machine Guns
     [`weapon_mg`] 					 = {name = 'weapon_mg', 			label = 'Machinegun', 			weapontype = 'Light Machine Gun',	ammotype = 'AMMO_MG',	damagereason = 'Machine gunned / Sprayed / Ruined'},
@@ -113,6 +116,8 @@ return {
     [`weapon_compactlauncher`] 		 = {name = 'weapon_compactlauncher',  	  	label = 'Compact Launcher', 		weapontype = 'Heavy Weapons',	ammotype = nil,						damagereason = 'Killed / Exploded / Obliterated / Destroyed / Erased / Annihilated'},
     [`weapon_rayminigun`]			 = {name = 'weapon_rayminigun', 		 	label = 'Ray Minigun',		        weapontype = 'Heavy Weapons',	ammotype = 'AMMO_MINIGUN',			damagereason = 'Killed / Exploded / Obliterated / Destroyed / Erased / Annihilated'},
     [`weapon_emplauncher`] 			 = {name = 'weapon_emplauncher', 			label = 'EMP Launcher', 			weapontype = 'Heavy Weapons',	ammotype = 'AMMO_EMPLAUNCHER',		damagereason = 'Died'},
+    [`weapon_railgunxm3`] 			 = {name = 'weapon_railgunxm3', 	 	  	label = 'Railgun XM3', 				weapontype = 'Heavy Weapons',	ammotype = nil,						damagereason = 'Killed / Exploded / Obliterated / Destroyed / Erased / Annihilated'},
+    [`weapon_snowlauncher`] 		 = {name = 'weapon_snowlauncher', 	 	  	label = 'Snowball Launcher', 		weapontype = 'Heavy Weapons',	ammotype = nil,						damagereason = 'Killed / Exploded / Obliterated / Destroyed / Erased / Annihilated'},
 
     -- Throwables
     [`weapon_grenade`] 		        = {name = 'weapon_grenade', 		label = 'Grenade', 			weapontype = 'Throwable',	ammotype = nil,				damagereason = 'Bombed / Exploded / Detonated / Blew up'},
