@@ -489,6 +489,7 @@ end)
 
 RegisterNetEvent('qbx_core:client:playerLoggedOut', function()
     if GetInvokingResource() then return end -- Make sure this can only be triggered from the server
+    destroyPreviewCam()
     chooseCharacter()
 end)
 
