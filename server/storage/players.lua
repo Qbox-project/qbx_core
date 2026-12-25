@@ -464,6 +464,16 @@ local function cleanPlayerGroups()
     lib.print.info('Removed invalid groups from player_groups table')
 end
 
+---Other resources can register their jobs and gangs long after this one, so wait until nothing has started for 5 minutes.
+local function waitForServerStart()
+    local lastResourceStart = GetGameTimer()
+    AddEventHandler('onResourceStart', function()
+        lastResourceStart = GetGameTimer()
+    end)
+
+    repeat Wait(60000) until GetGameTimer() - lastResourceStart >= 300000
+end
+
 RegisterCommand('cleanplayergroups', function(source)
     if source ~= 0 then return warn('This command can only be executed using the server console.') end
     cleanPlayerGroups()
@@ -477,6 +487,7 @@ CreateThread(function()
         end
     end
     if GetConvar('qbx:cleanPlayerGroups', 'false') == 'true' then
+        waitForServerStart()
         cleanPlayerGroups()
     end
 end)
