@@ -27,10 +27,10 @@ local function forEachPlayerStaggered(handler)
 end
 
 local function removeHungerAndThirst(src, player)
-    local playerState = Player(src).state
-    if not playerState.isLoggedIn then return end
-    local newHunger = playerState.hunger - config.player.hungerRate
-    local newThirst = playerState.thirst - config.player.thirstRate
+    if not Player(src).state.isLoggedIn then return end
+    local metadata = player.PlayerData.metadata
+    local newHunger = (metadata.hunger or 100) - config.player.hungerRate
+    local newThirst = (metadata.thirst or 100) - config.player.thirstRate
 
     player.Functions.SetMetaData('thirst', newThirst)
     player.Functions.SetMetaData('hunger', newHunger)
