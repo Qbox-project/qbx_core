@@ -125,7 +125,7 @@ local function convertGroupsToPlainText(groupTable, type)
             local gradeLine = string.format("            [%d] = { name = '%s'", gradeIndex, escapeQuotes(gradeData.name))
 
             if type == 'Job' and gradeData.payment ~= nil then
-                gradeLine = string.format(gradeLine .. ', payment = %s', tostring(tonumber(gradeData.payment) or 0))
+                gradeLine = gradeLine .. ', payment = ' .. (tonumber(gradeData.payment) or 0)
             end
 
             -- Add isBoss if true
