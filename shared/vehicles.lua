@@ -267,7 +267,7 @@ return {
         model = 'avisa',
         price = 804616,
         category = 'boats',
-        type = 'boat',
+        type = 'submarine',
         hash = `avisa`,
     },
     bagger = {
@@ -1374,7 +1374,7 @@ return {
         model = 'chimera',
         price = 22412,
         category = 'motorcycles',
-        type = 'bike',
+        type = 'automobile',
         hash = `chimera`,
     },
     chino = {
@@ -4875,7 +4875,7 @@ return {
         model = 'policeb',
         price = 23078,
         category = 'emergency',
-        type = 'automobile',
+        type = 'bike',
         hash = `policeb`,
     },
     policeold1 = {
@@ -5442,7 +5442,7 @@ return {
         model = 'rrocket',
         price = 26257,
         category = 'motorcycles',
-        type = 'bike',
+        type = 'automobile',
         hash = `rrocket`,
     },
     rt3000 = {
@@ -6297,7 +6297,7 @@ return {
         model = 'stryder',
         price = 26711,
         category = 'motorcycles',
-        type = 'bike',
+        type = 'automobile',
         hash = `stryder`,
     },
     stunt = {
@@ -6702,7 +6702,7 @@ return {
         model = 'thruster',
         price = 6768641,
         category = 'military',
-        type = 'automobile',
+        type = 'heli',
         hash = `thruster`,
     },
     tigon = {
@@ -8037,7 +8037,7 @@ return {
         model = 'maverick2',
         price = 6031333,
         category = 'helicopters',
-        type = 'automobile',
+        type = 'heli',
         hash = `maverick2`,
     },
     minimus = {
@@ -8055,7 +8055,7 @@ return {
         model = 'policeb2',
         price = 32000,
         category = 'emergency',
-        type = 'automobile',
+        type = 'bike',
         hash = `policeb2`,
     },
     rapidgt4 = {
