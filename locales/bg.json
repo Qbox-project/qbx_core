@@ -18,19 +18,21 @@
         "no_waypoint": "Няма зададена точка.",
         "tp_error": "Грешка при телепортиране.",
         "connecting_database_timeout": "Свързването с базата данни изтече. (SQL сървърът работи ли?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "connecting_error": "Възникна грешка при свързването със сървъра. (Проверете конзолата на сървъра)",
+        "no_match_character_registration": "В полетата са позволени само букви, не може да има интервал в края и всяка дума трябва да започва с главна буква. Интервали между думите са позволени.",
+        "already_in_queue": "Вече сте в опашката.",
+        "no_subqueue": "Не бяхте допуснати до нито една подопашка.",
         "character_delete_failed": "Изтриването на героя не бе успешно. Моля, опитайте отново.",
-        "character_create_failed": "Създаването на героя не бе успешно. Моля, опитайте отново."
+        "character_create_failed": "Създаването на героя не бе успешно. Моля, опитайте отново.",
+        "not_optin": "Не сте на администраторско дежурство. (/optin за превключване)"
     },
     "success": {
         "server_opened": "Сървърът е отворен",
         "server_closed": "Сървърът е затворен",
         "teleported_waypoint": "Телепортиран до точка.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "character_deleted": "Героят е изтрит!",
+        "character_deleted_citizenid": "Успешно изтрихте героя с Citizen ID %s.",
+        "optin_set": "Администраторското дежурство е зададено успешно: opt-%s."
     },
     "info": {
         "received_paycheck": "Получихте заплатата си от $%s",
@@ -44,26 +46,28 @@
         "exploit_banned": "Бяхте баннат за измама. Проверете нашия Discord за повече информация: %s",
         "exploit_dropped": "Бяхте изхвърлен за използване на експлоит",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Нов герой #%s",
+        "char_male": "Мъж",
+        "char_female": "Жена",
+        "play": "Играй",
+        "play_description": "Играй като %s",
+        "delete_character": "Изтриване на героя",
+        "delete_character_description": "Изтриване на %s",
+        "logout_command_help": "Излизане от текущия ви герой",
+        "check_id": "Проверете своето ID на сървъра",
+        "deletechar_command_help": "Изтриване на герой на играч",
+        "deletechar_command_arg_player_id": "ID на играча",
+        "character_registration_title": "Регистрация на герой",
+        "first_name": "Име",
+        "last_name": "Фамилия",
+        "nationality": "Националност",
+        "gender": "Пол",
+        "birth_date": "Дата на раждане",
+        "select_gender": "Изберете пол...",
+        "confirm_delete": "Сигурни ли сте, че искате да изтриете този герой?",
+        "in_queue": "🐌 Вие сте %s/%s в опашката. (%s) %s",
+        "fetching_user": "Зареждане на потребителя...",
+        "creating_user": "Създаване на потребител..."
     },
     "command": {
         "tp": {
@@ -100,10 +104,14 @@
         "car": {
             "help": "Изваждане на превозно средство от джоба (Само за админи)",
             "params": {
-                "model": { "name": "model", "help": "Модел на превозното средство" }
+                "model": { "name": "model", "help": "Модел на превозното средство" },
+                "keepCurrentVehicle": {
+                    "name": "keepCurrentVehicle",
+                    "help": "Запазване на превозното средство, в което сте (оставете празно, за да бъде изтрито)"
+                }
             }
         },
-        "dv": { "help": "Прибиране на превозно средство в джоба (Само за админи)" },
+        "dv": { "help": "Прибиране на превозно средство в джоба (Само за админи)", "params": { "radius": { "name": "radius", "help": "Радиус, в който да се изтрият превозните средства (в метри)" } } },
         "givemoney": {
             "help": "Дайте на играч пари (Само за админи)",
             "params": {
@@ -130,25 +138,25 @@
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Сменете активната работа на играча (Само за админи)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID на играча" },
+                "job": { "name": "job", "help": "Име на работата" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Добавете работа на играча (Само за админи)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID на играча" },
+                "job": { "name": "job", "help": "Име на работата" },
+                "grade": { "name": "grade", "help": "Ранг на работата" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Премахнете работа на играча (Само за админи)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID на играча" },
+                "job": { "name": "job", "help": "Име на работата" }
             }
         },
         "gang": { "help": "Проверете вашата банда" },
@@ -166,6 +174,9 @@
             "params": {
                 "message": { "name": "message", "help": "Съобщение за изпращане" }
             }
+        },
+        "optin": {
+            "help": "Включване/изключване на администраторско дежурство (Само за админи)"
         }
     }
 }

@@ -8,29 +8,31 @@
         "company_too_poor": "Sherkat shoma, pul kafi baraye hoghogh dadan nadarad !",
         "item_not_exist": "In item vojod nadarad",
         "too_heavy": "Inventory kheyli sangin ast !",
-        "location_not_exist": "Location does not exist",
-        "duplicate_license": "Duplicate Rockstar License Found",
-        "no_valid_license":  "No Valid Rockstar License Found",
-        "not_whitelisted": "You're not whitelisted for this server",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "location_not_exist": "In makan vojod nadarad",
+        "duplicate_license": "License Rockstar tekrari peyda shod",
+        "no_valid_license":  "License motabar Rockstar peyda nashod",
+        "not_whitelisted": "Shoma dar whitelist in server nistid",
+        "server_already_open": "Server az ghabl baz ast",
+        "server_already_closed": "Server az ghabl baste ast",
+        "no_permission": "Shoma dastresi in kar ra nadarid..",
+        "no_waypoint": "Maghsadi rooye naghshe moshakhas nashode.",
+        "tp_error": "Khata dar hengam teleport.",
+        "connecting_database_timeout": "Zaman ettesal be database tamam shod. (Aya server SQL roshan ast?)",
+        "connecting_error": "Hengam ettesal be server khatayi rokh dad. (Console server ra check konid)",
+        "no_match_character_registration": "Dar field ha faghat horof mojaz ast, kalamat bayad ba harf bozorg shoro shavand va dar entehaye matn nabayad fasele bashad. Vali mitavanid chand kalame ra ba fasele az ham benevisid.",
+        "already_in_queue": "Shoma az ghabl dar saf hastid.",
+        "no_subqueue": "Shoma be hich zir-safi rah dade nashodid.",
         "character_delete_failed": "Hazf karakter anjam nashod. Lotfan dobare talash konid !",
-        "character_create_failed": "Sakht karakter anjam nashod. Lotfan dobare talash konid !"
+        "character_create_failed": "Sakht karakter anjam nashod. Lotfan dobare talash konid !",
+        "not_optin": "Halat admin shoma faal nist. (Baraye taghir /optin ra bezanid)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "Server baz shod",
+        "server_closed": "Server baste shod",
+        "teleported_waypoint": "Be maghsad teleport shodid.",
+        "character_deleted": "Karakter hazf shod !",
+        "character_deleted_citizenid": "Karakter ba Citizen ID %s ba movafaghiat hazf shod.",
+        "optin_set": "Halat admin shoma ba movafaghiat rooye opt-%s gharar gereft."
     },
     "info": {
         "received_paycheck": "Hoghogh shoma variz shod : $%s",
@@ -38,140 +40,145 @@
         "gang_info": "Gang: %s | Daraje: %s",
         "on_duty": "Shoma dar hal kar hastid (on-duty)!",
         "off_duty": "Shoma az kar kharej shodid (off-duty)!",
-        "checking_ban": "Hello %s. We are checking if you are banned.",
-        "join_server": "Welcome %s to %s.",
-        "checking_whitelisted": "Hello %s. We are checking your allowance.",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "checking_ban": "Salam %s. Dar hal barresi ban budan shoma hastim.",
+        "join_server": "%s, be %s khosh amadid.",
+        "checking_whitelisted": "Salam %s. Dar hal barresi ejaze vorod shoma hastim.",
+        "exploit_banned": "Shoma be dalil cheat ban shodid. Baraye ettelaat bishtar be Discord ma sar bezanid: %s",
+        "exploit_dropped": "Shoma be dalil estefade az bug va exploit kick shodid",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Karakter jadid #%s",
+        "char_male": "Mard",
+        "char_female": "Zan",
+        "play": "Shoro bazi",
+        "play_description": "Bazi ba %s",
+        "delete_character": "Hazf karakter",
+        "delete_character_description": "Hazf %s",
+        "logout_command_help": "Khoroj az karakter feli khod",
+        "check_id": "Didan ID khod dar server",
+        "deletechar_command_help": "Hazf karakter yek player",
+        "deletechar_command_arg_player_id": "ID player",
+        "character_registration_title": "Sabt karakter",
+        "first_name": "Nam",
+        "last_name": "Nam khanevadegi",
+        "nationality": "Melliat",
+        "gender": "Jensiat",
+        "birth_date": "Tarikh tavalod",
+        "select_gender": "Jensiat khod ra entekhab konid...",
+        "confirm_delete": "Aya motmaen hastid ke mikhahid in karakter ra hazf konid?",
+        "in_queue": "🐌 Shoma nafar %s/%s dar saf hastid. (%s) %s",
+        "fetching_user": "Dar hal daryaft ettelaat karbar...",
+        "creating_user": "Dar hal sakht karbar..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "Teleport be player ya mokhtasat (Faghat Admin)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "ID player ya mokhtasat X"},
+                "y": { "name": "y", "help": "Mokhtasat Y"},
+                "z": { "name": "z", "help": "Mokhtasat Z"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "Teleport be marker rooye naghshe (Faghat Admin)" },
+        "togglepvp": { "help": "Faal/gheyre faal kardan PVP dar server (Faghat Admin)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "Dadan dastresi be player (Faghat God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID player" },
+                "permission": { "name": "permission", "help": "Sath dastresi" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "Gereftan dastresi az player (Faghat God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID player" },
+                "permission": { "name": "permission", "help": "Sath dastresi" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "Baz kardan server baraye hame (Faghat Admin)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "Bastan server baraye afrad bedoon dastresi (Faghat Admin)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "Dalil bastan (ekhtiari)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "Spawn vasile naghlie (Faghat Admin)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "Nam model vasile naghlie" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Negah dashtan vasile naghlie feli (baraye hazf an khali bogzarid)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "Hazf vasile naghlie (Faghat Admin)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "Shoa hazf vasayel naghlie (metr)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "Dadan pul be player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID player" },
+                "moneytype": { "name": "moneytype", "help": "Noe pul (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Meghdar pul" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "Tanzim meghdar pul player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID player" },
+                "moneytype": { "name": "moneytype", "help": "Noe pul (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Meghdar pul" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "Didan shoghl khod" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "Tanzim shoghl player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID player" },
+                "job": { "name": "job", "help": "Nam shoghl" },
+                "grade": { "name": "grade", "help": "Daraje shoghl" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Taghir shoghl faal player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID player" },
+                "job": { "name": "job", "help": "Nam shoghl" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Ezafe kardan shoghl be player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID player" },
+                "job": { "name": "job", "help": "Nam shoghl" },
+                "grade": { "name": "grade", "help": "Daraje shoghl" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Hazf shoghl az player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID player" },
+                "job": { "name": "job", "help": "Nam shoghl" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "Didan gang khod" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "Tanzim gang player (Faghat Admin)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "ID player" },
+                "gang": { "name": "gang", "help": "Nam gang" },
+                "grade": { "name": "grade", "help": "Daraje gang" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "Payam OOC (kharej az naghsh)" },
         "me": {
-            "help": "Show local message",
+            "help": "Tozih yek harekat baraye player haye nazdik",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "Payam baraye ersal" }
             }
+        },
+        "optin": {
+            "help": "Faal/gheyre faal kardan halat admin (Faghat Admin)"
         }
     }
 }

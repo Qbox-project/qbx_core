@@ -23,14 +23,16 @@
         "already_in_queue": "Jūs jau esate eilėje.",
         "no_subqueue": "Jūs nebuvote priskirtas jokiai papildomai eilei.",
         "character_delete_failed": "Nepavyko ištrinti veikėjo. Bandykite dar kartą.",
-        "character_create_failed": "Nepavyko sukurti veikėjo. Bandykite dar kartą."
+        "character_create_failed": "Nepavyko sukurti veikėjo. Bandykite dar kartą.",
+        "not_optin": "Jūs nesate pradėjęs administratoriaus pamainos. (/optin, kad perjungtumėte)"
     },
     "success": {
         "server_opened": "Serveris buvo atidarytas",
         "server_closed": "Serveris buvo uždarytas",
         "teleported_waypoint": "Nuteleportuota į pažymėtą vietą.",
         "character_deleted": "Veikėjas ištrintas!",
-        "character_deleted_citizenid": "Sėkmingai ištrynėte veikėją su Citizen ID %s."
+        "character_deleted_citizenid": "Sėkmingai ištrynėte veikėją su Citizen ID %s.",
+        "optin_set": "Jūsų administratoriaus pamainos būsena pakeista: opt-%s."
     },
     "info": {
         "received_paycheck": "Jūs gavote atlyginimą: $%s",
@@ -63,7 +65,9 @@
         "birth_date": "Gimimo data",
         "select_gender": "Pasirinkite savo lytį...",
         "confirm_delete": "Ar tikrai norite ištrinti šį veikėją?",
-        "in_queue": "🐌 Jūs esate %s/%s eilėje. (%s) %s"
+        "in_queue": "🐌 Jūs esate %s/%s eilėje. (%s) %s",
+        "fetching_user": "Gaunami vartotojo duomenys...",
+        "creating_user": "Kuriamas vartotojas..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Žinutė, kurią norite išsiųsti" }
             }
+        },
+        "optin": {
+            "help": "Pradėti arba baigti administratoriaus pamainą (Tik administratoriams)"
         }
     }
 }

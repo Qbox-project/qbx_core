@@ -8,6 +8,7 @@
         "company_too_poor": "Sua companhia está quebrada",
         "item_not_exist": "O item não existe",
         "too_heavy": "Inventário cheio",
+        "location_not_exist": "O local não existe",
         "duplicate_license": "Licença duplicada da Rockstar encontrada",
         "no_valid_license":  "Nenhuma licença válida da Rockstar encontrada",
         "not_whitelisted": "Você não tem whitelist neste servidor",
@@ -22,14 +23,16 @@
         "already_in_queue": "Você já está na fila.",
         "no_subqueue": "Você não foi colocado em nenhuma subfila.",
         "character_delete_failed": "Falha ao deletar o personagem. Tente novamente.",
-        "character_create_failed": "Falha ao criar o personagem. Tente novamente."
+        "character_create_failed": "Falha ao criar o personagem. Tente novamente.",
+        "not_optin": "Você não está ativo no serviço de administrador. (/optin para alternar)"
     },
     "success": {
         "server_opened": "O servidor foi aberto",
         "server_closed": "O servidor foi fechado",
         "teleported_waypoint": "Teleportado para o ponto de referência.",
         "character_deleted": "Personagem deletado!",
-        "character_deleted_citizenid": "Você deletou com sucesso o personagem com ID do Cidadão %s."
+        "character_deleted_citizenid": "Você deletou com sucesso o personagem com ID do Cidadão %s.",
+        "optin_set": "Serviço de administrador: opt-%s realizado."
     },
     "info": {
         "received_paycheck": "Você recebeu seu salário de %s€",
@@ -62,7 +65,9 @@
         "birth_date": "Data de Nascimento",
         "select_gender": "Selecione seu sexo...",
         "confirm_delete": "Tem certeza de que deseja excluir este personagem?",
-        "in_queue": "🐌 Você está %s/%s na fila. (%s) %s"
+        "in_queue": "🐌 Você está %s/%s na fila. (%s) %s",
+        "fetching_user": "Buscando usuário...",
+        "creating_user": "Criando usuário..."
     },
     "command": {
         "tp": {
@@ -171,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "Mensagem para enviar" }
             }
+        },
+        "optin": {
+            "help": "Ativar/Desativar o opt-in para o serviço de administrador (Apenas Admin)"
         }
     }
 }

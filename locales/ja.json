@@ -23,14 +23,16 @@
         "already_in_queue": "既にキューに入っています",
         "no_subqueue": "どのサブキューにも入れませんでした",
         "character_delete_failed": "キャラクターの削除に失敗しました。もう一度お試しください。",
-        "character_create_failed": "キャラクターの作成に失敗しました。もう一度お試しください。"
+        "character_create_failed": "キャラクターの作成に失敗しました。もう一度お試しください。",
+        "not_optin": "管理者業務にオプトインしていません（/optin で切り替え）"
     },
     "success": {
         "server_opened": "サーバーが開放されました",
         "server_closed": "サーバーが閉鎖されました",
         "teleported_waypoint": "ウェイポイントにテレポートしました",
         "character_deleted": "キャラクターが削除されました！",
-        "character_deleted_citizenid": "市民ID %s のキャラクターが正常に削除されました"
+        "character_deleted_citizenid": "市民ID %s のキャラクターが正常に削除されました",
+        "optin_set": "管理者業務の opt-%s が完了しました"
     },
     "info": {
         "received_paycheck": "給与 $%s を受け取りました",
@@ -63,7 +65,9 @@
         "birth_date": "生年月日",
         "select_gender": "性別を選択してください...",
         "confirm_delete": "このキャラクターを削除してもよろしいですか？",
-        "in_queue": "🐌 あなたはキューは %s/%s 番目です。(%s) %s"
+        "in_queue": "🐌 あなたはキューは %s/%s 番目です。(%s) %s",
+        "fetching_user": "ユーザー情報を取得中...",
+        "creating_user": "ユーザーを作成中..."
     },
     "command": {
         "tp": {
@@ -172,6 +176,9 @@
             "params": {
                 "message": { "name": "message", "help": "送信するメッセージ" }
             }
+        },
+        "optin": {
+            "help": "管理者業務のオプトインを切り替え（管理者のみ）"
         }
     }
 }

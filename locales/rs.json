@@ -8,29 +8,31 @@
         "company_too_poor": "Vas poslodavac nema para",
         "item_not_exist": "Stavka ne postoji",
         "too_heavy": "Inventar je prepun",
-        "location_not_exist": "Location does not exist",
-        "duplicate_license": "Duplicate Rockstar License Found",
-        "no_valid_license":  "No Valid Rockstar License Found",
-        "not_whitelisted": "You're not whitelisted for this server",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "location_not_exist": "Lokacija ne postoji",
+        "duplicate_license": "Pronadjena je duplirana Rockstar licenca",
+        "no_valid_license":  "Nije pronadjena vazeca Rockstar licenca",
+        "not_whitelisted": "Niste na whitelisti ovog servera",
+        "server_already_open": "Server je vec otvoren",
+        "server_already_closed": "Server je vec zatvoren",
+        "no_permission": "Nemate dozvolu za ovo..",
+        "no_waypoint": "Niste oznacili lokaciju na mapi.",
+        "tp_error": "Greska pri teleportovanju.",
+        "connecting_database_timeout": "Isteklo je vreme za povezivanje sa bazom podataka. (Da li je SQL server ukljucen?)",
+        "connecting_error": "Doslo je do greske pri povezivanju sa serverom. (Proverite konzolu servera)",
+        "no_match_character_registration": "U poljima su dozvoljena samo slova, razmak na kraju nije dozvoljen i svaka rec mora poceti velikim slovom. Razmaci izmedju reci su dozvoljeni.",
+        "already_in_queue": "Vec ste u redu za cekanje.",
+        "no_subqueue": "Niste primljeni ni u jedan podred za cekanje.",
         "character_delete_failed": "Brisanje karaktera nije uspelo. Pokusajte ponovo.",
-        "character_create_failed": "Kreiranje karaktera nije uspelo. Pokušajte ponovo."
+        "character_create_failed": "Kreiranje karaktera nije uspelo. Pokušajte ponovo.",
+        "not_optin": "Niste na admin duznosti. (/optin za promenu)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "Server je otvoren",
+        "server_closed": "Server je zatvoren",
+        "teleported_waypoint": "Teleportovani ste na oznacenu lokaciju.",
+        "character_deleted": "Karakter je obrisan!",
+        "character_deleted_citizenid": "Uspesno ste obrisali karaktera sa Citizen ID %s.",
+        "optin_set": "Admin duznost je uspesno podesena: opt-%s."
     },
     "info": {
         "received_paycheck": "Dobili ste platu u iznosu od $%s",
@@ -38,140 +40,145 @@
         "gang_info": "Banda: %s | Rank: %s",
         "on_duty": "Sada ste na duznosti!",
         "off_duty": "Sada ste van duznosti!",
-        "checking_ban": "Hello %s. We are checking if you are banned.",
-        "join_server": "Welcome %s to %s.",
-        "checking_whitelisted": "Hello %s. We are checking your allowance.",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "checking_ban": "Zdravo %s. Proveravamo da li ste banovani.",
+        "join_server": "Dobro dosli %s na %s.",
+        "checking_whitelisted": "Zdravo %s. Proveravamo da li imate pristup.",
+        "exploit_banned": "Banovani ste zbog varanja. Vise informacija na nasem Discordu: %s",
+        "exploit_dropped": "Izbaceni ste zbog koriscenja exploita",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Novi karakter #%s",
+        "char_male": "Musko",
+        "char_female": "Zensko",
+        "play": "Igraj",
+        "play_description": "Igraj kao %s",
+        "delete_character": "Obrisi karaktera",
+        "delete_character_description": "Obrisi %s",
+        "logout_command_help": "Odjavljuje vas sa trenutnog karaktera",
+        "check_id": "Proverite svoj ID na serveru",
+        "deletechar_command_help": "Obrisi karaktera nekog igraca",
+        "deletechar_command_arg_player_id": "ID igraca",
+        "character_registration_title": "Registracija karaktera",
+        "first_name": "Ime",
+        "last_name": "Prezime",
+        "nationality": "Nacionalnost",
+        "gender": "Pol",
+        "birth_date": "Datum rodjenja",
+        "select_gender": "Izaberite pol...",
+        "confirm_delete": "Da li ste sigurni da zelite da obrisete ovog karaktera?",
+        "in_queue": "🐌 Vi ste %s/%s u redu za cekanje. (%s) %s",
+        "fetching_user": "Ucitavanje korisnika...",
+        "creating_user": "Kreiranje korisnika..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "TP do igraca ili koordinata (Samo za admine)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "ID igraca ili X pozicija"},
+                "y": { "name": "y", "help": "Y pozicija"},
+                "z": { "name": "z", "help": "Z pozicija"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "TP do markera (Samo za admine)" },
+        "togglepvp": { "help": "Ukljuci/iskljuci PVP na serveru (Samo za admine)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "Daj igracu dozvole (Samo za God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "permission": { "name": "permission", "help": "Nivo dozvole" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "Oduzmi igracu dozvole (Samo za God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "permission": { "name": "permission", "help": "Nivo dozvole" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "Otvori server za sve (Samo za admine)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "Zatvori server za igrace bez dozvole (Samo za admine)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "Razlog zatvaranja (opciono)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "Stvori vozilo (Samo za admine)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "Naziv modela vozila" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Zadrzite vozilo u kojem se nalazite (ostavite prazno da se ono obrise)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "Obrisi vozilo (Samo za admine)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "Radijus u kojem se brisu vozila (u metrima)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "Daj igracu novac (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "moneytype": { "name": "moneytype", "help": "Vrsta novca (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Iznos novca" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "Podesi iznos novca igraca (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "moneytype": { "name": "moneytype", "help": "Vrsta novca (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Iznos novca" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "Proverite svoj posao" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "Postavi posao igracu (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "job": { "name": "job", "help": "Naziv posla" },
+                "grade": { "name": "grade", "help": "Rank na poslu" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Promeni aktivni posao igraca (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "job": { "name": "job", "help": "Naziv posla" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Dodaj posao igracu (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "job": { "name": "job", "help": "Naziv posla" },
+                "grade": { "name": "grade", "help": "Rank na poslu" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Ukloni posao igracu (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "job": { "name": "job", "help": "Naziv posla" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "Proverite svoju bandu" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "Postavi bandu igracu (Samo za admine)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "ID igraca" },
+                "gang": { "name": "gang", "help": "Naziv bande" },
+                "grade": { "name": "grade", "help": "Rank u bandi" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "OOC poruka u chatu" },
         "me": {
-            "help": "Show local message",
+            "help": "Opisuje radnju igracima u blizini",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "Poruka za slanje" }
             }
+        },
+        "optin": {
+            "help": "Ukljuci/iskljuci admin duznost (Samo za admine)"
         }
     }
 }

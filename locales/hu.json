@@ -8,29 +8,31 @@
         "company_too_poor": "A munkáltatód nem tudott kifizetni",
         "item_not_exist": "Ez a tárgy nem létezik",
         "too_heavy": "A leltárad megtelt",
-        "location_not_exist": "Location does not exist",
-        "duplicate_license": "Duplicate Rockstar License Found",
-        "no_valid_license":  "No Valid Rockstar License Found",
-        "not_whitelisted": "You're not whitelisted for this server",
-        "server_already_open": "The server is already open",
-        "server_already_closed": "The server is already closed",
-        "no_permission": "You don't have permissions for this..",
-        "no_waypoint": "No Waypoint Set.",
-        "tp_error": "Error While Teleporting.",
-        "connecting_database_timeout": "Connection to database timed out. (Is the SQL server on?)",
-        "connecting_error": "An error occurred while connecting to the server. (Check your server console)",
-        "no_match_character_registration": "Anything other than letters aren't allowed, trailing whitespaces aren't allowed either and words must start with a capital letter in input fields. You can however add words with spaces inbetween.",
-        "already_in_queue": "You are already in queue.",
-        "no_subqueue": "You were not let in any sub-queue.",
+        "location_not_exist": "A helyszín nem létezik",
+        "duplicate_license": "Duplikált Rockstar licenc található",
+        "no_valid_license":  "Nem található érvényes Rockstar licenc",
+        "not_whitelisted": "Nem vagy rajta a szerver whitelistjén",
+        "server_already_open": "A szerver már nyitva van",
+        "server_already_closed": "A szerver már zárva van",
+        "no_permission": "Ehhez nincs jogosultságod..",
+        "no_waypoint": "Nincs útpont kijelölve.",
+        "tp_error": "Hiba történt a teleportálás közben.",
+        "connecting_database_timeout": "Időtúllépés az adatbázishoz való csatlakozáskor. (Fut az SQL szerver?)",
+        "connecting_error": "Hiba történt a szerverhez való csatlakozáskor. (Ellenőrizd a szerver konzolját)",
+        "no_match_character_registration": "A mezőkben csak betűk szerepelhetnek, a végükön nem lehet szóköz, és minden szónak nagybetűvel kell kezdődnie. A szavak között viszont lehet szóköz.",
+        "already_in_queue": "Már a várólistán vagy.",
+        "no_subqueue": "Egyik alvárólistára sem kerültél be.",
         "character_delete_failed": "A karakter törlése sikertelen. Kérlek, próbáld újra.",
-        "character_create_failed": "A karakter létrehozása sikertelen. Kérlek, próbáld újra."
+        "character_create_failed": "A karakter létrehozása sikertelen. Kérlek, próbáld újra.",
+        "not_optin": "Nem vagy adminszolgálatban. (Váltás: /optin)"
     },
     "success": {
-        "server_opened": "The server has been opened",
-        "server_closed": "The server has been closed",
-        "teleported_waypoint": "Teleported To Waypoint.",
-        "character_deleted": "Character deleted!",
-        "character_deleted_citizenid": "You successfully deleted the character with Citizen ID %s."
+        "server_opened": "A szerver megnyitva",
+        "server_closed": "A szerver bezárva",
+        "teleported_waypoint": "Az útponthoz teleportáltál.",
+        "character_deleted": "Karakter törölve!",
+        "character_deleted_citizenid": "Sikeresen törölted a karaktert. Citizen ID: %s.",
+        "optin_set": "Az adminszolgálat beállítása sikeres: opt-%s."
     },
     "info": {
         "received_paycheck": "Megérkezett a fizetésed: %s$",
@@ -38,140 +40,145 @@
         "gang_info": "Banda: %s | Szint: %s",
         "on_duty": "Mostantól szolgálatban vagy!",
         "off_duty": "Mostantól nem vagy szolgálatban!",
-        "checking_ban": "Hello %s. We are checking if you are banned.",
-        "join_server": "Welcome %s to %s.",
-        "checking_whitelisted": "Hello %s. We are checking your allowance.",
-        "exploit_banned": "You have been banned for cheating. Check our Discord for more information: %s",
-        "exploit_dropped": "You Have Been Kicked For Exploitation",
+        "checking_ban": "Üdv, %s! Ellenőrizzük, hogy ki vagy-e tiltva.",
+        "join_server": "Üdv, %s! Szerver: %s.",
+        "checking_whitelisted": "Üdv, %s! Ellenőrizzük a hozzáférésedet.",
+        "exploit_banned": "Csalás miatt ki lettél tiltva. További információ a Discord szerverünkön: %s",
+        "exploit_dropped": "Ki lettél rúgva exploitolás miatt",
         "multichar_title": "Qbox Multichar",
-        "multichar_new_character": "New Character #%s",
-        "char_male": "Male",
-        "char_female": "Female",
-        "play": "Play",
-        "play_description": "Play as %s",
-        "delete_character": "Delete Character",
-        "delete_character_description": "Delete %s",
-        "logout_command_help": "Logs you out of your current character",
-        "check_id": "Check your Server ID",
-        "deletechar_command_help": "Delete a players character",
-        "deletechar_command_arg_player_id": "Player ID",
-        "character_registration_title": "Character Registration",
-        "first_name": "First Name",
-        "last_name": "Last Name",
-        "nationality": "Nationality",
-        "gender": "Sex",
-        "birth_date": "Birth Date",
-        "select_gender": "Select your gender...",
-        "confirm_delete": "Are you sure you wish to delete this character?",
-        "in_queue": "🐌 You are %s/%s in queue. (%s) %s"
+        "multichar_new_character": "Új karakter #%s",
+        "char_male": "Férfi",
+        "char_female": "Nő",
+        "play": "Játék",
+        "play_description": "Játék vele: %s",
+        "delete_character": "Karakter törlése",
+        "delete_character_description": "Törlés: %s",
+        "logout_command_help": "Kijelentkeztet a jelenlegi karakteredből",
+        "check_id": "Szerver ID megtekintése",
+        "deletechar_command_help": "Egy játékos karakterének törlése",
+        "deletechar_command_arg_player_id": "Játékos ID",
+        "character_registration_title": "Karakterregisztráció",
+        "first_name": "Keresztnév",
+        "last_name": "Vezetéknév",
+        "nationality": "Nemzetiség",
+        "gender": "Nem",
+        "birth_date": "Születési dátum",
+        "select_gender": "Válaszd ki a nemed...",
+        "confirm_delete": "Biztosan törölni szeretnéd ezt a karaktert?",
+        "in_queue": "🐌 Helyed a várólistán: %s/%s. (%s) %s",
+        "fetching_user": "Felhasználó betöltése...",
+        "creating_user": "Felhasználó létrehozása..."
     },
     "command": {
         "tp": {
-            "help": "TP To Player or Coords (Admin Only)",
+            "help": "Teleportálás játékoshoz vagy koordinátákhoz (Csak adminoknak)",
             "params": {
-                "x": { "name": "id/x", "help": "ID of player or X position"},
-                "y": { "name": "y", "help": "Y position"},
-                "z": { "name": "z", "help": "Z position"}
+                "x": { "name": "id/x", "help": "Játékos ID vagy X pozíció"},
+                "y": { "name": "y", "help": "Y pozíció"},
+                "z": { "name": "z", "help": "Z pozíció"}
             }
         },
-        "tpm": { "help": "TP To Marker (Admin Only)" },
-        "togglepvp": { "help": "Toggle PVP on the server (Admin Only)" },
+        "tpm": { "help": "Teleportálás a jelölőhöz (Csak adminoknak)" },
+        "togglepvp": { "help": "PVP be-/kikapcsolása a szerveren (Csak adminoknak)" },
         "addpermission": {
-            "help": "Give Player Permissions (God Only)",
+            "help": "Jogosultság adása egy játékosnak (Csak God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "permission": { "name": "permission", "help": "Jogosultsági szint" }
             }
         },
         "removepermission": {
-            "help": "Remove Player Permissions (God Only)",
+            "help": "Jogosultság elvétele egy játékostól (Csak God)",
             "params": {
-                "id": { "name": "id", "help": "ID of player" },
-                "permission": { "name": "permission", "help": "Permission level" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "permission": { "name": "permission", "help": "Jogosultsági szint" }
             }
         },
-        "openserver": { "help": "Open the server for everyone (Admin Only)" },
+        "openserver": { "help": "Szerver megnyitása mindenki számára (Csak adminoknak)" },
         "closeserver": {
-            "help": "Close the server for people without permissions (Admin Only)",
+            "help": "Szerver bezárása a jogosultság nélküliek számára (Csak adminoknak)",
             "params": {
-                "reason": { "name": "reason", "help": "Reason for closing (optional)" }
+                "reason": { "name": "reason", "help": "A bezárás oka (opcionális)" }
             }
         },
         "car": {
-            "help": "Spawn Vehicle (Admin Only)",
+            "help": "Jármű lehívása (Csak adminoknak)",
             "params": {
-                "model": { "name": "model", "help": "Model name of the vehicle" },
-                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Keep the vehicle you're in right now (leave empty to delete current vehicle)" }
+                "model": { "name": "model", "help": "A jármű modellneve" },
+                "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "A jelenlegi járműved megtartása (hagyd üresen a törléséhez)" }
             }
         },
         "dv": {
-            "help": "Delete Vehicle (Admin Only)",
+            "help": "Jármű törlése (Csak adminoknak)",
             "params": {
-                "radius": { "name": "radius", "help": "Radius to delete vehicles in (meters)" }
+                "radius": { "name": "radius", "help": "A járművek törlésének sugara (méter)" }
             }
         },
         "givemoney": {
-            "help": "Give A Player Money (Admin Only)",
+            "help": "Pénz adása egy játékosnak (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "moneytype": { "name": "moneytype", "help": "Pénz típusa (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Pénzösszeg" }
             }
         },
         "setmoney": {
-            "help": "Set Players Money Amount (Admin Only)",
+            "help": "Játékos pénzösszegének beállítása (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "moneytype": { "name": "moneytype", "help": "Type of money (cash, bank, crypto)" },
-                "amount": { "name": "amount", "help": "Amount of money" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "moneytype": { "name": "moneytype", "help": "Pénz típusa (cash, bank, crypto)" },
+                "amount": { "name": "amount", "help": "Pénzösszeg" }
             }
         },
-        "job": { "help": "Check Your Job" },
+        "job": { "help": "Munkád megtekintése" },
         "setjob": {
-            "help": "Set A Players Job (Admin Only)",
+            "help": "Játékos munkájának beállítása (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "job": { "name": "job", "help": "Munka neve" },
+                "grade": { "name": "grade", "help": "Munka szintje" }
             }
         },
         "changejob": {
-            "help": "Change Active Job of Player (Admin Only)",
+            "help": "Játékos aktív munkájának módosítása (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "job": { "name": "job", "help": "Munka neve" }
             }
         },
         "addjob": {
-            "help": "Add Job to Player (Admin Only)",
+            "help": "Munka hozzáadása egy játékoshoz (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" },
-                "grade": { "name": "grade", "help": "Job grade" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "job": { "name": "job", "help": "Munka neve" },
+                "grade": { "name": "grade", "help": "Munka szintje" }
             }
         },
         "removejob": {
-            "help": "Remove Job from Player (Admin Only)",
+            "help": "Munka elvétele egy játékostól (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "job": { "name": "job", "help": "Job name" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "job": { "name": "job", "help": "Munka neve" }
             }
         },
-        "gang": { "help": "Check Your Gang" },
+        "gang": { "help": "Bandád megtekintése" },
         "setgang": {
-            "help": "Set A Players Gang (Admin Only)",
+            "help": "Játékos bandájának beállítása (Csak adminoknak)",
             "params": {
-                "id": { "name": "id", "help": "Player ID" },
-                "gang": { "name": "gang", "help": "Gang name" },
-                "grade": { "name": "grade", "help": "Gang grade" }
+                "id": { "name": "id", "help": "Játékos ID" },
+                "gang": { "name": "gang", "help": "Banda neve" },
+                "grade": { "name": "grade", "help": "Banda szintje" }
             }
         },
-        "ooc": { "help": "OOC Chat Message" },
+        "ooc": { "help": "OOC chatüzenet" },
         "me": {
-            "help": "Show local message",
+            "help": "Cselekvés leírása a közeli játékosoknak",
             "params": {
-                "message": { "name": "message", "help": "Message to send" }
+                "message": { "name": "message", "help": "Elküldendő üzenet" }
             }
+        },
+        "optin": {
+            "help": "Adminszolgálat be-/kikapcsolása (Csak adminoknak)"
         }
     }
 }
