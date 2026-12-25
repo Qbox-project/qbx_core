@@ -100,7 +100,9 @@ local function dropForExploit(source, message)
 end
 
 ---@class PendingSave
----@field sentAt integer
+---@field playerData PlayerEntity
+---@field position vector4
+---@field sentAt? integer
 ---@field done? true
 
 ---The newest save of each citizen id that has not reached the database yet.
@@ -111,20 +113,30 @@ local pendingSaves = {}
 ---@param save? PendingSave
 ---@return boolean
 local function isPending(save)
-    return save ~= nil and not save.done and GetGameTimer() - save.sentAt < 10000
+    return save ~= nil and not save.done and (not save.sentAt or GetGameTimer() - save.sentAt < 10000)
 end
 
+---Waits for the previous save of the character, so an older one can't arrive last. A save that still waits is reused.
 ---@param playerData PlayerEntity
 ---@param position vector4
 local function saveInBackground(playerData, position)
     local citizenid = playerData.citizenid
-    local save = { sentAt = GetGameTimer() }
+    local previous = pendingSaves[citizenid]
+    if previous and not previous.sentAt and previous.playerData == playerData then
+        previous.position = position
+        return
+    end
+
+    local save = { playerData = playerData, position = position }
     pendingSaves[citizenid] = save
 
     CreateThread(function()
+        while isPending(previous) do Wait(10) end
+
+        save.sentAt = GetGameTimer()
         local success, err = pcall(storage.upsertPlayerEntity, {
             playerEntity = playerData,
-            position = position,
+            position = save.position,
         })
         save.done = true
         if pendingSaves[citizenid] == save then pendingSaves[citizenid] = nil end
