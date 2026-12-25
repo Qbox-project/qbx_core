@@ -420,7 +420,7 @@ function SetJob(identifier, jobName, grade)
             return limitReached('max_jobs', 'jobs')
         end
 
-        local success, errorResult = RemovePlayerFromJob(player.PlayerData.citizenid, currentJob)
+        local success, errorResult = RemovePlayerFromJob(player.PlayerData.citizenid, currentJob, true)
 
         if not success then
             return false, errorResult
@@ -597,9 +597,10 @@ exports('AddPlayerToJob', lockIfOffline(AddPlayerToJob))
 ---If the job removed from is primary, sets the primary job to unemployed.
 ---@param citizenid string
 ---@param jobName string
+---@param isReplaced? boolean true if the player gets another primary job right after this
 ---@return boolean success
 ---@return ErrorResult? errorResult
-function RemovePlayerFromJob(citizenid, jobName)
+function RemovePlayerFromJob(citizenid, jobName, isReplaced)
     if jobName == 'unemployed' then
         return false, {
             code = 'unemployed',
@@ -620,13 +621,14 @@ function RemovePlayerFromJob(citizenid, jobName)
     storage.removePlayerFromJob(citizenid, jobName)
 
     if not player.Offline and GetPlayerByCitizenId(citizenid) ~= player then
-        return lockIfOffline(RemovePlayerFromJob)(citizenid, jobName)
+        return lockIfOffline(RemovePlayerFromJob)(citizenid, jobName, isReplaced)
     end
 
     player.PlayerData.jobs[jobName] = nil
     unregisteredJobs[jobName] = nil
 
-    if getMainGroupName(player.PlayerData.job) == jobName then
+    local isPrimary = getMainGroupName(player.PlayerData.job) == jobName
+    if isPrimary then
         local job = GetJob('unemployed')
         assert(job ~= nil, 'cannot find unemployed job. Does it exist in shared/jobs.lua?')
         player.PlayerData.job = toPlayerJob('unemployed', job, 0)
@@ -637,6 +639,10 @@ function RemovePlayerFromJob(citizenid, jobName)
         SetPlayerData(player.PlayerData.source, 'jobs', player.PlayerData.jobs)
         TriggerEvent('qbx_core:server:onGroupUpdate', player.PlayerData.source, jobName)
         TriggerClientEvent('qbx_core:client:onGroupUpdate', player.PlayerData.source, jobName)
+        if isPrimary and not isReplaced then
+            TriggerEvent('QBCore:Server:OnJobUpdate', player.PlayerData.source, player.PlayerData.job)
+            TriggerClientEvent('QBCore:Client:OnJobUpdate', player.PlayerData.source, player.PlayerData.job)
+        end
     end
 
     return true
@@ -682,7 +688,7 @@ function SetGang(identifier, gangName, grade)
             return limitReached('max_gangs', 'gangs')
         end
 
-        local success, errorResult = RemovePlayerFromGang(player.PlayerData.citizenid, currentGang)
+        local success, errorResult = RemovePlayerFromGang(player.PlayerData.citizenid, currentGang, true)
 
         if not success then
             return false, errorResult
@@ -823,9 +829,10 @@ exports('AddPlayerToGang', lockIfOffline(AddPlayerToGang))
 ---Remove a player from a gang, setting them to the default no gang.
 ---@param citizenid string
 ---@param gangName string
+---@param isReplaced? boolean true if the player gets another primary gang right after this
 ---@return boolean success
 ---@return ErrorResult? errorResult
-function RemovePlayerFromGang(citizenid, gangName)
+function RemovePlayerFromGang(citizenid, gangName, isReplaced)
     if gangName == 'none' then
         return false, {
             code = 'none',
@@ -846,13 +853,14 @@ function RemovePlayerFromGang(citizenid, gangName)
     storage.removePlayerFromGang(citizenid, gangName)
 
     if not player.Offline and GetPlayerByCitizenId(citizenid) ~= player then
-        return lockIfOffline(RemovePlayerFromGang)(citizenid, gangName)
+        return lockIfOffline(RemovePlayerFromGang)(citizenid, gangName, isReplaced)
     end
 
     player.PlayerData.gangs[gangName] = nil
     unregisteredGangs[gangName] = nil
 
-    if getMainGroupName(player.PlayerData.gang) == gangName then
+    local isPrimary = getMainGroupName(player.PlayerData.gang) == gangName
+    if isPrimary then
         local gang = GetGang('none')
         assert(gang ~= nil, 'cannot find none gang. Does it exist in shared/gangs.lua?')
         player.PlayerData.gang = {
@@ -872,6 +880,10 @@ function RemovePlayerFromGang(citizenid, gangName)
         SetPlayerData(player.PlayerData.source, 'gangs', player.PlayerData.gangs)
         TriggerEvent('qbx_core:server:onGroupUpdate', player.PlayerData.source, gangName)
         TriggerClientEvent('qbx_core:client:onGroupUpdate', player.PlayerData.source, gangName)
+        if isPrimary and not isReplaced then
+            TriggerEvent('QBCore:Server:OnGangUpdate', player.PlayerData.source, player.PlayerData.gang)
+            TriggerClientEvent('QBCore:Client:OnGangUpdate', player.PlayerData.source, player.PlayerData.gang)
+        end
     end
 
     return true
