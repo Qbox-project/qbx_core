@@ -54,6 +54,13 @@ local function resolvePlayer(identifier)
     return type(identifier) == 'string' and getLoadedOrOfflinePlayer(identifier) or GetPlayer(identifier)
 end
 
+---@param storedGroup? PlayerJob | PlayerGang
+---@return integer
+local function getStoredGrade(storedGroup)
+    local grade = storedGroup?.grade
+    return type(grade) == 'table' and tonumber(grade.level) or 0
+end
+
 ---@param player Player
 local function savePlayer(player)
     if player.Offline then
@@ -834,6 +841,16 @@ end
 
 exports('RemovePlayerFromGang', lockIfOffline(RemovePlayerFromGang))
 
+---@param storedGroup? PlayerJob | PlayerGang
+---@param group? Job | Gang
+---@return integer? grade nil if the group has neither the stored grade nor grade 0
+local function getUsableGrade(storedGroup, group)
+    if not storedGroup or not group then return end
+
+    local grade = getStoredGrade(storedGroup)
+    return group.grades[grade] and grade or group.grades[0] and 0 or nil
+end
+
 ---A stored group that is not registered may only be registered later, so it is kept until the player gets another one.
 ---@param storedGroup? PlayerJob | PlayerGang
 ---@param groupName string
@@ -938,13 +955,13 @@ function CheckPlayerData(source, playerData, isStored)
     }
     local jobs, gangs = storage.fetchPlayerGroups(playerData.citizenid)
 
-    local jobName = GetJob(playerData.job?.name) and playerData.job.name or 'unemployed'
+    local jobName = playerData.job?.name
+    local jobGrade = getUsableGrade(playerData.job, GetJob(jobName))
+    if not jobGrade then
+        jobName, jobGrade = 'unemployed', 0
+    end
     local job = GetJob(jobName)
     assert(job ~= nil, 'Unemployed job not found. Does it exist in shared/jobs.lua?')
-    local jobGrade = jobName == playerData.job?.name and playerData.job.grade?.level or 0
-    if not job.grades[jobGrade] then
-        jobGrade = 0
-    end
 
     playerData.job = {
         name = jobName,
@@ -965,13 +982,13 @@ function CheckPlayerData(source, playerData, isStored)
     end
 
     playerData.jobs = jobs or {}
-    local gangName = GetGang(playerData.gang?.name) and playerData.gang.name or 'none'
+    local gangName = playerData.gang?.name
+    local gangGrade = getUsableGrade(playerData.gang, GetGang(gangName))
+    if not gangGrade then
+        gangName, gangGrade = 'none', 0
+    end
     local gang = GetGang(gangName)
     assert(gang ~= nil, 'none gang not found. Does it exist in shared/gangs.lua?')
-    local gangGrade = gangName == playerData.gang?.name and playerData.gang.grade?.level or 0
-    if not gang.grades[gangGrade] then
-        gangGrade = 0
-    end
 
     playerData.gang = {
         name = gangName,
