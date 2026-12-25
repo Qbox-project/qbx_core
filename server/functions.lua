@@ -236,13 +236,9 @@ exports('SetEntityBucket', SetEntityBucket)
 
 ---@param bucketMap table
 ---@param bucket integer
----@return table|boolean
+---@return table
 local function getBucketPool(bucketMap, bucket)
     local curr_bucket_pool = {}
-    if not (bucketMap or next(bucketMap)) then
-        return false
-    end
-
     for k, v in pairs(bucketMap) do
         if v == bucket then
             curr_bucket_pool[#curr_bucket_pool + 1] = k
@@ -254,7 +250,7 @@ end
 
 -- Will return an array of all the player ids inside the current bucket
 ---@param bucket integer
----@return Source[]|boolean
+---@return Source[]
 function GetPlayersInBucket(bucket)
     return getBucketPool(QBX.Player_Buckets, bucket)
 end
@@ -263,7 +259,7 @@ exports('GetPlayersInBucket', GetPlayersInBucket)
 
 -- Will return an array of all the entities inside the current bucket (not for player entities, use GetPlayersInBucket for that)
 ---@param bucket integer
----@return boolean | integer[]
+---@return integer[]
 function GetEntitiesInBucket(bucket)
     return getBucketPool(QBX.Entity_Buckets, bucket)
 end
