@@ -948,6 +948,7 @@ function Logout(source)
 
     if logoutsInProgress[source] then
         while logoutsInProgress[source] do Wait(10) end
+        waitForPendingSaves(player.PlayerData.citizenid)
         return
     end
 
@@ -960,11 +961,16 @@ function Logout(source)
 
     Wait(200)
     logoutsInProgress[source] = nil
-    if QBX.Players[source] ~= player then return end
 
-    QBX.UnregisterPlayer(source)
-    TriggerClientEvent('qbx_core:client:playerLoggedOut', source)
-    TriggerEvent('qbx_core:server:playerLoggedOut', source)
+    if QBX.Players[source] == player then
+        saveInBackground(player.PlayerData, player.PlayerData.position, CreateThread)
+        QBX.UnregisterPlayer(source)
+        TriggerClientEvent('qbx_core:client:playerLoggedOut', source)
+        TriggerEvent('qbx_core:server:playerLoggedOut', source)
+    end
+
+    -- Resources write to the stored character right after the logout
+    waitForPendingSaves(player.PlayerData.citizenid)
 end
 
 exports('Logout', Logout)
