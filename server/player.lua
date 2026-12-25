@@ -26,7 +26,7 @@ local numericMetadata = {
 }
 
 ---Offline characters that are being loaded or changed. Others have to wait, calls under one lock share the same copy.
----@type table<string, { since: integer, player: Player? }>
+---@type table<string, { since: integer, thread: thread, player: Player? }>
 local characterLocks = {}
 
 ---@param citizenid string
@@ -225,9 +225,12 @@ end
 ---@param fn function
 ---@return ...
 local function withCharacterLock(citizenid, fn, ...)
+    local thread = coroutine.running()
+    if characterLocks[citizenid]?.thread == thread then return fn(...) end
+
     while characterLocks[citizenid] and GetGameTimer() - characterLocks[citizenid].since < 10000 do Wait(10) end
 
-    local lock = { since = GetGameTimer() }
+    local lock = { since = GetGameTimer(), thread = thread }
     characterLocks[citizenid] = lock
     local result = table.pack(pcall(fn, ...))
     if characterLocks[citizenid] == lock then characterLocks[citizenid] = nil end
@@ -383,14 +386,14 @@ function SetJob(identifier, jobName, grade)
     end
 
     if jobName ~= 'unemployed' then
-        local success, errorResult = AddPlayerToJob(player.PlayerData.citizenid, jobName, grade)
+        local success, errorResult = lockIfOffline(AddPlayerToJob)(player.PlayerData.citizenid, jobName, grade)
 
         if not success then
             return false, errorResult
         end
     end
 
-    return SetPlayerPrimaryJob(player.PlayerData.citizenid, jobName)
+    return lockIfOffline(SetPlayerPrimaryJob)(player.PlayerData.citizenid, jobName)
 end
 
 exports('SetJob', lockIfOffline(SetJob))
@@ -532,7 +535,7 @@ function AddPlayerToJob(citizenid, jobName, grade)
     end
 
     if player.PlayerData.job.name == jobName then
-        SetPlayerPrimaryJob(citizenid, jobName)
+        lockIfOffline(SetPlayerPrimaryJob)(citizenid, jobName)
     end
 
     return true
@@ -559,11 +562,16 @@ function RemovePlayerFromJob(citizenid, jobName)
     end
 
     local isUnregistered = player.PlayerData.job.name == 'unemployed' and player.PlayerData.job.unregistered?.name == jobName
-    if not player.PlayerData.jobs[jobName] and not isUnregistered then
+    if not player.PlayerData.jobs[jobName] and not isUnregistered and player.PlayerData.job.name ~= jobName then
         return true
     end
 
     storage.removePlayerFromJob(citizenid, jobName)
+
+    if not player.Offline and GetPlayerByCitizenId(citizenid) ~= player then
+        return lockIfOffline(RemovePlayerFromJob)(citizenid, jobName)
+    end
+
     player.PlayerData.jobs[jobName] = nil
 
     if player.PlayerData.job.name == jobName or isUnregistered then
@@ -629,14 +637,14 @@ function SetGang(identifier, gangName, grade)
     end
 
     if gangName ~= 'none' then
-        local success, errorResult = AddPlayerToGang(player.PlayerData.citizenid, gangName, grade)
+        local success, errorResult = lockIfOffline(AddPlayerToGang)(player.PlayerData.citizenid, gangName, grade)
 
         if not success then
             return false, errorResult
         end
     end
 
-    return SetPlayerPrimaryGang(player.PlayerData.citizenid, gangName)
+    return lockIfOffline(SetPlayerPrimaryGang)(player.PlayerData.citizenid, gangName)
 end
 
 exports('SetGang', lockIfOffline(SetGang))
@@ -744,7 +752,7 @@ function AddPlayerToGang(citizenid, gangName, grade)
     end
 
     if player.PlayerData.gang.name == gangName then
-        SetPlayerPrimaryGang(citizenid, gangName)
+        lockIfOffline(SetPlayerPrimaryGang)(citizenid, gangName)
     end
 
     return true
@@ -771,11 +779,16 @@ function RemovePlayerFromGang(citizenid, gangName)
     end
 
     local isUnregistered = player.PlayerData.gang.name == 'none' and player.PlayerData.gang.unregistered?.name == gangName
-    if not player.PlayerData.gangs[gangName] and not isUnregistered then
+    if not player.PlayerData.gangs[gangName] and not isUnregistered and player.PlayerData.gang.name ~= gangName then
         return true
     end
 
     storage.removePlayerFromGang(citizenid, gangName)
+
+    if not player.Offline and GetPlayerByCitizenId(citizenid) ~= player then
+        return lockIfOffline(RemovePlayerFromGang)(citizenid, gangName)
+    end
+
     player.PlayerData.gangs[gangName] = nil
 
     if player.PlayerData.gang.name == gangName or isUnregistered then
