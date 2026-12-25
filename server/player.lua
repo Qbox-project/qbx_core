@@ -54,6 +54,17 @@ local function resolvePlayer(identifier)
     return type(identifier) == 'string' and getLoadedOrOfflinePlayer(identifier) or GetPlayer(identifier)
 end
 
+---Stored memberships whose job, gang or grade is not registered, for as long as the player exists.
+---@type table<PlayerData, table<GroupType, table<string, integer>>>
+local unregisteredMemberships = setmetatable({}, { __mode = 'k' })
+
+---@param player Player
+---@param groupType GroupType
+---@return table<string, integer>
+local function getUnregisteredMemberships(player, groupType)
+    return unregisteredMemberships[player.PlayerData]?[groupType] or {}
+end
+
 ---@param group PlayerJob | PlayerGang
 ---@return string name also of a main job or gang that can't be used at the moment
 local function getMainGroupName(group)
@@ -601,7 +612,8 @@ function RemovePlayerFromJob(citizenid, jobName)
         return playerNotFound(citizenid)
     end
 
-    if not player.PlayerData.jobs[jobName] and getMainGroupName(player.PlayerData.job) ~= jobName then
+    local unregisteredJobs = getUnregisteredMemberships(player, GroupType.JOB)
+    if not player.PlayerData.jobs[jobName] and not unregisteredJobs[jobName] and getMainGroupName(player.PlayerData.job) ~= jobName then
         return true
     end
 
@@ -612,6 +624,7 @@ function RemovePlayerFromJob(citizenid, jobName)
     end
 
     player.PlayerData.jobs[jobName] = nil
+    unregisteredJobs[jobName] = nil
 
     if getMainGroupName(player.PlayerData.job) == jobName then
         local job = GetJob('unemployed')
@@ -825,7 +838,8 @@ function RemovePlayerFromGang(citizenid, gangName)
         return playerNotFound(citizenid)
     end
 
-    if not player.PlayerData.gangs[gangName] and getMainGroupName(player.PlayerData.gang) ~= gangName then
+    local unregisteredGangs = getUnregisteredMemberships(player, GroupType.GANG)
+    if not player.PlayerData.gangs[gangName] and not unregisteredGangs[gangName] and getMainGroupName(player.PlayerData.gang) ~= gangName then
         return true
     end
 
@@ -836,6 +850,7 @@ function RemovePlayerFromGang(citizenid, gangName)
     end
 
     player.PlayerData.gangs[gangName] = nil
+    unregisteredGangs[gangName] = nil
 
     if getMainGroupName(player.PlayerData.gang) == gangName then
         local gang = GetGang('none')
@@ -980,7 +995,8 @@ function CheckPlayerData(source, playerData, isStored)
         SerialNumber = GenerateUniqueIdentifier('SerialNumber'),
         InstalledApps = {},
     }
-    local jobs, gangs = storage.fetchPlayerGroups(playerData.citizenid)
+    local jobs, gangs, unregistered = storage.fetchPlayerGroups(playerData.citizenid)
+    unregisteredMemberships[playerData] = unregistered
 
     local jobName = playerData.job?.name
     local jobGrade = getUsableGrade(playerData.job, GetJob(jobName))
@@ -1407,8 +1423,33 @@ end
 
 exports('CreatePlayer', CreatePlayer)
 
+---@param player Player
+---@param groupType GroupType
+---@param groupName string
+---@param group? Job | Gang
+local function addReturningMembership(player, groupType, groupName, group)
+    local unregistered = getUnregisteredMemberships(player, groupType)
+    local grade = unregistered[groupName]
+    if not grade or not group or not group.grades[grade] then return end
+
+    unregistered[groupName] = nil
+    local key = groupType == GroupType.JOB and 'jobs' or 'gangs'
+    local memberships = player.PlayerData[key]
+    if type(memberships) ~= 'table' then memberships = {} end
+    if memberships[groupName] then return end
+
+    memberships[groupName] = grade
+
+    local source = player.PlayerData.source
+    SetPlayerData(source, key, memberships)
+    TriggerEvent('qbx_core:server:onGroupUpdate', source, groupName, grade)
+    TriggerClientEvent('qbx_core:client:onGroupUpdate', source, groupName, grade)
+end
+
 AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
     for src, player in pairs(QBX.Players) do
+        addReturningMembership(player, GroupType.JOB, jobName, job)
+
         local playerData = player.PlayerData
         local storedJob = playerData.job.unregistered or playerData.job
         local isStored, hasJob = storedJob.name == jobName, playerData.job.name == jobName
@@ -1470,6 +1511,8 @@ end)
 
 AddEventHandler('qbx_core:server:onGangUpdate', function(gangName, gang)
     for src, player in pairs(QBX.Players) do
+        addReturningMembership(player, GroupType.GANG, gangName, gang)
+
         local playerData = player.PlayerData
         local storedGang = playerData.gang.unregistered or playerData.gang
         local isStored = storedGang.name == gangName
