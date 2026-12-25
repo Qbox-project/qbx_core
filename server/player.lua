@@ -54,11 +54,31 @@ local function resolvePlayer(identifier)
     return type(identifier) == 'string' and getLoadedOrOfflinePlayer(identifier) or GetPlayer(identifier)
 end
 
+---@param group PlayerJob | PlayerGang
+---@return string name also of a main job or gang that can't be used at the moment
+local function getMainGroupName(group)
+    return (group.unregistered or group).name
+end
+
 ---@param storedGroup? PlayerJob | PlayerGang
 ---@return integer
 local function getStoredGrade(storedGroup)
     local grade = storedGroup?.grade
     return type(grade) == 'table' and tonumber(grade.level) or 0
+end
+
+local defaultGroups = { job = 'unemployed', gang = 'none' }
+
+---A resource can set another job or gang by editing a copy that still contains the unregistered one.
+---@param playerData PlayerEntity
+local function dropReplacedGroups(playerData)
+    for key, defaultGroup in pairs(defaultGroups) do
+        local group = playerData[key]
+        local unregistered = type(group) == 'table' and group.unregistered
+        if unregistered and group.name ~= defaultGroup and (group.name ~= unregistered.name or getStoredGrade(group) ~= 0) then
+            group.unregistered = nil
+        end
+    end
 end
 
 ---@param player Player
@@ -201,6 +221,7 @@ local function saveOfflineInBackground(playerData)
         return false
     end
 
+    dropReplacedGroups(playerData)
     saveInBackground(playerData, playerData.position, Citizen.CreateThreadNow)
     return true
 end
@@ -382,12 +403,13 @@ function SetJob(identifier, jobName, grade)
         return false
     end
 
-    if setJobReplaces and player.PlayerData.job.name ~= 'unemployed' then
-        if jobName ~= 'unemployed' and isLimitReached(player.PlayerData.jobs, maxJobsPerPlayer, jobName, player.PlayerData.job.name) then
+    local currentJob = getMainGroupName(player.PlayerData.job)
+    if setJobReplaces and currentJob ~= 'unemployed' then
+        if jobName ~= 'unemployed' and isLimitReached(player.PlayerData.jobs, maxJobsPerPlayer, jobName, currentJob) then
             return limitReached('max_jobs', 'jobs')
         end
 
-        local success, errorResult = RemovePlayerFromJob(player.PlayerData.citizenid, player.PlayerData.job.name)
+        local success, errorResult = RemovePlayerFromJob(player.PlayerData.citizenid, currentJob)
 
         if not success then
             return false, errorResult
@@ -414,15 +436,17 @@ function SetJobDuty(identifier, onDuty)
 
     if not player then return end
 
-    player.PlayerData.job.onduty = not not onDuty
+    local job = player.PlayerData.job
+    job.onduty = not not onDuty
+    if job.unregistered?.name == job.name then job.unregistered.onduty = job.onduty end
 
     if player.Offline then
         SaveOffline(player.PlayerData)
         return
     end
 
-    TriggerEvent('QBCore:Server:SetDuty', player.PlayerData.source, player.PlayerData.job.onduty)
-    TriggerClientEvent('QBCore:Client:SetDuty', player.PlayerData.source, player.PlayerData.job.onduty)
+    TriggerEvent('QBCore:Server:SetDuty', player.PlayerData.source, job.onduty)
+    TriggerClientEvent('QBCore:Client:SetDuty', player.PlayerData.source, job.onduty)
 
     UpdatePlayerData(identifier)
 end
@@ -550,7 +574,7 @@ function AddPlayerToJob(citizenid, jobName, grade)
         TriggerClientEvent('qbx_core:client:onGroupUpdate', player.PlayerData.source, jobName, grade)
     end
 
-    if player.PlayerData.job.name == jobName then
+    if getMainGroupName(player.PlayerData.job) == jobName then
         lockIfOffline(SetPlayerPrimaryJob)(citizenid, jobName)
     end
 
@@ -577,8 +601,7 @@ function RemovePlayerFromJob(citizenid, jobName)
         return playerNotFound(citizenid)
     end
 
-    local isUnregistered = player.PlayerData.job.name == 'unemployed' and player.PlayerData.job.unregistered?.name == jobName
-    if not player.PlayerData.jobs[jobName] and not isUnregistered and player.PlayerData.job.name ~= jobName then
+    if not player.PlayerData.jobs[jobName] and getMainGroupName(player.PlayerData.job) ~= jobName then
         return true
     end
 
@@ -590,7 +613,7 @@ function RemovePlayerFromJob(citizenid, jobName)
 
     player.PlayerData.jobs[jobName] = nil
 
-    if player.PlayerData.job.name == jobName or isUnregistered then
+    if getMainGroupName(player.PlayerData.job) == jobName then
         local job = GetJob('unemployed')
         assert(job ~= nil, 'cannot find unemployed job. Does it exist in shared/jobs.lua?')
         player.PlayerData.job = toPlayerJob('unemployed', job, 0)
@@ -640,12 +663,13 @@ function SetGang(identifier, gangName, grade)
         return false
     end
 
-    if setGangReplaces and player.PlayerData.gang.name ~= 'none' then
-        if gangName ~= 'none' and isLimitReached(player.PlayerData.gangs, maxGangsPerPlayer, gangName, player.PlayerData.gang.name) then
+    local currentGang = getMainGroupName(player.PlayerData.gang)
+    if setGangReplaces and currentGang ~= 'none' then
+        if gangName ~= 'none' and isLimitReached(player.PlayerData.gangs, maxGangsPerPlayer, gangName, currentGang) then
             return limitReached('max_gangs', 'gangs')
         end
 
-        local success, errorResult = RemovePlayerFromGang(player.PlayerData.citizenid, player.PlayerData.gang.name)
+        local success, errorResult = RemovePlayerFromGang(player.PlayerData.citizenid, currentGang)
 
         if not success then
             return false, errorResult
@@ -774,7 +798,7 @@ function AddPlayerToGang(citizenid, gangName, grade)
         TriggerClientEvent('qbx_core:client:onGroupUpdate', player.PlayerData.source, gangName, grade)
     end
 
-    if player.PlayerData.gang.name == gangName then
+    if getMainGroupName(player.PlayerData.gang) == gangName then
         lockIfOffline(SetPlayerPrimaryGang)(citizenid, gangName)
     end
 
@@ -801,8 +825,7 @@ function RemovePlayerFromGang(citizenid, gangName)
         return playerNotFound(citizenid)
     end
 
-    local isUnregistered = player.PlayerData.gang.name == 'none' and player.PlayerData.gang.unregistered?.name == gangName
-    if not player.PlayerData.gangs[gangName] and not isUnregistered and player.PlayerData.gang.name ~= gangName then
+    if not player.PlayerData.gangs[gangName] and getMainGroupName(player.PlayerData.gang) ~= gangName then
         return true
     end
 
@@ -814,7 +837,7 @@ function RemovePlayerFromGang(citizenid, gangName)
 
     player.PlayerData.gangs[gangName] = nil
 
-    if player.PlayerData.gang.name == gangName or isUnregistered then
+    if getMainGroupName(player.PlayerData.gang) == gangName then
         local gang = GetGang('none')
         assert(gang ~= nil, 'cannot find none gang. Does it exist in shared/gangs.lua?')
         player.PlayerData.gang = {
@@ -851,14 +874,18 @@ local function getUsableGrade(storedGroup, group)
     return group.grades[grade] and grade or group.grades[0] and 0 or nil
 end
 
----A stored group that is not registered may only be registered later, so it is kept until the player gets another one.
+---The stored group or its grade may only be registered later, so it is kept until the player gets another one.
 ---@param storedGroup? PlayerJob | PlayerGang
 ---@param groupName string
+---@param grade integer
 ---@return PlayerJob | PlayerGang | nil
-local function getUnregisteredGroup(storedGroup, groupName)
-    if not storedGroup?.name or storedGroup.name == groupName then return end
+local function getUnregisteredGroup(storedGroup, groupName, grade)
+    if not storedGroup?.name then return end
 
-    storedGroup.grade = type(storedGroup.grade) == 'table' and storedGroup.grade or { level = 0 }
+    local storedGrade = getStoredGrade(storedGroup)
+    if storedGroup.name == groupName and storedGrade == grade then return end
+
+    storedGroup.grade = { name = type(storedGroup.grade) == 'table' and storedGroup.grade.name or nil, level = storedGrade }
     return storedGroup
 end
 
@@ -975,7 +1002,7 @@ function CheckPlayerData(source, playerData, isStored)
             name = job.grades[jobGrade].name,
             level = jobGrade,
         },
-        unregistered = getUnregisteredGroup(playerData.job, jobName),
+        unregistered = getUnregisteredGroup(playerData.job, jobName, jobGrade),
     }
     if QBX.Shared.ForceJobDefaultDutyAtLogin and (job.defaultDuty ~= nil) then
         playerData.job.onduty = job.defaultDuty
@@ -999,7 +1026,7 @@ function CheckPlayerData(source, playerData, isStored)
             name = gang.grades[gangGrade].name,
             level = gangGrade
         },
-        unregistered = getUnregisteredGroup(playerData.gang, gangName),
+        unregistered = getUnregisteredGroup(playerData.gang, gangName, gangGrade),
     }
     playerData.gangs = gangs or {}
     playerData.position = playerData.position or defaultSpawn
@@ -1383,11 +1410,17 @@ exports('CreatePlayer', CreatePlayer)
 AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
     for src, player in pairs(QBX.Players) do
         local playerData = player.PlayerData
-        if job and playerData.job.name == 'unemployed' and playerData.job.unregistered?.name == jobName then
-            playerData.job = playerData.job.unregistered
-        end
+        local storedJob = playerData.job.unregistered or playerData.job
+        local isStored, hasJob = storedJob.name == jobName, playerData.job.name == jobName
+        local jobGrade, lowestGrade = isStored and job?.grades[storedJob.grade.level], job?.grades[0]
 
-        if playerData.job.name == jobName then
+        if hasJob or isStored and (jobGrade or lowestGrade) then
+            local onduty = playerData.job.onduty
+            if not hasJob then
+                onduty = storedJob.onduty or false
+                if QBX.Shared.ForceJobDefaultDutyAtLogin and job.defaultDuty ~= nil then onduty = job.defaultDuty end
+            end
+
             if not job then
                 playerData.job = {
                     name = 'unemployed',
@@ -1399,28 +1432,33 @@ AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
                     grade = {
                         name = 'Freelancer',
                         level = 0,
-                    }
+                    },
+                    unregistered = storedJob,
                 }
+            elseif jobGrade then
+                storedJob.onduty = onduty
+                storedJob.label = job.label
+                storedJob.type = job.type or 'none'
+                storedJob.grade.name = jobGrade.name
+                storedJob.payment = jobGrade.payment or 30
+                storedJob.isboss = jobGrade.isboss or false
+                storedJob.bankAuth = jobGrade.bankAuth or false
+                playerData.job = storedJob
             else
-                playerData.job.label = job.label
-                playerData.job.type = job.type or 'none'
-
-                local jobGrade = job.grades[playerData.job.grade.level]
-
-                if jobGrade then
-                    playerData.job.grade.name = jobGrade.name
-                    playerData.job.payment = jobGrade.payment or 30
-                    playerData.job.isboss = jobGrade.isboss or false
-                    playerData.job.bankAuth = jobGrade.bankAuth or false
-                else
-                    playerData.job.grade = {
-                        name = 'No Grades',
+                playerData.job = {
+                    name = jobName,
+                    label = job.label,
+                    type = job.type or 'none',
+                    isboss = lowestGrade?.isboss or false,
+                    bankAuth = lowestGrade?.bankAuth or false,
+                    onduty = onduty,
+                    payment = lowestGrade?.payment or 30,
+                    grade = {
+                        name = lowestGrade?.name or 'No Grades',
                         level = 0,
-                    }
-                    playerData.job.payment = 30
-                    playerData.job.isboss = false
-                    playerData.job.bankAuth = false
-                end
+                    },
+                    unregistered = storedJob,
+                }
             end
 
             UpdatePlayerData(src)
@@ -1433,11 +1471,11 @@ end)
 AddEventHandler('qbx_core:server:onGangUpdate', function(gangName, gang)
     for src, player in pairs(QBX.Players) do
         local playerData = player.PlayerData
-        if gang and playerData.gang.name == 'none' and playerData.gang.unregistered?.name == gangName then
-            playerData.gang = playerData.gang.unregistered
-        end
+        local storedGang = playerData.gang.unregistered or playerData.gang
+        local isStored = storedGang.name == gangName
+        local gangGrade, lowestGrade = isStored and gang?.grades[storedGang.grade.level], gang?.grades[0]
 
-        if playerData.gang.name == gangName then
+        if playerData.gang.name == gangName or isStored and (gangGrade or lowestGrade) then
             if not gang then
                 playerData.gang = {
                     name = 'none',
@@ -1447,25 +1485,27 @@ AddEventHandler('qbx_core:server:onGangUpdate', function(gangName, gang)
                     grade = {
                         name = 'none',
                         level = 0
-                    }
+                    },
+                    unregistered = storedGang,
                 }
+            elseif gangGrade then
+                storedGang.label = gang.label
+                storedGang.grade.name = gangGrade.name
+                storedGang.isboss = gangGrade.isboss or false
+                storedGang.bankAuth = gangGrade.bankAuth or false
+                playerData.gang = storedGang
             else
-                playerData.gang.label = gang.label
-
-                local gangGrade = gang.grades[playerData.gang.grade.level]
-
-                if gangGrade then
-                    playerData.gang.grade.name = gangGrade.name
-                    playerData.gang.isboss = gangGrade.isboss or false
-                    playerData.gang.bankAuth = gangGrade.bankAuth or false
-                else
-                    playerData.gang.grade = {
-                        name = 'No Grades',
+                playerData.gang = {
+                    name = gangName,
+                    label = gang.label,
+                    isboss = lowestGrade?.isboss or false,
+                    bankAuth = lowestGrade?.bankAuth or false,
+                    grade = {
+                        name = lowestGrade?.name or 'No Grades',
                         level = 0,
-                    }
-                    playerData.gang.isboss = false
-                    playerData.gang.bankAuth = false
-                end
+                    },
+                    unregistered = storedGang,
+                }
             end
 
             UpdatePlayerData(src)
@@ -1540,6 +1580,7 @@ function SetPlayerData(identifier, key, value)
     if not player then return end
 
     player.PlayerData[key] = value
+    dropReplacedGroups(player.PlayerData)
 
     if player.Offline then
         SaveOffline(player.PlayerData)

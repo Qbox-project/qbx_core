@@ -201,7 +201,7 @@
 ---@field isboss boolean
 ---@field bankAuth boolean
 ---@field grade {name: string, level: number}
----@field unregistered? PlayerJob
+---@field unregistered? PlayerJob stored job while it or its grade is not registered
 
 ---@class PlayerGang
 ---@field name string
@@ -209,7 +209,7 @@
 ---@field isboss boolean
 ---@field bankAuth boolean
 ---@field grade {name: string, level: number}
----@field unregistered? PlayerGang
+---@field unregistered? PlayerGang stored gang while it or its grade is not registered
 
 ---@class PlayerSkin
 ---@field citizenid string
