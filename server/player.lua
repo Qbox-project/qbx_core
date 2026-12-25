@@ -273,7 +273,7 @@ function GetOfflinePlayer(citizenid)
     if not citizenid then return end
     local playerData = fetchSavedPlayer(citizenid)
     if not playerData then return end
-    return CheckPlayerData(nil, playerData)
+    return CheckPlayerData(nil, playerData, true)
 end
 
 exports('GetOfflinePlayer', GetOfflinePlayer)
@@ -753,8 +753,9 @@ end
 
 ---@param source? integer if player is online
 ---@param playerData? PlayerEntity|PlayerData
+---@param isStored? boolean true if the data comes from the database
 ---@return Player player
-function CheckPlayerData(source, playerData)
+function CheckPlayerData(source, playerData, isStored)
     playerData = playerData or {}
     ---@diagnostic disable-next-line: param-type-mismatch
     local playerState = Player(source)?.state
@@ -892,7 +893,7 @@ function CheckPlayerData(source, playerData)
     playerData.gangs = gangs or {}
     playerData.position = playerData.position or defaultSpawn
     playerData.items = {}
-    return CreatePlayer(playerData --[[@as PlayerData]], Offline)
+    return CreatePlayer(playerData --[[@as PlayerData]], Offline, isStored)
 end
 
 ---On player logout
@@ -922,12 +923,27 @@ exports('Logout', Logout)
 ---Will cause major issues!
 ---@param playerData PlayerData
 ---@param Offline boolean
+---@param isStored? boolean true if the data comes from the database
 ---@return Player player
-function CreatePlayer(playerData, Offline)
+function CreatePlayer(playerData, Offline, isStored)
     local self = {}
     self.Functions = {}
     self.PlayerData = playerData
     self.Offline = Offline
+
+    ---Calls `fn` for this player. A resource can keep an offline player for long, so its latest data is loaded first.
+    ---@param fn function
+    ---@return ...
+    local function call(fn, ...)
+        if not self.Offline then return fn(self.PlayerData.source, ...) end
+
+        local citizenid = self.PlayerData.citizenid
+        return withCharacterLock(citizenid, function(...)
+            local latest = getLoadedOrOfflinePlayer(citizenid)
+            if latest then self.PlayerData, isStored = latest.PlayerData, true end
+            return fn(citizenid, ...)
+        end, ...)
+    end
 
     ---@deprecated use UpdatePlayerData instead
     function self.Functions.UpdatePlayerData()
@@ -946,7 +962,7 @@ function CreatePlayer(playerData, Offline)
     ---@return boolean success if job was set
     ---@return ErrorResult? errorResult
     function self.Functions.SetJob(jobName, grade)
-        return SetJob(self.PlayerData.source, jobName, grade)
+        return call(SetJob, jobName, grade)
     end
 
     ---@deprecated use SetGang instead
@@ -956,34 +972,34 @@ function CreatePlayer(playerData, Offline)
     ---@return boolean success if gang was set
     ---@return ErrorResult? errorResult
     function self.Functions.SetGang(gangName, grade)
-        return SetGang(self.PlayerData.source, gangName, grade)
+        return call(SetGang, gangName, grade)
     end
 
     ---@deprecated use SetJobDuty instead
     ---@param onDuty boolean
     function self.Functions.SetJobDuty(onDuty)
-        SetJobDuty(self.PlayerData.source, onDuty)
+        call(SetJobDuty, onDuty)
     end
 
     ---@deprecated use SetPlayerData instead
     ---@param key string
     ---@param val any
     function self.Functions.SetPlayerData(key, val)
-        SetPlayerData(self.PlayerData.source, key, val)
+        call(SetPlayerData, key, val)
     end
 
     ---@deprecated use SetMetadata instead
     ---@param meta string
     ---@param val any
     function self.Functions.SetMetaData(meta, val)
-        SetMetadata(self.PlayerData.source, meta, val)
+        call(SetMetadata, meta, val)
     end
 
     ---@deprecated use GetMetadata instead
     ---@param meta string
     ---@return any
     function self.Functions.GetMetaData(meta)
-        return GetMetadata(self.PlayerData.source, meta)
+        return call(GetMetadata, meta)
     end
 
     ---@deprecated use SetMetadata instead
@@ -992,11 +1008,16 @@ function CreatePlayer(playerData, Offline)
         amount = tonumber(amount)
         if not amount then return end
 
-        local existingAmount = self.PlayerData.metadata.jobrep[self.PlayerData.job.name] or 0
-        self.PlayerData.metadata.jobrep[self.PlayerData.job.name] = existingAmount + amount
+        call(function(identifier)
+            local jobrep = self.PlayerData.metadata.jobrep
+            jobrep[self.PlayerData.job.name] = (jobrep[self.PlayerData.job.name] or 0) + amount
 
-        ---@diagnostic disable-next-line: param-type-mismatch
-        UpdatePlayerData(self.Offline and self.PlayerData.citizenid or self.PlayerData.source)
+            if self.Offline then
+                SetMetadata(identifier, 'jobrep', jobrep)
+            else
+                UpdatePlayerData(identifier)
+            end
+        end)
     end
 
     ---@param moneytype MoneyType
@@ -1004,7 +1025,7 @@ function CreatePlayer(playerData, Offline)
     ---@param reason? string
     ---@return boolean success if money was added
     function self.Functions.AddMoney(moneytype, amount, reason)
-        return AddMoney(self.PlayerData.source, moneytype, amount, reason)
+        return call(AddMoney, moneytype, amount, reason)
     end
 
     ---@param moneytype MoneyType
@@ -1012,7 +1033,7 @@ function CreatePlayer(playerData, Offline)
     ---@param reason? string
     ---@return boolean success if money was removed
     function self.Functions.RemoveMoney(moneytype, amount, reason)
-        return RemoveMoney(self.PlayerData.source, moneytype, amount, reason)
+        return call(RemoveMoney, moneytype, amount, reason)
     end
 
     ---@param moneytype MoneyType
@@ -1020,13 +1041,13 @@ function CreatePlayer(playerData, Offline)
     ---@param reason? string
     ---@return boolean success if money was set
     function self.Functions.SetMoney(moneytype, amount, reason)
-        return SetMoney(self.PlayerData.source, moneytype, amount, reason)
+        return call(SetMoney, moneytype, amount, reason)
     end
 
     ---@param moneytype MoneyType
     ---@return boolean | number amount or false if moneytype does not exist
     function self.Functions.GetMoney(moneytype)
-        return GetMoney(self.PlayerData.source, moneytype)
+        return call(GetMoney, moneytype)
     end
 
     local function qbItemCompat(item)
@@ -1103,18 +1124,16 @@ function CreatePlayer(playerData, Offline)
     ---@deprecated use SetCharInfo instead
     ---@param cardNumber number
     function self.Functions.SetCreditCard(cardNumber)
-        self.PlayerData.charinfo.card = cardNumber
-
-        ---@diagnostic disable-next-line: param-type-mismatch
-        UpdatePlayerData(self.Offline and self.PlayerData.citizenid or self.PlayerData.source)
+        call(SetCharInfo, 'card', cardNumber)
     end
 
     ---@deprecated use Save or SaveOffline instead
     function self.Functions.Save()
-        if self.Offline then
-            SaveOffline(self.PlayerData)
-        else
+        if not self.Offline then
             Save(self.PlayerData.source)
+        elseif not isStored then
+            -- Changes of a stored character are saved at once, and its data here can be older than the database
+            SaveOffline(self.PlayerData)
         end
     end
 
@@ -1167,15 +1186,13 @@ function CreatePlayer(playerData, Offline)
     end
 
     ---@param rep string
-    ---@param value number
-    local function setRep(rep, value)
-        local reps = self.PlayerData.metadata.rep or {}
-        reps[rep] = value
-        if self.Offline then
-            self.PlayerData.metadata.rep = reps
-        else
-            SetMetadata(self.PlayerData.source, 'rep', reps)
-        end
+    ---@param getValue fun(value: number): number
+    local function changeRep(rep, getValue)
+        call(function(identifier)
+            local reps = self.PlayerData.metadata.rep or {}
+            reps[rep] = getValue(self.Functions.GetRep(rep))
+            SetMetadata(identifier, 'rep', reps)
+        end)
     end
 
     ---@deprecated use SetMetadata instead
@@ -1184,7 +1201,7 @@ function CreatePlayer(playerData, Offline)
     function self.Functions.AddRep(rep, amount)
         amount = tonumber(amount)
         if not rep or not amount then return end
-        setRep(rep, self.Functions.GetRep(rep) + amount)
+        changeRep(rep, function(value) return value + amount end)
     end
 
     ---@deprecated use SetMetadata instead
@@ -1193,7 +1210,7 @@ function CreatePlayer(playerData, Offline)
     function self.Functions.RemoveRep(rep, amount)
         amount = tonumber(amount)
         if not rep or not amount then return end
-        setRep(rep, math.max(self.Functions.GetRep(rep) - amount, 0))
+        changeRep(rep, function(value) return math.max(value - amount, 0) end)
     end
 
     ---@deprecated use GetMetadata instead
