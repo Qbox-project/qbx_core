@@ -1703,6 +1703,17 @@ local function validateMoneyAmount(value)
     return value
 end
 
+---@param event 'addMoney' | 'removeMoney' | 'setMoney'
+---@param player Player
+---@param moneyType MoneyType
+---@param amount number
+---@return boolean allowed false too if the player left while a hook waited
+local function runMoneyHooks(event, player, moneyType, amount)
+    local source = player.PlayerData.source
+    local allowed = triggerEventHooks(event, { source = source, moneyType = moneyType, amount = amount })
+    return allowed and (player.Offline or QBX.Players[source] == player)
+end
+
 ---@param identifier Source | string
 ---@param moneyType MoneyType
 ---@param amount number
@@ -1720,11 +1731,7 @@ function AddMoney(identifier, moneyType, amount, reason)
 
     amount = validAmount
 
-    if not triggerEventHooks('addMoney', {
-        source = player.PlayerData.source,
-        moneyType = moneyType,
-        amount = amount
-    }) then return false end
+    if not runMoneyHooks('addMoney', player, moneyType, amount) then return false end
 
     player.PlayerData.money[moneyType] += amount
 
@@ -1771,11 +1778,7 @@ function RemoveMoney(identifier, moneyType, amount, reason)
 
     amount = validAmount
 
-    if not triggerEventHooks('removeMoney', {
-        source = player.PlayerData.source,
-        moneyType = moneyType,
-        amount = amount
-    }) then return false end
+    if not runMoneyHooks('removeMoney', player, moneyType, amount) then return false end
 
     for _, mType in pairs(config.money.dontAllowMinus) do
         if mType == moneyType then
@@ -1831,11 +1834,7 @@ function SetMoney(identifier, moneyType, amount, reason)
 
     amount = validAmount
 
-    if not triggerEventHooks('setMoney', {
-        source = player.PlayerData.source,
-        moneyType = moneyType,
-        amount = amount
-    }) then return false end
+    if not runMoneyHooks('setMoney', player, moneyType, amount) then return false end
 
     player.PlayerData.money[moneyType] = amount
 
