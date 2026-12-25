@@ -1481,7 +1481,7 @@ AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
                 storedJob.label = job.label
                 storedJob.type = job.type or 'none'
                 storedJob.grade.name = jobGrade.name
-                storedJob.payment = jobGrade.payment or 30
+                storedJob.payment = jobGrade.payment or 0
                 storedJob.isboss = jobGrade.isboss or false
                 storedJob.bankAuth = jobGrade.bankAuth or false
                 playerData.job = storedJob
@@ -1493,7 +1493,7 @@ AddEventHandler('qbx_core:server:onJobUpdate', function(jobName, job)
                     isboss = lowestGrade?.isboss or false,
                     bankAuth = lowestGrade?.bankAuth or false,
                     onduty = onduty,
-                    payment = lowestGrade?.payment or 30,
+                    payment = lowestGrade and (lowestGrade.payment or 0) or 30,
                     grade = {
                         name = lowestGrade?.name or 'No Grades',
                         level = 0,
