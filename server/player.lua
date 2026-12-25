@@ -526,6 +526,13 @@ function AddPlayerToJob(citizenid, jobName, grade)
     end
 
     storage.addPlayerToJob(citizenid, jobName, grade)
+
+    -- the player can have left, changed the character or come back by now
+    player = lockIfOffline(getLoadedOrOfflinePlayer)(citizenid)
+    if not player then
+        return playerNotFound(citizenid)
+    end
+
     player.PlayerData.jobs[jobName] = grade
 
     if not player.Offline then
@@ -743,6 +750,13 @@ function AddPlayerToGang(citizenid, gangName, grade)
     end
 
     storage.addPlayerToGang(citizenid, gangName, grade)
+
+    -- the player can have left, changed the character or come back by now
+    player = lockIfOffline(getLoadedOrOfflinePlayer)(citizenid)
+    if not player then
+        return playerNotFound(citizenid)
+    end
+
     player.PlayerData.gangs[gangName] = grade
 
     if not player.Offline then
