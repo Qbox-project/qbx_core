@@ -62,13 +62,26 @@ local function isValidDamageTable(value)
     return true
 end
 
+---Reports that wait for the second check. Newer values for the same vehicle are added to them.
+---@type table<number, { netId: number, diff: table }>
+local waitingReports = {}
+
 RegisterNetEvent('qbx_core:server:vehiclePropsChanged', function(netId, diff)
     local src = source
     if type(diff) ~= 'table' then return end
 
+    local waiting = waitingReports[src]
+    if waiting and waiting.netId == netId then
+        for key, value in pairs(diff) do waiting.diff[key] = value end
+        return
+    end
+
     local vehicle = NetworkGetEntityFromNetworkId(netId)
     if not canReportVehicle(src, vehicle) then
+        waiting = { netId = netId, diff = diff }
+        waitingReports[src] = waiting
         Wait(200) -- the first report after getting in can arrive before the seat is synced
+        if waitingReports[src] == waiting then waitingReports[src] = nil end
         if not canReportVehicle(src, vehicle) then return end
     end
 
