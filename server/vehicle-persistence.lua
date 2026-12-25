@@ -390,7 +390,7 @@ RegisterNetEvent('qbx_core:server:spawnVehicle', function(id, coords)
         return
     end
 
-    local vehicle = exports.qbx_vehicles:GetPlayerVehicle(id)
+    local vehicle = exports.qbx_vehicles:GetPlayerVehicle(id, { states = 0 })
     if not vehicle or not vehicle.modelName or not vehicle.props then return end
 
     spawnVehicle(coords, id, vehicle.modelName, vehicle.props)
