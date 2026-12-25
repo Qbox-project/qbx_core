@@ -7,6 +7,7 @@ local cachedProps
 local netId
 local vehicle
 local seat
+local drives = 0
 
 local zones = {}
 local watchedKeys = {
@@ -23,7 +24,8 @@ local watchedKeys = {
 
 ---Calculates the difference in values of two tables for the watched keys.
 ---If the second table does not have a value that the first table has, it will be marked 'deleted'.
----@param tbl1 table
+---Without a first table, every key counts as changed.
+---@param tbl1? table
 ---@param tbl2 table
 ---@return table diff
 ---@return boolean hasChanged if diff table is not empty
@@ -33,11 +35,11 @@ local function calculateDiff(tbl1, tbl2)
 
     for i = 1, #watchedKeys do
         local key = watchedKeys[i]
-        local val1 = tbl1[key]
+        local val1 = tbl1?[key]
         local val2 = tbl2[key]
 
         local bothTables = type(val1) == "table" and type(val2) == "table"
-        local equal = (bothTables and lib.table.matches(val1, val2)) or (val1 == val2)
+        local equal = tbl1 and ((bothTables and lib.table.matches(val1, val2)) or (val1 == val2))
 
         if not equal then
             diff[key] = val2 == nil and 'deleted' or val2
@@ -54,10 +56,7 @@ local function sendPropsDiff()
     if full then TriggerServerEvent('qbx_core:server:vehiclePositionChanged', netId) end
 
     local newProps = lib.getVehicleProperties(vehicle)
-    if not cachedProps then
-        cachedProps = newProps
-        return
-    end
+    if not newProps then return end
 
     local diff, hasChanged = calculateDiff(cachedProps, newProps)
     cachedProps = newProps
@@ -86,8 +85,12 @@ lib.onCache('seat', function(newSeat)
         seat = -1
         vehicle = cache.vehicle
         netId = NetworkGetNetworkIdFromEntity(vehicle)
+        cachedProps = nil
+        drives += 1
+        local drive = drives
         CreateThread(function()
-            while seat == -1 do
+            Wait(1000) -- fuel scripts set the level just after getting in
+            while seat == -1 and drive == drives do
                 sendPropsDiff()
                 Wait(10000)
             end
