@@ -99,6 +99,46 @@ local function dropForExploit(source, message)
     })
 end
 
+---@class PendingSave
+---@field sentAt integer
+---@field done? true
+
+---The newest save of each citizen id that has not reached the database yet.
+---@type table<string, PendingSave>
+local pendingSaves = {}
+
+---The database may never answer, so a save that was sent holds others up for 10 seconds at most.
+---@param save? PendingSave
+---@return boolean
+local function isPending(save)
+    return save ~= nil and not save.done and GetGameTimer() - save.sentAt < 10000
+end
+
+---@param playerData PlayerEntity
+---@param position vector4
+local function saveInBackground(playerData, position)
+    local citizenid = playerData.citizenid
+    local save = { sentAt = GetGameTimer() }
+    pendingSaves[citizenid] = save
+
+    CreateThread(function()
+        local success, err = pcall(storage.upsertPlayerEntity, {
+            playerEntity = playerData,
+            position = position,
+        })
+        save.done = true
+        if pendingSaves[citizenid] == save then pendingSaves[citizenid] = nil end
+        if not success then lib.print.error(('could not save player %s: %s'):format(citizenid, err)) end
+    end)
+end
+
+---@param citizenid string
+---@return PlayerEntity?
+local function fetchSavedPlayer(citizenid)
+    while isPending(pendingSaves[citizenid]) do Wait(10) end
+    return storage.fetchPlayerEntity(citizenid)
+end
+
 ---Sources with a login in progress. Login yields on database calls before the
 ---player is added to QBX.Players, so without this two concurrent requests could
 ---both pass the "already logged in" check and create two Player objects.
@@ -117,7 +157,7 @@ local function login(source, citizenid, newData)
         return false
     end
     if citizenid then
-        local playerData = storage.fetchPlayerEntity(citizenid)
+        local playerData = fetchSavedPlayer(citizenid)
         if playerData and (playerData.license == license2 or playerData.license == license) then
             playerData.userId = userId
             return CheckPlayerData(source, playerData) ~= nil
@@ -166,7 +206,7 @@ exports('Login', Login)
 ---@return Player? player if found in storage
 function GetOfflinePlayer(citizenid)
     if not citizenid then return end
-    local playerData = storage.fetchPlayerEntity(citizenid)
+    local playerData = fetchSavedPlayer(citizenid)
     if not playerData then return end
     return CheckPlayerData(nil, playerData)
 end
@@ -1251,12 +1291,7 @@ function Save(source)
         playerData.metadata.armor = GetPedArmour(ped)
     end
 
-    CreateThread(function()
-        storage.upsertPlayerEntity({
-            playerEntity = playerData,
-            position = pcoords,
-        })
-    end)
+    saveInBackground(playerData, pcoords)
     assert(GetResourceState('qb-inventory') ~= 'started', 'qb-inventory is not compatible with qbx_core. use ox_inventory instead')
     lib.print.verbose(('%s PLAYER SAVED!'):format(playerData.name))
 end
