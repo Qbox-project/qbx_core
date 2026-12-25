@@ -227,6 +227,9 @@ end
 ---@type table<Source, true>
 local loginsInProgress = {}
 
+---@type table<Source, true>
+local logoutsInProgress = {}
+
 ---@param source Source
 ---@param citizenid string
 ---@param userId integer
@@ -277,6 +280,9 @@ function Login(source, citizenid, newData)
         lib.print.error('No source given at login stage')
         return false
     end
+
+    while logoutsInProgress[source] do Wait(10) end
+    if not DoesPlayerExist(source --[[@as string]]) then return false end
 
     if QBX.Players[source] then
         dropForExploit(source, ('%s [%s] Dropped for attempting to login twice'):format(GetPlayerName(tostring(source)), tostring(source)))
@@ -935,14 +941,24 @@ end
 function Logout(source)
     local player = GetPlayer(source)
     if not player then return end
+    source = player.PlayerData.source
+
+    if logoutsInProgress[source] then
+        while logoutsInProgress[source] do Wait(10) end
+        return
+    end
 
     player.PlayerData.lastLoggedOut = os.time()
-    Save(player.PlayerData.source)
+    Save(source)
 
+    logoutsInProgress[source] = true
     TriggerClientEvent('QBCore:Client:OnPlayerUnload', source)
     TriggerEvent('QBCore:Server:OnPlayerUnload', source)
 
     Wait(200)
+    logoutsInProgress[source] = nil
+    if QBX.Players[source] ~= player then return end
+
     QBX.UnregisterPlayer(source)
     QBX.Players[source] = nil
     GlobalState.PlayerCount -= 1
