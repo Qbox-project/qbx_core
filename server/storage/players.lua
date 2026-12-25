@@ -299,6 +299,8 @@ end
 ---@param citizenId string
 ---@return boolean success if operation is successful.
 local function deletePlayer(citizenId)
+    if type(citizenId) ~= 'string' then return false end
+
     local query = 'DELETE FROM %s WHERE %s = ?'
     local queries = {}
 

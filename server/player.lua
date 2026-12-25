@@ -1670,6 +1670,8 @@ exports('GetMoney', GetMoney)
 ---@param citizenid string
 ---@return boolean success
 function DeleteCharacter(source, citizenid)
+    if type(citizenid) ~= 'string' then return false end
+
     local license, license2 = GetPlayerIdentifierByType(source --[[@as string]], 'license'), GetPlayerIdentifierByType(source --[[@as string]], 'license2')
     local result, success = storage.fetchPlayerEntity(citizenid)?.license, false
 
