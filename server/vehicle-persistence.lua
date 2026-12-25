@@ -280,7 +280,7 @@ local function saveVehicle(vehicle)
     if not vehicleId then return end
 
     local props = exports.qbx_vehicles:GetPlayerVehicle(vehicleId)?.props
-    if not props then return end
+    if not props or not DoesEntityExist(vehicle) then return end
 
     props.bodyHealth = GetVehicleBodyHealth(vehicle)
     props.engineHealth = GetVehicleEngineHealth(vehicle)
