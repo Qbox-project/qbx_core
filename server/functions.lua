@@ -13,6 +13,10 @@ local storage = require 'server.storage.main'
 
 local registry = QBX.PlayerRegistry
 
+local function updatePlayerCount()
+    GlobalState.PlayerCount = qbx.table.size(QBX.Players)
+end
+
 ---Indexes a loaded player in the reverse lookup maps. The full FiveM identifier
 ---list is captured once here so the getters never have to call the native again.
 ---@param player Player
@@ -20,6 +24,9 @@ function QBX.RegisterPlayer(player)
     local data = player.PlayerData
     local src = data.source
     if not src then return end
+
+    QBX.Players[src] = player
+    updatePlayerCount()
 
     if data.citizenid then registry.byCitizenId[data.citizenid] = src end
     if data.userId then registry.byUserId[data.userId] = src end
@@ -29,7 +36,7 @@ function QBX.RegisterPlayer(player)
     end
 end
 
----Removes a player from the reverse lookup maps on unload. Only clears entries
+---Removes a player and the reverse lookup entries on unload. Only clears entries
 ---that still point at this source so a reconnect on a new source isn't wiped.
 ---@param source Source
 function QBX.UnregisterPlayer(source)
@@ -49,6 +56,9 @@ function QBX.UnregisterPlayer(source)
             registry.byIdentifier[identifier] = nil
         end
     end
+
+    QBX.Players[source] = nil
+    updatePlayerCount()
 end
 
 ---@param identifier Identifier

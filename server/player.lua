@@ -961,8 +961,6 @@ function Logout(source)
     if QBX.Players[source] ~= player then return end
 
     QBX.UnregisterPlayer(source)
-    QBX.Players[source] = nil
-    GlobalState.PlayerCount -= 1
     TriggerClientEvent('qbx_core:client:playerLoggedOut', source)
     TriggerEvent('qbx_core:server:playerLoggedOut', source)
 end
@@ -1289,12 +1287,10 @@ function CreatePlayer(playerData, Offline, isStored)
     end
 
     if not self.Offline then
-        QBX.Players[self.PlayerData.source] = self
         QBX.RegisterPlayer(self)
         local ped = GetPlayerPed(self.PlayerData.source)
         SetPedArmour(ped, self.PlayerData.metadata.armor)
         -- At this point we are safe to emit new instance to third party resource for load handling
-        GlobalState.PlayerCount += 1
         UpdatePlayerData(self.PlayerData.source)
         Player(self.PlayerData.source).state:set('loadInventory', true, true)
         TriggerEvent('QBCore:Server:PlayerLoaded', self)

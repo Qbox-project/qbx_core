@@ -47,7 +47,6 @@ AddEventHandler('playerDropped', function(reason, _, clientDropReason)
         end
     end
     if not QBX.Players[src] then return end
-    GlobalState.PlayerCount = GetNumPlayerIndices()
     local player = QBX.Players[src]
     player.PlayerData.lastLoggedOut = os.time()
     logger.log({
@@ -60,7 +59,6 @@ AddEventHandler('playerDropped', function(reason, _, clientDropReason)
     TriggerEvent('QBCore:Server:PlayerDropped', player)
     player.Functions.Save()
     QBX.UnregisterPlayer(src)
-    QBX.Players[src] = nil
 end)
 
 ---@param source Source|string
