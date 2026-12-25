@@ -684,9 +684,9 @@ function CheckPlayerData(source, playerData)
     playerData.metadata = playerData.metadata or {}
     playerData.metadata.optin = playerData.metadata.optin and true or false
     playerData.metadata.health = playerData.metadata.health or 200
-    playerData.metadata.hunger = playerData.metadata.hunger or 100
-    playerData.metadata.thirst = playerData.metadata.thirst or 100
-    playerData.metadata.stress = playerData.metadata.stress or 0
+    playerData.metadata.hunger = tonumber(playerData.metadata.hunger) or 100
+    playerData.metadata.thirst = tonumber(playerData.metadata.thirst) or 100
+    playerData.metadata.stress = tonumber(playerData.metadata.stress) or 0
     if playerState then
         playerState:set('hunger', playerData.metadata.hunger, true)
         playerState:set('thirst', playerData.metadata.thirst, true)
@@ -795,10 +795,6 @@ end
 function Logout(source)
     local player = GetPlayer(source)
     if not player then return end
-    local playerState = Player(source)?.state
-    player.PlayerData.metadata.hunger = playerState?.hunger or player.PlayerData.metadata.hunger
-    player.PlayerData.metadata.thirst = playerState?.thirst or player.PlayerData.metadata.thirst
-    player.PlayerData.metadata.stress = playerState?.stress or player.PlayerData.metadata.stress
 
     player.PlayerData.lastLoggedOut = os.time()
     Save(player.PlayerData.source)
@@ -1253,9 +1249,6 @@ function Save(source)
         -- character's saved health. Keep stored vitals if selection is aborted.
         playerData.metadata.health = GetEntityHealth(ped)
         playerData.metadata.armor = GetPedArmour(ped)
-        playerData.metadata.hunger = playerState.hunger or 0
-        playerData.metadata.thirst = playerState.thirst or 0
-        playerData.metadata.stress = playerState.stress or 0
     end
 
     CreateThread(function()
