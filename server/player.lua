@@ -228,6 +228,8 @@ local function withCharacterLock(citizenid, fn, ...)
     local thread = coroutine.running()
     if characterLocks[citizenid]?.thread == thread then return fn(...) end
 
+    -- A save the database never answers would use up the time of the lock
+    waitForPendingSaves(citizenid)
     while characterLocks[citizenid] and GetGameTimer() - characterLocks[citizenid].since < 10000 do Wait(10) end
 
     local lock = { since = GetGameTimer(), thread = thread }
