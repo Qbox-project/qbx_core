@@ -1675,6 +1675,8 @@ function DeleteCharacter(source, citizenid)
     local license, license2 = GetPlayerIdentifierByType(source --[[@as string]], 'license'), GetPlayerIdentifierByType(source --[[@as string]], 'license2')
     local result, success = storage.fetchPlayerEntity(citizenid)?.license, false
 
+    if not result then return false end
+
     if license == result or license2 == result then
         success = storage.deletePlayer(citizenid)
         if success then
