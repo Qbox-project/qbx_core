@@ -136,7 +136,8 @@ end
 ---Waits for the previous save of the character, so an older one can't arrive last. A save that still waits is reused.
 ---@param playerData PlayerEntity
 ---@param position vector4
-local function saveInBackground(playerData, position)
+---@param startThread fun(fn: function)
+local function saveInBackground(playerData, position, startThread)
     local citizenid = playerData.citizenid
     local previous = pendingSaves[citizenid]
     if previous and not previous.sentAt and previous.playerData == playerData then
@@ -147,7 +148,7 @@ local function saveInBackground(playerData, position)
     local save = { playerData = playerData, position = position }
     pendingSaves[citizenid] = save
 
-    CreateThread(function()
+    startThread(function()
         while isPending(previous) do Wait(10) end
 
         save.sentAt = GetGameTimer()
@@ -159,6 +160,19 @@ local function saveInBackground(playerData, position)
         if pendingSaves[citizenid] == save then pendingSaves[citizenid] = nil end
         if not success then lib.print.error(('could not save player %s: %s'):format(citizenid, err)) end
     end)
+end
+
+---Starts at once and does not wait, because resources also save characters while they stop.
+---@param playerData? PlayerEntity
+---@return boolean started
+local function saveOfflineInBackground(playerData)
+    if not playerData?.citizenid then
+        lib.print.error('SaveOffline - PLAYERDATA IS EMPTY!')
+        return false
+    end
+
+    saveInBackground(playerData, playerData.position, Citizen.CreateThreadNow)
+    return true
 end
 
 ---@param citizenid string
@@ -1136,7 +1150,7 @@ function CreatePlayer(playerData, Offline, isStored)
             Save(self.PlayerData.source)
         elseif not isStored then
             -- Changes of a stored character are saved at once, and its data here can be older than the database
-            SaveOffline(self.PlayerData)
+            saveOfflineInBackground(self.PlayerData)
         end
     end
 
@@ -1376,7 +1390,7 @@ function Save(source)
         playerData.metadata.armor = GetPedArmour(ped)
     end
 
-    saveInBackground(playerData, pcoords)
+    saveInBackground(playerData, pcoords, CreateThread)
     assert(GetResourceState('qb-inventory') ~= 'started', 'qb-inventory is not compatible with qbx_core. use ox_inventory instead')
     lib.print.verbose(('%s PLAYER SAVED!'):format(playerData.name))
 end
@@ -1405,7 +1419,7 @@ function SaveOffline(playerData)
     return true
 end
 
-exports('SaveOffline', SaveOffline)
+exports('SaveOffline', saveOfflineInBackground)
 
 ---@param identifier Source | string
 ---@param key string
