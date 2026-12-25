@@ -25,10 +25,33 @@ local numericMetadata = {
     stress = { min = 0, max = 100 },
 }
 
+---Offline characters that are being loaded or changed. Others have to wait, calls under one lock share the same copy.
+---@type table<string, { since: integer, player: Player? }>
+local characterLocks = {}
+
+---@param citizenid string
+---@return Player?
+local function getLoadedOrOfflinePlayer(citizenid)
+    local player = GetPlayerByCitizenId(citizenid)
+    if player then return player end
+
+    local lock = characterLocks[citizenid]
+    if lock?.player then return lock.player end
+
+    player = GetOfflinePlayer(citizenid)
+    -- a login that takes longer than its lock can finish meanwhile
+    local onlinePlayer = GetPlayerByCitizenId(citizenid)
+    if onlinePlayer then return onlinePlayer end
+    if not lock then return player end
+
+    lock.player = lock.player or player
+    return lock.player
+end
+
 ---@param identifier Source | string
 ---@return Player?
 local function resolvePlayer(identifier)
-    return type(identifier) == 'string' and (GetPlayerByCitizenId(identifier) or GetOfflinePlayer(identifier)) or GetPlayer(identifier)
+    return type(identifier) == 'string' and getLoadedOrOfflinePlayer(identifier) or GetPlayer(identifier)
 end
 
 ---@param player Player
@@ -71,12 +94,6 @@ local function groupNotFound(code, name)
         code = code,
         message = ('%s does not exist in core memory'):format(name)
     }
-end
-
----@param citizenid string
----@return Player?
-local function getLoadedOrOfflinePlayer(citizenid)
-    return GetPlayerByCitizenId(citizenid) or GetOfflinePlayer(citizenid)
 end
 
 ---@param name string
@@ -151,11 +168,54 @@ local function fetchSavedPlayer(citizenid)
     return storage.fetchPlayerEntity(citizenid)
 end
 
+---Runs `fn` under a lock of the offline character. Others take it over after 10 seconds, so it can't block forever.
+---@param citizenid string
+---@param fn function
+---@return ...
+local function withCharacterLock(citizenid, fn, ...)
+    while characterLocks[citizenid] and GetGameTimer() - characterLocks[citizenid].since < 10000 do Wait(10) end
+
+    local lock = { since = GetGameTimer() }
+    characterLocks[citizenid] = lock
+    local result = table.pack(pcall(fn, ...))
+    if characterLocks[citizenid] == lock then characterLocks[citizenid] = nil end
+
+    if not result[1] then error(result[2], 0) end
+    return table.unpack(result, 2, result.n)
+end
+
+---Makes changes to the same offline character wait for each other. Online players are changed at once.
+---@param fn function
+---@return function
+local function lockIfOffline(fn)
+    return function(identifier, ...)
+        if type(identifier) ~= 'string' or GetPlayerByCitizenId(identifier) then return fn(identifier, ...) end
+        return withCharacterLock(identifier, fn, identifier, ...)
+    end
+end
+
 ---Sources with a login in progress. Login yields on database calls before the
 ---player is added to QBX.Players, so without this two concurrent requests could
 ---both pass the "already logged in" check and create two Player objects.
 ---@type table<Source, true>
 local loginsInProgress = {}
+
+---@param source Source
+---@param citizenid string
+---@param userId integer
+---@param license? string
+---@param license2? string
+---@return boolean success
+local function loadCharacter(source, citizenid, userId, license, license2)
+    local playerData = fetchSavedPlayer(citizenid)
+    if not playerData or (playerData.license ~= license2 and playerData.license ~= license) then
+        dropForExploit(source, ('%s has been dropped for character joining exploit'):format(GetPlayerName(source)))
+        return false
+    end
+
+    playerData.userId = userId
+    return CheckPlayerData(source, playerData) ~= nil
+end
 
 ---@param source Source
 ---@param citizenid? string
@@ -169,22 +229,15 @@ local function login(source, citizenid, newData)
         return false
     end
     if citizenid then
-        local playerData = fetchSavedPlayer(citizenid)
-        if playerData and (playerData.license == license2 or playerData.license == license) then
-            playerData.userId = userId
-            return CheckPlayerData(source, playerData) ~= nil
-        else
-            dropForExploit(source, ('%s has been dropped for character joining exploit'):format(GetPlayerName(source)))
-        end
-    else
-        newData.userId = userId
-
-        local player = CheckPlayerData(source, newData)
-        Save(player.PlayerData.source)
-        return true
+        -- changes made while the character loads wait, so they reach the online player
+        return withCharacterLock(citizenid, loadCharacter, source, citizenid, userId, license, license2)
     end
 
-    return false
+    newData.userId = userId
+
+    local player = CheckPlayerData(source, newData)
+    Save(player.PlayerData.source)
+    return true
 end
 
 ---@param source Source
@@ -276,7 +329,7 @@ function SetJob(identifier, jobName, grade)
     return SetPlayerPrimaryJob(player.PlayerData.citizenid, jobName)
 end
 
-exports('SetJob', SetJob)
+exports('SetJob', lockIfOffline(SetJob))
 
 ---@param identifier Source | string
 ---@param onDuty boolean
@@ -295,7 +348,7 @@ function SetJobDuty(identifier, onDuty)
     UpdatePlayerData(identifier)
 end
 
-exports('SetJobDuty', SetJobDuty)
+exports('SetJobDuty', lockIfOffline(SetJobDuty))
 
 ---@param jobName string
 ---@param job Job
@@ -357,7 +410,7 @@ function SetPlayerPrimaryJob(citizenid, jobName)
     return true
 end
 
-exports('SetPlayerPrimaryJob', SetPlayerPrimaryJob)
+exports('SetPlayerPrimaryJob', lockIfOffline(SetPlayerPrimaryJob))
 
 ---Adds a player to the job or overwrites their grade for a job already held
 ---@param citizenid string
@@ -406,9 +459,9 @@ function AddPlayerToJob(citizenid, jobName, grade)
     end
 
     storage.addPlayerToJob(citizenid, jobName, grade)
+    player.PlayerData.jobs[jobName] = grade
 
     if not player.Offline then
-        player.PlayerData.jobs[jobName] = grade
         SetPlayerData(player.PlayerData.source, 'jobs', player.PlayerData.jobs)
         TriggerEvent('qbx_core:server:onGroupUpdate', player.PlayerData.source, jobName, grade)
         TriggerClientEvent('qbx_core:client:onGroupUpdate', player.PlayerData.source, jobName, grade)
@@ -421,7 +474,7 @@ function AddPlayerToJob(citizenid, jobName, grade)
     return true
 end
 
-exports('AddPlayerToJob', AddPlayerToJob)
+exports('AddPlayerToJob', lockIfOffline(AddPlayerToJob))
 
 ---If the job removed from is primary, sets the primary job to unemployed.
 ---@param citizenid string
@@ -465,7 +518,7 @@ function RemovePlayerFromJob(citizenid, jobName)
     return true
 end
 
-exports('RemovePlayerFromJob', RemovePlayerFromJob)
+exports('RemovePlayerFromJob', lockIfOffline(RemovePlayerFromJob))
 
 ---Removes the player from their current primary gang and adds the player to the new gang
 ---@param identifier Source | string
@@ -518,7 +571,7 @@ function SetGang(identifier, gangName, grade)
     return SetPlayerPrimaryGang(player.PlayerData.citizenid, gangName)
 end
 
-exports('SetGang', SetGang)
+exports('SetGang', lockIfOffline(SetGang))
 
 ---Sets a player's gang to be primary only if they already have it.
 ---@param citizenid string
@@ -569,7 +622,7 @@ function SetPlayerPrimaryGang(citizenid, gangName)
     return true
 end
 
-exports('SetPlayerPrimaryGang', SetPlayerPrimaryGang)
+exports('SetPlayerPrimaryGang', lockIfOffline(SetPlayerPrimaryGang))
 
 ---Adds a player to the gang or overwrites their grade if already in the gang
 ---@param citizenid string
@@ -617,9 +670,9 @@ function AddPlayerToGang(citizenid, gangName, grade)
     end
 
     storage.addPlayerToGang(citizenid, gangName, grade)
+    player.PlayerData.gangs[gangName] = grade
 
     if not player.Offline then
-        player.PlayerData.gangs[gangName] = grade
         SetPlayerData(player.PlayerData.source, 'gangs', player.PlayerData.gangs)
         TriggerEvent('qbx_core:server:onGroupUpdate', player.PlayerData.source, gangName, grade)
         TriggerClientEvent('qbx_core:client:onGroupUpdate', player.PlayerData.source, gangName, grade)
@@ -632,7 +685,7 @@ function AddPlayerToGang(citizenid, gangName, grade)
     return true
 end
 
-exports('AddPlayerToGang', AddPlayerToGang)
+exports('AddPlayerToGang', lockIfOffline(AddPlayerToGang))
 
 ---Remove a player from a gang, setting them to the default no gang.
 ---@param citizenid string
@@ -685,7 +738,7 @@ function RemovePlayerFromGang(citizenid, gangName)
     return true
 end
 
-exports('RemovePlayerFromGang', RemovePlayerFromGang)
+exports('RemovePlayerFromGang', lockIfOffline(RemovePlayerFromGang))
 
 ---A stored group that is not registered may only be registered later, so it is kept until the player gets another one.
 ---@param storedGroup? PlayerJob | PlayerGang
@@ -1353,7 +1406,7 @@ function SetPlayerData(identifier, key, value)
     end
 end
 
-exports('SetPlayerData', SetPlayerData)
+exports('SetPlayerData', lockIfOffline(SetPlayerData))
 
 ---@param identifier Source | string
 function UpdatePlayerData(identifier)
@@ -1436,7 +1489,7 @@ function SetMetadata(identifier, metadata, value)
     savePlayer(player)
 end
 
-exports('SetMetadata', SetMetadata)
+exports('SetMetadata', lockIfOffline(SetMetadata))
 
 ---@param identifier Source | string
 ---@param metadata string
@@ -1488,7 +1541,7 @@ function SetCharInfo(identifier, charInfo, value)
     end
 end
 
-exports('SetCharInfo', SetCharInfo)
+exports('SetCharInfo', lockIfOffline(SetCharInfo))
 
 ---@param source Source
 ---@param playerMoney table
@@ -1576,7 +1629,7 @@ function AddMoney(identifier, moneyType, amount, reason)
     return true
 end
 
-exports('AddMoney', AddMoney)
+exports('AddMoney', lockIfOffline(AddMoney))
 
 ---@param identifier Source | string
 ---@param moneyType MoneyType
@@ -1635,7 +1688,7 @@ function RemoveMoney(identifier, moneyType, amount, reason)
     return true
 end
 
-exports('RemoveMoney', RemoveMoney)
+exports('RemoveMoney', lockIfOffline(RemoveMoney))
 
 ---@param identifier Source | string
 ---@param moneyType MoneyType
@@ -1689,7 +1742,7 @@ function SetMoney(identifier, moneyType, amount, reason)
     return true
 end
 
-exports('SetMoney', SetMoney)
+exports('SetMoney', lockIfOffline(SetMoney))
 
 ---@param identifier Source | string
 ---@param moneyType MoneyType
@@ -1718,7 +1771,7 @@ function DeleteCharacter(source, citizenid)
     if not result then return false end
 
     if license == result or license2 == result then
-        success = storage.deletePlayer(citizenid)
+        success = withCharacterLock(citizenid, storage.deletePlayer, citizenid)
         if success then
             logger.log({
                 source = 'qbx_core',
@@ -1755,7 +1808,7 @@ function ForceDeleteCharacter(citizenid)
         end
 
         CreateThread(function()
-            local success = storage.deletePlayer(citizenid)
+            local success = withCharacterLock(citizenid, storage.deletePlayer, citizenid)
             if success then
                 logger.log({
                     source = 'qbx_core',
