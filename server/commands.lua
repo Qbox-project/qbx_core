@@ -53,11 +53,11 @@ lib.addCommand('tp', {
         end
     else
         if args[locale('command.tp.params.x.name')] and args[locale('command.tp.params.y.name')] and args[locale('command.tp.params.z.name')] then
-            local x = tonumber((args[locale('command.tp.params.x.name')]:gsub(',',''))) + .0
-            local y = tonumber((args[locale('command.tp.params.y.name')]:gsub(',',''))) + .0
-            local z = tonumber((args[locale('command.tp.params.z.name')]:gsub(',',''))) + .0
-            if x ~= 0 and y ~= 0 and z ~= 0 then
-                TriggerClientEvent('QBCore:Command:TeleportToCoords', source, x, y, z)
+            local x = tonumber((args[locale('command.tp.params.x.name')]:gsub(',','')))
+            local y = tonumber((args[locale('command.tp.params.y.name')]:gsub(',','')))
+            local z = tonumber((args[locale('command.tp.params.z.name')]:gsub(',','')))
+            if x and y and z and x ~= 0 and y ~= 0 and z ~= 0 then
+                TriggerClientEvent('QBCore:Command:TeleportToCoords', source, x + .0, y + .0, z + .0)
             else
                 Notify(source, locale('error.wrong_format'), 'error')
             end
@@ -143,7 +143,7 @@ lib.addCommand('openserver', {
 end)
 
 lib.addCommand('closeserver', {
-    help = locale('command.openserver.help'),
+    help = locale('command.closeserver.help'),
     params = {
         { name = locale('command.closeserver.params.reason.name'), help = locale('command.closeserver.params.reason.help'), type = 'string' }
     },
@@ -268,7 +268,10 @@ end)
 lib.addCommand('job', {
     help = locale('command.job.help')
 }, function(source)
-    local PlayerJob = GetPlayer(source).PlayerData.job
+    local player = GetPlayer(source)
+    if not requirePlayer(source, player) then return end
+
+    local PlayerJob = player.PlayerData.job
     Notify(source, locale('info.job_info', PlayerJob?.label, PlayerJob?.grade.name, PlayerJob?.onduty))
 end)
 
@@ -345,7 +348,10 @@ end)
 lib.addCommand('gang', {
     help = locale('command.gang.help')
 }, function(source)
-    local PlayerGang = GetPlayer(source).PlayerData.gang
+    local player = GetPlayer(source)
+    if not requirePlayer(source, player) then return end
+
+    local PlayerGang = player.PlayerData.gang
     Notify(source, locale('info.gang_info', PlayerGang?.label, PlayerGang?.grade.name))
 end)
 
@@ -397,7 +403,7 @@ lib.addCommand('ooc', {
     end
 end)
 
-function sanitizeTags(msg)
+local function sanitizeTags(msg)
     return msg
         :gsub("&", "&amp;")
         :gsub("<", "&lt;")
