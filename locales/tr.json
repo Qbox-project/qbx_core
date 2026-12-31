@@ -19,7 +19,7 @@
         "tp_error": "Işınlanırken hata oluştu.",
         "connecting_database_timeout": "Veritabanına bağlanma zaman aşımına uğradı. (SQL sunucusu açık mı?)",
         "connecting_error": "Sunucuya bağlanırken hata oluştu. (Sunucu konsolunuzu kontrol edin)",
-        "no_match_character_registration": "Kayıt alanlarında harfler dışındaki karakterler kabul edilmez, boşluklar kabul edilmez ve kelimeler büyük harfle başlamalıdır. Ancak kelimeler arasında boşluk bırakabilirsiniz.",
+        "no_match_character_registration": "Kayıt alanlarında harfler dışındaki karakterler kabul edilmez, sondaki boşluklar kabul edilmez ve kelimeler büyük harfle başlamalıdır. Ancak kelimeler arasında boşluk bırakabilirsiniz.",
         "already_in_queue": "Zaten sıradasınız.",
         "no_subqueue": "Herhangi bir alt sıraya alınmadınız.",
         "character_delete_failed": "Karakter silinemedi. Lütfen tekrar deneyin.",
@@ -38,8 +38,8 @@
         "received_paycheck": "$%s maaşınızı aldınız",
         "job_info": "İş: %s | Seviye: %s | Görevde: %s",
         "gang_info": "Çete: %s | Seviye: %s",
-        "on_duty": "Görevdeyseniz!",
-        "off_duty": "Görev dışındasınız!",
+        "on_duty": "Artık görevdesiniz!",
+        "off_duty": "Artık görev dışındasınız!",
         "checking_ban": "Merhaba %s. Yasaklı olup olmadığınızı kontrol ediyoruz.",
         "join_server": "%s, %s sunucusuna hoş geldiniz.",
         "checking_whitelisted": "Merhaba %s. İzninizi kontrol ediyoruz.",
@@ -71,68 +71,68 @@
     },
     "command": {
         "tp": {
-            "help": "Oyuncuya veya Koordinatlara Işınlan (Yönetici Sadece)",
+            "help": "Oyuncuya veya Koordinatlara Işınlan (Sadece Yönetici)",
             "params": {
                 "x": { "name": "id/x", "help": "Oyuncu ID'si veya X pozisyonu"},
                 "y": { "name": "y", "help": "Y pozisyonu"},
                 "z": { "name": "z", "help": "Z pozisyonu"}
             }
         },
-        "tpm": { "help": "İşaretleyiciye Işınlan (Yönetici Sadece)" },
-        "togglepvp": { "help": "Sunucuda PvP'yi Aç/Kapat (Yönetici Sadece)" },
+        "tpm": { "help": "İşaretleyiciye Işınlan (Sadece Yönetici)" },
+        "togglepvp": { "help": "Sunucuda PvP'yi Aç/Kapat (Sadece Yönetici)" },
         "addpermission": {
-            "help": "Oyuncuya Yetki Ver (Yönetici Sadece)",
+            "help": "Oyuncuya Yetki Ver (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "permission": { "name": "permission", "help": "Yetki seviyesi" }
             }
         },
         "removepermission": {
-            "help": "Oyuncunun Yetkisini Kaldır (Yönetici Sadece)",
+            "help": "Oyuncunun Yetkisini Kaldır (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "permission": { "name": "permission", "help": "Yetki seviyesi" }
             }
         },
-        "openserver": { "help": "Sunucuyu Herkese Aç (Yönetici Sadece)" },
+        "openserver": { "help": "Sunucuyu Herkese Aç (Sadece Yönetici)" },
         "closeserver": {
-            "help": "Yetkisi Olmayanlar İçin Sunucuyu Kapat (Yönetici Sadece)",
+            "help": "Yetkisi Olmayanlar İçin Sunucuyu Kapat (Sadece Yönetici)",
             "params": {
                 "reason": { "name": "reason", "help": "Kapatma nedeni (isteğe bağlı)" }
             }
         },
         "car": {
-            "help": "Araç Spawn Et (Yönetici Sadece)",
+            "help": "Araç Spawn Et (Sadece Yönetici)",
             "params": {
                 "model": { "name": "model", "help": "Araç model adı" },
                 "keepCurrentVehicle": { "name": "keepCurrentVehicle", "help": "Şu anda bulunduğunuz aracı koruyun (mevcut aracı silmek için boş bırakın)" }
             }
         },
         "dv": {
-            "help": "Araç Sil (Yönetici Sadece)",
+            "help": "Araç Sil (Sadece Yönetici)",
             "params": {
                 "radius": { "name": "radius", "help": "Araçların silineceği yarıçap (metre)" }
             }
         },
         "givemoney": {
-            "help": "Bir Oyuncuya Para Ver (Yönetici Sadece)",
+            "help": "Bir Oyuncuya Para Ver (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
-                "moneytype": { "name": "moneytype", "help": "Para türü (nakit, banka, kripto)" },
+                "moneytype": { "name": "moneytype", "help": "Para türü (cash, bank, crypto)" },
                 "amount": { "name": "amount", "help": "Para miktarı" }
             }
         },
         "setmoney": {
-            "help": "Bir Oyuncunun Para Miktarını Ayarla (Yönetici Sadece)",
+            "help": "Bir Oyuncunun Para Miktarını Ayarla (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
-                "moneytype": { "name": "moneytype", "help": "Para türü (nakit, banka, kripto)" },
+                "moneytype": { "name": "moneytype", "help": "Para türü (cash, bank, crypto)" },
                 "amount": { "name": "amount", "help": "Para miktarı" }
             }
         },
         "job": { "help": "İşinizi Kontrol Edin" },
         "setjob": {
-            "help": "Bir Oyuncunun İşini Ayarla (Yönetici Sadece)",
+            "help": "Bir Oyuncunun İşini Ayarla (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "job": { "name": "job", "help": "İş adı" },
@@ -140,14 +140,14 @@
             }
         },
         "changejob": {
-            "help": "Bir Oyuncunun Aktif İşini Değiştir (Yönetici Sadece)",
+            "help": "Bir Oyuncunun Aktif İşini Değiştir (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "job": { "name": "job", "help": "İş adı" }
             }
         },
         "addjob": {
-            "help": "Bir Oyuncuya İş Ekle (Yönetici Sadece)",
+            "help": "Bir Oyuncuya İş Ekle (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "job": { "name": "job", "help": "İş adı" },
@@ -155,7 +155,7 @@
             }
         },
         "removejob": {
-            "help": "Bir Oyuncudan İşi Kaldır (Yönetici Sadece)",
+            "help": "Bir Oyuncudan İşi Kaldır (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "job": { "name": "job", "help": "İş adı" }
@@ -163,7 +163,7 @@
         },
         "gang": { "help": "Çetenizi Kontrol Edin" },
         "setgang": {
-            "help": "Bir Oyuncunun Çetesini Ayarla (Yönetici Sadece)",
+            "help": "Bir Oyuncunun Çetesini Ayarla (Sadece Yönetici)",
             "params": {
                 "id": { "name": "id", "help": "Oyuncu ID'si" },
                 "gang": { "name": "gang", "help": "Çete adı" },
