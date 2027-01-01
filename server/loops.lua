@@ -30,8 +30,8 @@ end
 local function removeHungerAndThirst(src, player)
     if not Player(src).state.isLoggedIn then return end
     local metadata = player.PlayerData.metadata
-    local newHunger = (metadata.hunger or 100) - config.player.hungerRate
-    local newThirst = (metadata.thirst or 100) - config.player.thirstRate
+    local newHunger = math.max(0, (metadata.hunger or 100) - config.player.hungerRate)
+    local newThirst = math.max(0, (metadata.thirst or 100) - config.player.thirstRate)
 
     player.Functions.SetMetaData('thirst', newThirst)
     player.Functions.SetMetaData('hunger', newHunger)
