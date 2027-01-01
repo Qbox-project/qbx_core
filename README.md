@@ -28,7 +28,7 @@ The core makes available several optional modules for developers to import into 
 # Dependencies
 
 - [oxmysql](https://github.com/overextended/oxmysql)
-- [ox_lib](https://github.com/overextended/ox_lib)
+- [ox_lib](https://github.com/overextended/ox)
 - [ox_inventory](https://github.com/overextended/ox_inventory)
 
 #
@@ -60,4 +60,4 @@ Thank you to everyone and their contributions (large or small!), as this wouldn'
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-The full license text is in [LICENSE](LICENSE). Code adapted from other projects is marked where it appears with its source, copyright holder, and license. Code adapted from [ox_lib](https://github.com/overextended/ox_lib) is licensed under the LGPL-3.0-or-later, included in [LICENSES/LGPL-3.0-or-later.txt](LICENSES/LGPL-3.0-or-later.txt).
+The full license text is in [LICENSE](LICENSE). Code adapted from other projects is marked where it appears with its source, copyright holder, and license. Code adapted from [ox_lib](https://github.com/overextended/ox) is licensed under the LGPL-3.0-or-later, included in [LICENSES/LGPL-3.0-or-later.txt](LICENSES/LGPL-3.0-or-later.txt).
