@@ -95,31 +95,31 @@ local function convertGroupsToPlainText(groupTable, type)
     for groupName, groupData in pairs(groupTable) do
         -- Add group entry (convert to lower case for group name)
         local groupLine = string.format("    ['%s'] = {", groupName:lower())
-        table.insert(lines, groupLine)
+        lines[#lines + 1] = groupLine
 
         -- Add group label
         local labelLine = string.format("        label = '%s',", escapeQuotes(groupData.label))
-        table.insert(lines, labelLine)
+        lines[#lines + 1] = labelLine
 
         if type == 'Job' then
             if groupData.type then
                 local typeLine = string.format("        type = '%s',", escapeQuotes(tostring(groupData.type)))
-                table.insert(lines, typeLine)
+                lines[#lines + 1] = typeLine
             end
 
             -- Add defaultDuty and offDutyPay
             if groupData.defaultDuty ~= nil then
                 local defaultDutyLine = string.format("        defaultDuty = %s,", tostring(groupData.defaultDuty))
-                table.insert(lines, defaultDutyLine)
+                lines[#lines + 1] = defaultDutyLine
             end
             if groupData.offDutyPay ~= nil then
                 local offDutyPayLine = string.format("        offDutyPay = %s,", tostring(groupData.offDutyPay))
-                table.insert(lines, offDutyPayLine)
+                lines[#lines + 1] = offDutyPayLine
             end
         end
 
         -- Add grades table
-        table.insert(lines, "        grades = {")
+        lines[#lines + 1] = "        grades = {"
         for gradeIndex, gradeData in pairs(groupData.grades) do
             -- Start the grade entry
             local gradeLine = string.format("            [%d] = { name = '%s'", gradeIndex, escapeQuotes(gradeData.name))
@@ -140,16 +140,16 @@ local function convertGroupsToPlainText(groupTable, type)
 
             -- Close the grade entry
             gradeLine = gradeLine .. " },"
-            table.insert(lines, gradeLine)
+            lines[#lines + 1] = gradeLine
         end
-        table.insert(lines, "        },")
+        lines[#lines + 1] = "        },"
 
         -- Close the group entry
-        table.insert(lines, "    },")
+        lines[#lines + 1] = "    },"
     end
 
     -- Close the groups table
-    table.insert(lines, '}')
+    lines[#lines + 1] = '}'
     return table.concat(lines, '\n')
 end
 
@@ -228,7 +228,7 @@ function CreateJobs(newJobs, commitToFile)
         local success, errMsg = CreateJob(jobName, job)
         if not success then
             hasError = true
-            table.insert(failedJobs, string.format("%s (%s)", jobName, errMsg or "Unknown error"))
+            failedJobs[#failedJobs + 1] = string.format("%s (%s)", jobName, errMsg or "Unknown error")
         end
     end
 
